@@ -9,6 +9,7 @@ import { AUTHORED_M02_B02 } from './authoredM02B02';
 import { AUTHORED_M02_B03 } from './authoredM02B03';
 import { AUTHORED_M02_B04 } from './authoredM02B04';
 import { AUTHORED_M02_B05 } from './authoredM02B05';
+import { AUTHORED_M03_B01 } from './authoredM03B01';
 import { INTERNAL_AUDIT_BY_ARTICLE_ID } from './internalPublicationLog';
 
 const BASE_ARTICLES: Record<string, FullArticleContent> = {
@@ -276,6 +277,7 @@ const BASE_ARTICLES: Record<string, FullArticleContent> = {
     ],
     refIds: ['REF-Q-001', 'REF-S-001', 'REF-T-003', 'REF-T-004', 'REF-I-001'],
   },
+  ...AUTHORED_M03_B01,
 };
 
 // Apply documented Phase 6 internal publication metadata solely to entries

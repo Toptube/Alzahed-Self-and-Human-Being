@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Menu, Moon, Sun, Globe, PanelLeft, PanelRight, Check, Search } from 'lucide-react';
+import { Menu, Moon, Sun, Globe, PanelLeft, PanelRight, Check, Search, ChevronRight, ChevronLeft } from 'lucide-react';
 import { AppView, Direction, LanguageCode } from '../types/encyclopedia';
 import { LANGUAGES, UIStrings } from '../data/i18n';
 
@@ -9,6 +9,10 @@ interface HeaderProps {
   theme: 'light' | 'dark';
   activeView: AppView;
   strings: UIStrings;
+  canGoBack?: boolean;
+  canGoForward?: boolean;
+  onGoBack?: () => void;
+  onGoForward?: () => void;
   onSelectView: (view: AppView) => void;
   onSelectLang: (lang: LanguageCode) => void;
   onToggleTheme: () => void;
@@ -23,6 +27,10 @@ export const Header: React.FC<HeaderProps> = ({
   theme,
   activeView,
   strings,
+  canGoBack = false,
+  canGoForward = false,
+  onGoBack,
+  onGoForward,
   onSelectView,
   onSelectLang,
   onToggleTheme,
@@ -30,6 +38,7 @@ export const Header: React.FC<HeaderProps> = ({
   onToggleSecondaryDrawer,
   onOpenSearch,
 }) => {
+  const isAr = lang === 'ar';
   const [langOpen, setLangOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
@@ -53,18 +62,20 @@ export const Header: React.FC<HeaderProps> = ({
   ];
 
   const currentLangObj = LANGUAGES.find((l) => l.code === lang) || LANGUAGES[0];
+  const BackIcon = dir === 'rtl' ? ChevronRight : ChevronLeft;
+  const ForwardIcon = dir === 'rtl' ? ChevronLeft : ChevronRight;
 
   return (
     <header className="fixed top-0 inset-x-0 z-40 h-16 bg-paper/95 backdrop-blur-md border-b border-line transition-colors">
-      <div className="h-full max-w-[1600px] mx-auto px-4 md:px-6 flex items-center justify-between gap-4">
-        {/* Zone 1: Brand Wordmark + Primary Index Trigger */}
-        <div className="flex items-center gap-3 shrink-0">
+      <div className="h-full max-w-[1600px] mx-auto px-3 sm:px-4 md:px-6 flex items-center justify-between gap-2 sm:gap-4">
+        {/* Zone 1: Index Toggle + Brand + Quiet History Back/Forward */}
+        <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
           <button
             type="button"
             onClick={onTogglePrimaryDrawer}
             aria-label={strings.actions.openMenu}
             title={strings.actions.openMenu}
-            className="w-10 h-10 flex items-center justify-center rounded-md text-ink-muted hover:text-ink hover:bg-olive-tint transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive cursor-pointer"
+            className="w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-md text-ink-muted hover:text-ink hover:bg-olive-tint transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive cursor-pointer"
           >
             <Menu className="w-5 h-5" />
           </button>
@@ -72,15 +83,40 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             type="button"
             onClick={() => onSelectView('landing')}
-            className="font-editorial text-2xl font-bold tracking-tight text-forest whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive rounded-sm px-1"
+            className="font-editorial text-xl sm:text-2xl font-bold tracking-tight text-forest whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive rounded-sm px-1"
           >
             {strings.brand}
           </button>
+
+          {(canGoBack || canGoForward) && onGoBack && onGoForward && (
+            <div className="flex items-center gap-0.5 ps-1.5 sm:ps-2 ms-0.5 sm:ms-1 border-s border-line">
+              <button
+                type="button"
+                disabled={!canGoBack}
+                onClick={onGoBack}
+                aria-label={isAr ? 'الرجوع للخطوة السابقة' : 'Back'}
+                title={isAr ? 'السابق' : 'Back'}
+                className="w-7 h-7 flex items-center justify-center rounded text-ink-muted hover:text-forest hover:bg-surface disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+              >
+                <BackIcon className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                disabled={!canGoForward}
+                onClick={onGoForward}
+                aria-label={isAr ? 'التقدم للخطوة التالية' : 'Forward'}
+                title={isAr ? 'التالي' : 'Forward'}
+                className="hidden sm:flex w-7 h-7 items-center justify-center rounded text-ink-muted hover:text-forest hover:bg-surface disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+              >
+                <ForwardIcon className="w-4 h-4" />
+              </button>
+            </div>
+          )}
         </div>
 
         {/* Zone 2: Clean Single-Line Navigation */}
         <nav
-          aria-label="Primary navigation"
+          aria-label={isAr ? 'التنقل الرئيسي' : 'Primary navigation'}
           className="hidden lg:flex items-center gap-5 xl:gap-7 text-sm font-medium text-ink-muted"
         >
           {navItems.map((item) => {
@@ -103,18 +139,18 @@ export const Header: React.FC<HeaderProps> = ({
           })}
         </nav>
 
-        {/* Zone 3: Global Search, Language Switcher, Theme Mode & Secondary Drawer */}
-        <div className="flex items-center gap-2 shrink-0">
+        {/* Zone 3: Search, Language Switcher, Theme & Tools Drawer */}
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           {onOpenSearch && (
             <button
               type="button"
               onClick={onOpenSearch}
-              aria-label={lang === 'ar' ? 'بحث شامل داخل الموسوعة' : 'Search encyclopedia'}
-              title={lang === 'ar' ? 'بحث شامل (/)' : 'Global search (/)'}
+              aria-label={isAr ? 'بحث في الموسوعة' : 'Search encyclopedia'}
+              title={isAr ? 'بحث في الموسوعة' : 'Search encyclopedia'}
               className="h-9 px-2.5 sm:px-3 flex items-center gap-1.5 rounded-md border border-line text-xs font-medium text-ink-muted hover:text-forest hover:bg-surface transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive"
             >
               <Search className="w-3.5 h-3.5 text-olive" />
-              <span className="hidden xl:inline">{lang === 'ar' ? 'بحث' : 'Search'}</span>
+              <span className="hidden xl:inline">{isAr ? 'بحث' : 'Search'}</span>
             </button>
           )}
           <div className="relative" ref={dropdownRef}>
@@ -123,17 +159,17 @@ export const Header: React.FC<HeaderProps> = ({
               onClick={() => setLangOpen((o) => !o)}
               aria-expanded={langOpen}
               aria-haspopup="listbox"
-              className="h-9 px-3 flex items-center gap-1.5 rounded-md border border-line text-xs font-medium text-ink hover:bg-surface transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive"
+              className="h-9 px-2.5 sm:px-3 flex items-center gap-1.5 rounded-md border border-line text-xs font-medium text-ink hover:bg-surface transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive"
             >
               <Globe className="w-3.5 h-3.5 text-olive" />
               <span className="hidden sm:inline">{currentLangObj.nativeName}</span>
-              <span className="sm:hidden uppercase">{currentLangObj.code}</span>
+              <span className="sm:hidden">{isAr ? 'ع' : currentLangObj.code.toUpperCase()}</span>
             </button>
 
             {langOpen && (
               <div
                 role="listbox"
-                aria-label="Language selector"
+                aria-label={isAr ? 'اختيار اللغة' : 'Language selector'}
                 className={`absolute top-11 ${
                   dir === 'rtl' ? 'left-0' : 'right-0'
                 } w-52 bg-paper border border-line-strong rounded-md shadow-lg py-1.5 z-50`}
@@ -156,10 +192,7 @@ export const Header: React.FC<HeaderProps> = ({
                           : 'text-ink hover:bg-surface'
                       }`}
                     >
-                      <span className="flex items-center gap-2">
-                        <span>{l.nativeName}</span>
-                        <span className="text-xs text-ink-subtle font-normal">{l.dir.toUpperCase()}</span>
-                      </span>
+                      <span>{l.nativeName}</span>
                       {selected && <Check className="w-3.5 h-3.5 text-forest" />}
                     </button>
                   );

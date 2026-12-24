@@ -1,5 +1,20 @@
-import { LibraryBookContent } from '../types/encyclopedia';
+import { BookChapterNode, LibraryBookContent } from '../types/encyclopedia';
 import { INTERNAL_BOOKS_PHASE7 } from './internalBooksPhase7';
+import { CLASSICAL_STUDIES_A } from './scholarStudiesClassicalA';
+import { CLASSICAL_STUDIES_B } from './scholarStudiesClassicalB';
+import { CLASSICAL_DEEP_A } from './scholarStudiesClassicalDeepA';
+import { CLASSICAL_DEEP_B } from './scholarStudiesClassicalDeepB';
+import { MODERN_STUDIES } from './scholarStudiesModern';
+import { REFS_STUDIES } from './scholarStudiesRefs';
+
+const ALL_CHAPTER_EXPANSIONS: Record<string, BookChapterNode[]> = {
+  ...CLASSICAL_STUDIES_A,
+  ...CLASSICAL_STUDIES_B,
+  ...CLASSICAL_DEEP_A,
+  ...CLASSICAL_DEEP_B,
+  ...MODERN_STUDIES,
+  ...REFS_STUDIES,
+};
 
 /**
  * Phase 6 Internal Library Reader Data («مكتبة كبار العلماء — القارئ الداخلي»)
@@ -794,8 +809,9 @@ const INTERNAL_BOOKS_BASE: LibraryBookContent[] = [
   },
 ];
 
-// Normalize existing 15 Phase 6 entries + all 26 Phase 7 additions -> 41/41 readable in-app.
-// `legal_full_text` remains strictly 0 until verified legal complete texts are imported.
+// Normalize all 41 Scholar Library works (15 Phase 6 + 26 Phase 7) and attach
+// deep multi-chapter original study coverage (3 chapters, 6–7 substantive pages each).
+// `legal_full_text` remains strictly 0 until verified complete public-domain/licensed texts are imported.
 export const INTERNAL_BOOKS_DB: LibraryBookContent[] = [
   ...INTERNAL_BOOKS_BASE.map((b) => ({
     ...b,
@@ -821,7 +837,21 @@ export const INTERNAL_BOOKS_DB: LibraryBookContent[] = [
         : 'Protected work; displays original analytical study only without reproducing copyrighted text.'),
   })),
   ...INTERNAL_BOOKS_PHASE7,
-];
+].map((b) => {
+  const expandedChapters = ALL_CHAPTER_EXPANSIONS[b.workId];
+  if (!expandedChapters) return b;
+  const isPD = b.copyrightStatus === 'public_domain';
+  return {
+    ...b,
+    chapters: expandedChapters,
+    coverageNoticeAr: isPD
+      ? 'دراسة تحليلية أصلية موسّعة من ثلاثة فصول تغطي السياق وصلب الموضوعات والقراءة النقدية بأسلوب موسوعة الزاهد (أصل الكتاب ملكية عامة، ولا تُدرَج هنا النسخة الحرفية الكاملة المحققة).'
+      : 'دراسة موضوعية وتحليلية أصلية موسّعة من ثلاثة فصول تعرض أفكار الكتاب ومحاوره بأسلوبنا الخاص احترامًا لحقوق النشر (دون نسخ النص الحرفي المحمي).',
+    coverageNoticeEn: isPD
+      ? 'Expanded three-chapter original analytical study covering context, core substance, and critical appraisal in Zahed’s own prose (public-domain original; not the verbatim full critical edition).'
+      : 'Expanded three-chapter original thematic study presenting the work’s core ideas in our own words out of respect for copyright (no protected text reproduced).',
+  };
+});
 
 export const INTERNAL_BOOK_BY_WORK_ID: Record<string, LibraryBookContent> = Object.fromEntries(
   INTERNAL_BOOKS_DB.map((b) => [b.workId, b])

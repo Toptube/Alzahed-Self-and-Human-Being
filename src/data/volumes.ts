@@ -43,6 +43,7 @@ import {
 import { SAMPLE_ARTICLES } from './articles';
 import { SCHOLARS_DB, SCHOLAR_WORKS_DB } from './scholars';
 import { INTERNAL_BOOKS_DB } from './internalBooks';
+import { GUIDED_READING_PATH, HERITAGE_SELECTED_TEXTS } from './scholarLibraryTracks';
 import {
   INTERNAL_16_STEP_CYCLE_LABELS_AR,
   INTERNAL_PUBLICATION_AUDIT_LOG,
@@ -165,18 +166,23 @@ function buildEnrichedVolumes(): VolumeNode[] {
 
         if (isInternallyPublished && sampleEntry) {
           const pubDate = sampleEntry.internalPublishedAt || sampleEntry.lastRevisedAt || '2026-12-23';
-          const isPhase8 = pubDate >= '2026-12-24';
+          const isPhase10 = book.id === 'M03.B01';
+          const isPhase8 = !isPhase10 && pubDate >= '2026-12-24';
           statusHistory = [
             ...statusHistory,
             {
               status: 'published' as const,
               date: pubDate,
-              noteAr: isPhase8
-                ? 'المرحلة الثامنة: نشر تحريري داخلي بعد إتمام دورة الـ 16 خطوة والمراجعة الداخلية الثانية. المراجعة البشرية المتخصصة لم تبدأ بعد.'
-                : 'المرحلة السادسة: نشر تحريري داخلي بعد إتمام دورة الـ 16 خطوة والمراجعة الداخلية الثانية. المراجعة البشرية المتخصصة لم تبدأ بعد.',
-              noteEn: isPhase8
-                ? 'Phase 8: internal editorial publication after 16-step cycle and 2nd internal review. Human specialist review has not started yet.'
-                : 'Phase 6: internal editorial publication after 16-step cycle and 2nd internal review. Human specialist review has not started yet.',
+              noteAr: isPhase10
+                ? 'المرحلة العاشرة: نشر تحريري داخلي بعد إتمام دورة الـ 16 خطوة والمراجعة الداخلية الثانية. المراجعة البشرية المتخصصة لم تبدأ بعد.'
+                : isPhase8
+                  ? 'المرحلة الثامنة: نشر تحريري داخلي بعد إتمام دورة الـ 16 خطوة والمراجعة الداخلية الثانية. المراجعة البشرية المتخصصة لم تبدأ بعد.'
+                  : 'المرحلة السادسة: نشر تحريري داخلي بعد إتمام دورة الـ 16 خطوة والمراجعة الداخلية الثانية. المراجعة البشرية المتخصصة لم تبدأ بعد.',
+              noteEn: isPhase10
+                ? 'Phase 10: internal editorial publication after 16-step cycle and 2nd internal review. Human specialist review has not started yet.'
+                : isPhase8
+                  ? 'Phase 8: internal editorial publication after 16-step cycle and 2nd internal review. Human specialist review has not started yet.'
+                  : 'Phase 6: internal editorial publication after 16-step cycle and 2nd internal review. Human specialist review has not started yet.',
             },
           ];
         }
@@ -471,7 +477,7 @@ export const ENCYCLOPEDIA_STATS: EncyclopediaStats = computeEncyclopediaStats();
 export function exportTaxonomySchemaJson(): string {
   return JSON.stringify(
     {
-      schemaVersion: '8.0.0',
+      schemaVersion: '10.0.0',
       project: 'ZAHED – Human & Psychology Encyclopedia in Islam',
       parentProject: 'Zahed Comprehensive Islamic Encyclopedia',
       exportedAt: new Date().toISOString(),
@@ -496,6 +502,8 @@ export function exportTaxonomySchemaJson(): string {
       scholars: SCHOLARS_DB,
       scholarWorks: SCHOLAR_WORKS_DB,
       internalBooks: INTERNAL_BOOKS_DB,
+      selectedHeritageTexts: HERITAGE_SELECTED_TEXTS,
+      guidedReadingPath: GUIDED_READING_PATH,
       references: REFERENCES_DB,
       authoredArticles: SAMPLE_ARTICLES,
       volumes: VOLUMES,

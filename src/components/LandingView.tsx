@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { ArrowLeft, ArrowRight, BookOpen } from 'lucide-react';
 import { AppView, Direction, LanguageCode } from '../types/encyclopedia';
 import { UIStrings } from '../data/i18n';
-import { ENCYCLOPEDIA_STATS, VOLUMES } from '../data/volumes';
+import { ENCYCLOPEDIA_STATS, VOLUMES, ARTICLE_BY_ID } from '../data/volumes';
 import {
   KNIGHT_ETHICS,
   OFFICIAL_INTRO_AR,
@@ -12,11 +12,19 @@ import {
 } from '../data/foundation';
 import { REFERENCES_DB } from '../data/references';
 import { EditorialImage } from './EditorialImage';
+import {
+  cleanVolumeTitle,
+  formatInteger,
+  formatNumber,
+  formatVolumeLabel,
+  sanitizeProseForReader,
+} from '../utils/editorialPresenter';
 
 interface LandingViewProps {
   lang: LanguageCode;
   dir: Direction;
   strings: UIStrings;
+  lastReadId?: string | null;
   onSelectView: (view: AppView) => void;
   onJumpToVolume: (volumeId: string) => void;
   onOpenArticle: (articleId: string) => void;
@@ -31,6 +39,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
   lang,
   dir,
   strings,
+  lastReadId,
   onSelectView,
   onJumpToVolume,
   onOpenArticle,
@@ -39,6 +48,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
   const isAr = lang === 'ar';
   const [sphereFilter, setSphereFilter] = useState<'all' | 'self' | 'family' | 'society'>('all');
   const ArrowIcon = dir === 'rtl' ? ArrowLeft : ArrowRight;
+  const lastReadArticle = lastReadId ? ARTICLE_BY_ID[lastReadId] : undefined;
 
   const introExcerpt = isAr ? OFFICIAL_INTRO_AR.slice(1, 5) : OFFICIAL_INTRO_EN.slice(1, 5);
   const filteredRelations =
@@ -102,6 +112,24 @@ export const LandingView: React.FC<LandingViewProps> = ({
               >
                 {strings.actions.readCharter}
               </button>
+              {lastReadArticle && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    onOpenBookReader
+                      ? onOpenBookReader(lastReadArticle.volumeId, lastReadArticle.id)
+                      : onOpenArticle(lastReadArticle.id)
+                  }
+                  className="py-2.5 px-4 rounded-md bg-surface/80 border border-olive/30 text-forest text-xs sm:text-sm font-medium inline-flex items-center gap-2 hover:border-olive transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive max-w-full"
+                >
+                  <BookOpen className="w-3.5 h-3.5 text-olive shrink-0" />
+                  <span className="truncate">
+                    {isAr
+                      ? `متابعة القراءة: ${lastReadArticle.titleAr}`
+                      : `Resume: ${lastReadArticle.titleEn}`}
+                  </span>
+                </button>
+              )}
             </div>
 
             <p className="text-xs text-ink-subtle mt-6 leading-relaxed">
@@ -131,114 +159,78 @@ export const LandingView: React.FC<LandingViewProps> = ({
           </div>
         </div>
 
-        {/* Full-width Live Computed Architectural Metrics Ribbon */}
+        {/* Calm Reader-Facing Encyclopedia Overview Ribbon */}
         <div className="mt-10 pt-8 border-t border-line space-y-4">
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6">
             <div>
               <div className="font-editorial text-3xl sm:text-4xl font-bold text-forest tabular-nums">
-                {ENCYCLOPEDIA_STATS.volumes}
+                {formatInteger(ENCYCLOPEDIA_STATS.volumes, lang)}
               </div>
               <div className="text-xs text-ink-muted mt-1">{strings.landing.statsVolumes}</div>
             </div>
             <div>
               <div className="font-editorial text-3xl sm:text-4xl font-bold text-forest tabular-nums">
-                {ENCYCLOPEDIA_STATS.parts}
-              </div>
-              <div className="text-xs text-ink-muted mt-1">
-                {isAr ? 'أبواب علمية' : 'Scholarly Parts'}
-              </div>
-            </div>
-            <div>
-              <div className="font-editorial text-3xl sm:text-4xl font-bold text-forest tabular-nums">
-                {ENCYCLOPEDIA_STATS.books}
+                {formatInteger(ENCYCLOPEDIA_STATS.books, lang)}
               </div>
               <div className="text-xs text-ink-muted mt-1">{strings.landing.statsBooks}</div>
             </div>
             <div>
               <div className="font-editorial text-3xl sm:text-4xl font-bold text-forest tabular-nums">
-                {ENCYCLOPEDIA_STATS.chapters}
+                {formatInteger(ENCYCLOPEDIA_STATS.published, lang)}
               </div>
               <div className="text-xs text-ink-muted mt-1">
-                {isAr ? 'فصول ومباحث' : 'Chapters & Sections'}
+                {isAr ? 'مقالات متاحة للقراءة' : 'Readable Articles'}
               </div>
             </div>
             <div>
               <div className="font-editorial text-3xl sm:text-4xl font-bold text-forest tabular-nums">
-                {ENCYCLOPEDIA_STATS.articles}
+                {formatInteger(ENCYCLOPEDIA_STATS.articles, lang)}
               </div>
               <div className="text-xs text-ink-muted mt-1">
-                {isAr ? 'إجمالي البطاقات الهيكلية' : 'Total Blueprint Entries'}
+                {isAr ? 'موضوعات الفهرس الشامل' : 'Indexed Topics'}
               </div>
             </div>
             <div>
               <div className="font-editorial text-3xl sm:text-4xl font-bold text-forest tabular-nums">
-                {ENCYCLOPEDIA_STATS.crossLinks}
+                {formatInteger(ENCYCLOPEDIA_STATS.scholarsCount, lang)}
               </div>
               <div className="text-xs text-ink-muted mt-1">
-                {isAr ? 'روابط إحالة موثقة' : 'Verified Cross-Links'}
+                {isAr ? 'عالمًا ومؤلفًا' : 'Scholars & Authors'}
+              </div>
+            </div>
+            <div>
+              <div className="font-editorial text-3xl sm:text-4xl font-bold text-forest tabular-nums">
+                {formatInteger(REFERENCES_DB.length, lang)}
+              </div>
+              <div className="text-xs text-ink-muted mt-1">
+                {isAr ? 'مرجعًا موثقًا' : 'Cited References'}
               </div>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-ink-subtle pt-2 border-t border-line/70 tabular-nums">
-            <span className="text-forest font-semibold">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-ink-subtle pt-3 border-t border-line/70 tabular-nums">
+            <span className="text-forest font-medium">
               {isAr
-                ? `المجلد الأول (M01): ${ENCYCLOPEDIA_STATS.m01AuthoredCount}/${ENCYCLOPEDIA_STATS.m01TotalCount}`
-                : `Volume I (M01): ${ENCYCLOPEDIA_STATS.m01AuthoredCount}/${ENCYCLOPEDIA_STATS.m01TotalCount}`}
+                ? `المجلد الأول مكتمل التحرير (${formatNumber(ENCYCLOPEDIA_STATS.m01AuthoredCount, lang)} من ${formatNumber(ENCYCLOPEDIA_STATS.m01TotalCount, lang)})`
+                : `Volume 1 complete (${ENCYCLOPEDIA_STATS.m01AuthoredCount} of ${ENCYCLOPEDIA_STATS.m01TotalCount})`}
             </span>
             <span aria-hidden="true">·</span>
             <span className="text-forest font-medium">
               {isAr
-                ? `مراتب النفس (M02.B01): ${ENCYCLOPEDIA_STATS.m02B01AuthoredCount}/${ENCYCLOPEDIA_STATS.m02B01TotalCount}`
-                : `Stages of the Nafs (M02.B01): ${ENCYCLOPEDIA_STATS.m02B01AuthoredCount}/${ENCYCLOPEDIA_STATS.m02B01TotalCount}`}
-            </span>
-            <span aria-hidden="true">·</span>
-            <span className="text-forest font-semibold">
-              {isAr
-                ? `منشور داخليًا: ${ENCYCLOPEDIA_STATS.published}`
-                : `Internally published: ${ENCYCLOPEDIA_STATS.published}`}
-            </span>
-            <span aria-hidden="true">·</span>
-            <span className="text-olive font-medium">
-              {isAr
-                ? `مسودات أولية: ${ENCYCLOPEDIA_STATS.drafted}`
-                : `Initial drafts: ${ENCYCLOPEDIA_STATS.drafted}`}
+                ? `المجلد الثاني مكتمل التحرير (${formatNumber(ENCYCLOPEDIA_STATS.m02AuthoredCount, lang)} من ${formatNumber(ENCYCLOPEDIA_STATS.m02TotalCount, lang)})`
+                : `Volume 2 complete (${ENCYCLOPEDIA_STATS.m02AuthoredCount} of ${ENCYCLOPEDIA_STATS.m02TotalCount})`}
             </span>
             <span aria-hidden="true">·</span>
             <span>
               {isAr
-                ? `مخطط هيكلي فقط: ${ENCYCLOPEDIA_STATS.blueprintOnly}`
-                : `Blueprint only: ${ENCYCLOPEDIA_STATS.blueprintOnly}`}
+                ? `الأعمال المقروءة في مكتبة العلماء: ${formatNumber(ENCYCLOPEDIA_STATS.editorialStudyBooksCount + ENCYCLOPEDIA_STATS.internalFullTextBooksCount, lang)} من ${formatNumber(ENCYCLOPEDIA_STATS.scholarWorksCount, lang)}`
+                : `Scholar Library readable studies: ${ENCYCLOPEDIA_STATS.editorialStudyBooksCount + ENCYCLOPEDIA_STATS.internalFullTextBooksCount} of ${ENCYCLOPEDIA_STATS.scholarWorksCount}`}
             </span>
             <span aria-hidden="true">·</span>
             <span>
               {isAr
-                ? `الكلمات المؤلفة (عربي): ${ENCYCLOPEDIA_STATS.totalWordsAr.toLocaleString('en-US')}`
-                : `Authored words (AR): ${ENCYCLOPEDIA_STATS.totalWordsAr.toLocaleString('en-US')}`}
-            </span>
-            <span aria-hidden="true">·</span>
-            <span>
-              {isAr
-                ? `مكتبة العلماء المقروءة داخليًا: ${ENCYCLOPEDIA_STATS.editorialStudyBooksCount + ENCYCLOPEDIA_STATS.internalFullTextBooksCount}/${ENCYCLOPEDIA_STATS.scholarWorksCount}`
-                : `Library readable in-app: ${ENCYCLOPEDIA_STATS.editorialStudyBooksCount + ENCYCLOPEDIA_STATS.internalFullTextBooksCount}/${ENCYCLOPEDIA_STATS.scholarWorksCount}`}
-            </span>
-            <span aria-hidden="true">·</span>
-            <span>
-              {isAr
-                ? `نص قانوني كامل: ${ENCYCLOPEDIA_STATS.legalFullTextBooksCount}`
-                : `Legal full text: ${ENCYCLOPEDIA_STATS.legalFullTextBooksCount}`}
-            </span>
-            <span aria-hidden="true">·</span>
-            <span>
-              {isAr
-                ? `مراجع: ${REFERENCES_DB.length}`
-                : `References: ${REFERENCES_DB.length}`}
-            </span>
-            <span aria-hidden="true">·</span>
-            <span>
-              {isAr
-                ? `مراجعة بشرية متخصصة: 0 (لم تبدأ)`
-                : `Human specialist reviews: 0 (not started)`}
+                ? 'تحرير داخلي — بانتظار المراجعة العلمية البشرية'
+                : 'Internal editorial release — human specialist review pending'}
             </span>
           </div>
         </div>
@@ -250,7 +242,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
             <div className="lg:col-span-5 space-y-5">
               <p className="text-xs font-medium text-olive">
-                {isAr ? 'القسم الثاني من الوثيقة التأسيسية' : 'Section II · Official Manifesto'}
+                {isAr ? 'البيان التأسيسي' : 'Official Manifesto'}
               </p>
               <h2 className="font-editorial text-3xl sm:text-4xl font-bold text-forest leading-tight">
                 {strings.landing.introHeading}
@@ -322,14 +314,16 @@ export const LandingView: React.FC<LandingViewProps> = ({
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10">
-          {ZAHED_PILLARS.map((pillar) => (
+          {ZAHED_PILLARS.map((pillar, idx) => (
             <div key={pillar.id} className="pt-6 border-t border-line">
-              <div className="font-id text-xs text-olive mb-2">{pillar.num}</div>
+              <div className="text-xs font-medium text-olive mb-2 tabular-nums">
+                {formatNumber(idx + 1, lang)}
+              </div>
               <h3 className="font-editorial text-2xl font-bold text-ink mb-2.5">
                 {isAr ? pillar.titleAr : pillar.titleEn}
               </h3>
               <p className="text-sm text-ink-muted leading-[1.85]">
-                {isAr ? pillar.bodyAr : pillar.bodyEn}
+                {sanitizeProseForReader(isAr ? pillar.bodyAr : pillar.bodyEn, lang)}
               </p>
             </div>
           ))}
@@ -361,6 +355,8 @@ export const LandingView: React.FC<LandingViewProps> = ({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {VOLUMES.map((vol) => {
               const articleCount = vol.books.reduce((acc, b) => acc + b.articles.length, 0);
+              const volLabel = formatVolumeLabel(vol.id, lang);
+              const displayTitle = cleanVolumeTitle(isAr ? vol.titleAr : vol.titleEn, vol.id, lang);
               return (
                 <button
                   key={vol.id}
@@ -370,20 +366,23 @@ export const LandingView: React.FC<LandingViewProps> = ({
                 >
                   <div>
                     <div className="flex items-center justify-between gap-3 text-xs text-ink-subtle mb-2.5">
-                      <span className="font-id text-olive font-medium">{vol.id}</span>
+                      <span className="text-olive font-medium">{volLabel}</span>
                       <span className="tabular-nums">
-                        {vol.books.length} {strings.misc.booksCount} · {articleCount}{' '}
-                        {strings.misc.articlesCount}
+                        {formatNumber(vol.books.length, lang)} {strings.misc.booksCount} ·{' '}
+                        {formatNumber(articleCount, lang)} {strings.misc.articlesCount}
                       </span>
                     </div>
                     <h3 className="font-editorial text-xl sm:text-2xl font-bold text-forest group-hover:underline underline-offset-4 decoration-olive/60 mb-2">
-                      {isAr ? vol.titleAr : vol.titleEn}
+                      {displayTitle}
                     </h3>
                     <p className="text-xs text-olive mb-3">
                       {isAr ? vol.subtitleAr : vol.subtitleEn}
                     </p>
                     <p className="text-sm text-ink-muted leading-relaxed">
-                      {isAr ? vol.descriptionAr : vol.descriptionEn}
+                      {sanitizeProseForReader(
+                        isAr ? vol.descriptionAr : vol.descriptionEn,
+                        lang
+                      )}
                     </p>
                   </div>
                 </button>
@@ -433,38 +432,41 @@ export const LandingView: React.FC<LandingViewProps> = ({
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-6">
-          {filteredRelations.map((rel) => (
-            <div
-              key={rel.id}
-              className="py-4 border-t border-line flex flex-col justify-between gap-2"
-            >
-              <div>
-                <div className="flex items-center justify-between text-xs text-ink-subtle mb-1">
-                  <span className="font-id text-olive">
-                    {String(rel.order).padStart(2, '0')}
-                  </span>
-                  <span className="font-id">
-                    {rel.linkedVolumes.join(' · ')}
-                  </span>
-                </div>
-                <h3 className="font-editorial text-lg font-bold text-ink">
-                  {isAr ? rel.titleAr : rel.titleEn}
-                </h3>
-                <p className="text-xs text-ink-muted leading-relaxed mt-1">
-                  {isAr ? rel.focusAr : rel.focusEn}
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => onJumpToVolume(rel.linkedVolumes[0])}
-                className="text-xs text-olive hover:text-forest font-medium self-start mt-1 hover:underline underline-offset-4 cursor-pointer"
+          {filteredRelations.map((rel) => {
+            const primaryVolLabel = formatVolumeLabel(rel.linkedVolumes[0], lang);
+            return (
+              <div
+                key={rel.id}
+                className="py-4 border-t border-line flex flex-col justify-between gap-2"
               >
-                {isAr
-                  ? `الانتقال إلى ${rel.linkedVolumes[0]}`
-                  : `Explore ${rel.linkedVolumes[0]}`}
-              </button>
-            </div>
-          ))}
+                <div>
+                  <div className="flex items-center justify-between text-xs text-ink-subtle mb-1">
+                    <span className="text-olive font-medium tabular-nums">
+                      {formatNumber(rel.order, lang)}
+                    </span>
+                    <span className="truncate max-w-[75%]">
+                      {rel.linkedVolumes.map((vid) => formatVolumeLabel(vid, lang)).join(' · ')}
+                    </span>
+                  </div>
+                  <h3 className="font-editorial text-lg font-bold text-ink">
+                    {isAr ? rel.titleAr : rel.titleEn}
+                  </h3>
+                  <p className="text-xs text-ink-muted leading-relaxed mt-1">
+                    {sanitizeProseForReader(isAr ? rel.focusAr : rel.focusEn, lang)}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => onJumpToVolume(rel.linkedVolumes[0])}
+                  className="text-xs text-olive hover:text-forest font-medium self-start mt-1 hover:underline underline-offset-4 cursor-pointer"
+                >
+                  {isAr
+                    ? `استكشف ${primaryVolLabel}`
+                    : `Explore ${primaryVolLabel}`}
+                </button>
+              </div>
+            );
+          })}
         </div>
       </section>
 
@@ -496,8 +498,8 @@ export const LandingView: React.FC<LandingViewProps> = ({
               {KNIGHT_ETHICS.map((item) => (
                 <div key={item.num} className="pt-3 border-t border-line">
                   <div className="flex items-baseline gap-2 mb-1">
-                    <span className="font-id text-[11px] text-olive">
-                      {String(item.num).padStart(2, '0')}
+                    <span className="text-[11px] font-medium text-olive tabular-nums">
+                      {formatNumber(item.num, lang)}
                     </span>
                     <h3 className="font-editorial text-lg font-bold text-ink">
                       {isAr ? item.ar : item.en}

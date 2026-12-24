@@ -1,8 +1,15 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { BookOpen, FileText, Library, Search, User, X } from 'lucide-react';
 import { Direction, InternalLinkTarget, LanguageCode } from '../types/encyclopedia';
 import { getSearchIndexCount, searchGlobalContent, SearchResultType } from '../utils/globalSearch';
 import { normalizeArabicText } from '../utils/readerStorage';
+import { useBodyScrollLock } from '../utils/scrollHelpers';
+import {
+  formatNumber,
+  formatVolumeLabel,
+  sanitizeProseForReader,
+} from '../utils/editorialPresenter';
 
 interface GlobalSearchModalProps {
   open: boolean;
@@ -12,10 +19,6 @@ interface GlobalSearchModalProps {
   onNavigate: (target: InternalLinkTarget) => void;
 }
 
-/**
- * Safely highlights matched terms using React `<mark>` nodes (no raw HTML injection).
- * Matches case-insensitively and preserves original text characters.
- */
 function renderHighlighted(text: string, rawQuery: string): React.ReactNode {
   const cleanQ = rawQuery.trim();
   if (!cleanQ || !text) return text;
@@ -30,7 +33,6 @@ function renderHighlighted(text: string, rawQuery: string): React.ReactNode {
     if (!normTok) continue;
     let idx = normText.indexOf(normTok);
     while (idx !== -1 && ranges.length < 16) {
-      // Only use index mapping safely when normalized length equals raw length around the slice
       if (normText.length === text.length) {
         ranges.push([idx, idx + normTok.length]);
       } else {
@@ -47,7 +49,6 @@ function renderHighlighted(text: string, rawQuery: string): React.ReactNode {
   if (ranges.length === 0) return text;
   ranges.sort((a, b) => a[0] - b[0]);
 
-  // Merge overlapping ranges
   const merged: [number, number][] = [ranges[0]];
   for (let i = 1; i < ranges.length; i++) {
     const prev = merged[merged.length - 1];
@@ -100,19 +101,21 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
     return () => window.removeEventListener('keydown', onKey);
   }, [open, onClose]);
 
+  useBodyScrollLock(open);
+
   const indexCount = useMemo(() => getSearchIndexCount(), []);
   const results = useMemo(
     () => (query.trim() ? searchGlobalContent(query, filterType, 40) : []),
     [query, filterType]
   );
 
-  if (!open) return null;
+  if (!open || typeof document === 'undefined') return null;
 
   const filters: { id: SearchResultType | 'all'; labelAr: string; labelEn: string }[] = [
     { id: 'all', labelAr: 'الكل', labelEn: 'All' },
-    { id: 'article', labelAr: 'مقالات وصفحات', labelEn: 'Articles' },
+    { id: 'article', labelAr: 'المقالات', labelEn: 'Articles' },
     { id: 'book', labelAr: 'الكتب', labelEn: 'Books' },
-    { id: 'library_work', labelAr: 'مكتبة العلماء', labelEn: 'Library Works' },
+    { id: 'library_work', labelAr: 'مكتبة العلماء', labelEn: 'Scholar Library' },
     { id: 'scholar', labelAr: 'العلماء', labelEn: 'Scholars' },
     { id: 'reference', labelAr: 'المراجع', labelEn: 'References' },
     { id: 'volume', labelAr: 'المجلدات', labelEn: 'Volumes' },
@@ -131,17 +134,30 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
     }
   };
 
-  return (
+  const humanContainerLabel = (r: (typeof results)[number]) => {
+    if (r.type === 'volume') return isAr ? 'مجلد موسوعي' : 'Volume';
+    if (r.type === 'reference') return isAr ? 'مرجع موثق' : 'Reference';
+    if (r.type === 'scholar') return isAr ? 'ترجمة عالم' : 'Scholar Profile';
+    if (r.type === 'library_work') {
+      return sanitizeProseForReader(isAr ? r.containerLabelAr : r.containerLabelEn, lang);
+    }
+    if (r.target.volumeId) {
+      return formatVolumeLabel(r.target.volumeId, lang);
+    }
+    return sanitizeProseForReader(isAr ? r.containerLabelAr : r.containerLabelEn, lang);
+  };
+
+  return createPortal(
     <div
-      className="fixed inset-0 z-50 bg-black/45 backdrop-blur-[2px] flex items-start justify-center p-4 sm:pt-16"
+      className="fixed inset-0 h-[100dvh] z-[70] bg-black/45 backdrop-blur-[2px] flex items-start justify-center p-3 sm:p-4 sm:pt-16"
       dir={dir}
       onClick={onClose}
       role="dialog"
       aria-modal="true"
-      aria-label={isAr ? 'البحث الشامل داخل الموسوعة' : 'Global Encyclopedia Search'}
+      aria-label={isAr ? 'البحث في الموسوعة' : 'Search Encyclopedia'}
     >
       <div
-        className="w-full max-w-2xl bg-paper border border-line-strong rounded-xl shadow-xl overflow-hidden flex flex-col max-h-[80vh]"
+        className="w-full max-w-2xl bg-paper border border-line-strong rounded-xl shadow-xl overflow-hidden flex flex-col max-h-[85dvh]"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="p-4 border-b border-line flex items-center gap-3">
@@ -153,8 +169,8 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
             onChange={(e) => setQuery(e.target.value)}
             placeholder={
               isAr
-                ? 'ابحث في المتون المؤلَّفة، المجلدات، الكتب، العلماء، مكتبة الكتب الـ 41، أو المراجع...'
-                : 'Search authored text, volumes, books, scholars, 41 library works, or references...'
+                ? 'ابحث في المقالات، الكتب، العلماء، أو المراجع...'
+                : 'Search articles, books, scholars, or references...'
             }
             className="flex-1 bg-transparent text-sm sm:text-base text-ink focus:outline-none"
           />
@@ -185,18 +201,18 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
           ))}
         </div>
 
-        <div className="flex-1 overflow-y-auto p-3 space-y-1.5">
+        <div className="flex-1 overflow-y-auto overscroll-contain p-3 space-y-1.5">
           {!query.trim() ? (
             <div className="py-10 px-4 text-center space-y-2">
               <p className="text-sm text-ink-muted">
                 {isAr
-                  ? `فهرس بحث محلي فوري يشمل ${indexCount} سجلًا (المتون المؤلَّفة، المجلدات، الكتب، العلماء، 41 كتابًا داخل القارئ، والمراجع).`
-                  : `Instant client-side index covering ${indexCount} records (authored texts, volumes, books, scholars, 41 in-app library works, and references).`}
+                  ? `ابحث فورًا داخل ${formatNumber(indexCount, 'ar')} مادة وكتاب وترجمة ومرجع.`
+                  : `Search instantly across ${indexCount} entries, books, scholar profiles, and references.`}
               </p>
-              <p className="text-[11px] text-ink-subtle">
+              <p className="text-xs text-ink-subtle">
                 {isAr
-                  ? 'البحث يعمل محليًا داخل المتصفح (لا يوجد خادم بحث خلفي). جرب: الفطرة، الغزالي، النفس اللوامة، الكبر، الصبر، بياجيه.'
-                  : 'Purely client-side search (no backend server). Try: fitrah, al-Ghazali, arrogance, patience, Piaget.'}
+                  ? 'جرّب مثلًا: الفطرة، الغزالي، النفس اللوامة، الكبر، الصبر، الطفولة.'
+                  : 'Try: fitrah, al-Ghazali, arrogance, patience, childhood.'}
               </p>
             </div>
           ) : results.length === 0 ? (
@@ -204,49 +220,60 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
               {isAr ? `لا توجد نتائج مطابقة لعبارة «${query}».` : `No results found for "${query}".`}
             </div>
           ) : (
-            results.map((r) => (
-              <button
-                key={r.key}
-                type="button"
-                onClick={() => {
-                  onNavigate(r.target);
-                  onClose();
-                }}
-                className="w-full p-3 rounded-lg border border-transparent hover:border-line hover:bg-surface text-start flex items-start gap-3 cursor-pointer transition-colors"
-              >
-                <div className="pt-0.5">{renderIcon(r.type)}</div>
-                <div className="min-w-0 flex-1 space-y-1">
-                  <div className="flex items-start justify-between gap-2">
-                    <span className="text-sm font-semibold text-forest line-clamp-1">
-                      {renderHighlighted(isAr ? r.titleAr : r.titleEn, query)}
-                    </span>
-                    <span className="text-[10px] text-olive shrink-0 whitespace-nowrap">
-                      {isAr ? r.containerLabelAr : r.containerLabelEn}
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-2 text-[10px]">
-                    {r.type === 'article' && (
-                      <span className={r.isAuthored ? 'text-forest font-medium' : 'text-ink-subtle'}>
-                        {r.isAuthored
-                          ? isAr ? 'مقال مؤلَّف (منشور داخليًا / مسودة)' : 'Authored article'
-                          : isAr ? 'بطاقة هيكلية مخطَّطة — لم يُؤلَّف متنها بعد' : 'Planned blueprint (not authored yet)'}
+            results.map((r) => {
+              const cleanTitle = sanitizeProseForReader(
+                (isAr ? r.titleAr : r.titleEn).replace(/^[IVX]+\s*—\s*/, ''),
+                lang
+              );
+              const cleanSnippet = sanitizeProseForReader(
+                isAr ? r.snippetAr : r.snippetEn,
+                lang
+              );
+              return (
+                <button
+                  key={r.key}
+                  type="button"
+                  onClick={() => {
+                    onNavigate(r.target);
+                    onClose();
+                  }}
+                  className="w-full p-3 rounded-lg border border-transparent hover:border-line hover:bg-surface text-start flex items-start gap-3 cursor-pointer transition-colors"
+                >
+                  <div className="pt-0.5">{renderIcon(r.type)}</div>
+                  <div className="min-w-0 flex-1 space-y-1">
+                    <div className="flex items-start justify-between gap-2">
+                      <span className="text-sm font-semibold text-forest line-clamp-1">
+                        {renderHighlighted(cleanTitle, query)}
                       </span>
+                      <span className="text-[10px] text-olive shrink-0 whitespace-nowrap">
+                        {humanContainerLabel(r)}
+                      </span>
+                    </div>
+                    {r.type === 'article' && (
+                      <div className="text-[10px]">
+                        <span className={r.isAuthored ? 'text-forest font-medium' : 'text-ink-subtle'}>
+                          {r.isAuthored
+                            ? isAr ? 'مقال متاح للقراءة' : 'Available to read'
+                            : isAr ? 'موضوع قيد الإعداد' : 'Planned topic'}
+                        </span>
+                      </div>
                     )}
                     {r.type === 'library_work' && (
-                      <span className="text-olive font-medium">
-                        {isAr ? 'دراسة / تلخيص أصلي داخل القارئ' : 'Original study/summary in-app'}
-                      </span>
+                      <div className="text-[10px] text-olive font-medium">
+                        {isAr ? 'دراسة وتلخيص أصلي' : 'Original study & summary'}
+                      </div>
                     )}
+                    <p className="text-xs text-ink-muted line-clamp-2 leading-relaxed">
+                      {renderHighlighted(cleanSnippet, query)}
+                    </p>
                   </div>
-                  <p className="text-xs text-ink-muted line-clamp-2 leading-relaxed">
-                    {renderHighlighted(isAr ? r.snippetAr : r.snippetEn, query)}
-                  </p>
-                </div>
-              </button>
-            ))
+                </button>
+              );
+            })
           )}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };

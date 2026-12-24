@@ -16,6 +16,7 @@ import {
   READER_STORAGE_EVENT,
   saveNote,
 } from '../utils/readerStorage';
+import { formatNumber } from '../utils/editorialPresenter';
 
 interface UnifiedNotesDrawerProps {
   open: boolean;
@@ -31,15 +32,6 @@ interface UnifiedNotesDrawerProps {
   onJumpToWork?: (workId: string) => void;
 }
 
-/**
- * Shared Notes, Highlights & Bookmarks drawer used identically across:
- * - ZahedBookReader
- * - InternalBookReader
- * - ArticleReader
- *
- * Syncs instantaneously via browser `localStorage` + custom event so notes created
- * in one reader appear immediately in the other. Honest disclosure: NO cloud sync exists.
- */
 export const UnifiedNotesDrawer: React.FC<UnifiedNotesDrawerProps> = ({
   open,
   lang,
@@ -62,7 +54,12 @@ export const UnifiedNotesDrawer: React.FC<UnifiedNotesDrawerProps> = ({
   const [noteTitle, setNoteTitle] = useState('');
   const [noteBody, setNoteBody] = useState('');
   const [editingNoteId, setEditingNoteId] = useState<string | null>(null);
-  const [editingTarget, setEditingTarget] = useState<{ type: 'article' | 'work'; id: string; volumeId?: string; locationLabel?: string } | null>(null);
+  const [editingTarget, setEditingTarget] = useState<{
+    type: 'article' | 'work';
+    id: string;
+    volumeId?: string;
+    locationLabel?: string;
+  } | null>(null);
   const [highlightText, setHighlightText] = useState('');
   const [highlightColor, setHighlightColor] = useState<'amber' | 'emerald' | 'sky'>('amber');
 
@@ -139,10 +136,10 @@ export const UnifiedNotesDrawer: React.FC<UnifiedNotesDrawerProps> = ({
   const resolveLabel = (type: 'article' | 'work', id: string) => {
     if (type === 'work') {
       const w = WORK_BY_ID[id];
-      return w ? (isAr ? w.titleAr : w.titleEn) : id;
+      return w ? (isAr ? w.titleAr : w.titleEn) : isAr ? 'مصنف من المكتبة' : 'Library work';
     }
     const a = ARTICLE_BY_ID[id];
-    return a ? (isAr ? a.titleAr : a.titleEn) : id;
+    return a ? (isAr ? a.titleAr : a.titleEn) : isAr ? 'موضوع في الموسوعة' : 'Encyclopedia entry';
   };
 
   const jumpToTarget = (type: 'article' | 'work', id: string) => {
@@ -155,18 +152,16 @@ export const UnifiedNotesDrawer: React.FC<UnifiedNotesDrawerProps> = ({
 
   return (
     <aside
-      aria-label={isAr ? 'لوحة الملاحظات والتظليلات الموحدة' : 'Unified Notes & Highlights Drawer'}
-      className="fixed md:relative inset-y-0 end-0 z-50 md:z-30 w-80 max-w-[92vw] bg-surface border-s border-line flex flex-col shrink-0 shadow-xl md:shadow-none h-full"
+      aria-label={isAr ? 'ملاحظاتي وتظليلاتي' : 'Notes & Highlights'}
+      className="fixed md:relative inset-y-0 end-0 z-50 md:z-30 w-80 max-w-[92vw] bg-surface border-s border-line flex flex-col shrink-0 shadow-xl md:shadow-none h-[100dvh] md:h-full"
     >
-      <div className="p-3.5 border-b border-line flex items-center justify-between gap-2 bg-paper/60">
+      <div className="p-3.5 border-b border-line flex items-center justify-between gap-2 bg-paper/60 shrink-0">
         <div>
           <h3 className="text-xs font-bold text-forest">
-            {isAr ? 'ملاحظاتي وتظليلاتي (موحد · محلي فقط)' : 'Notes & Highlights (Unified · Local)'}
+            {isAr ? 'ملاحظاتي وتظليلاتي' : 'Notes & Highlights'}
           </h3>
           <p className="text-[10px] text-ink-subtle">
-            {isAr
-              ? 'مشتركة بين قارئ الكتاب والمكتبة والمقالات (دون مزامنة سحابية)'
-              : 'Shared across Book Reader, Library & Articles (browser-local only)'}
+            {isAr ? 'تُحفظ تلقائيًا على هذا الجهاز' : 'Saved locally on this device'}
           </p>
         </div>
         <button
@@ -179,8 +174,7 @@ export const UnifiedNotesDrawer: React.FC<UnifiedNotesDrawerProps> = ({
         </button>
       </div>
 
-      {/* Current vs All Switcher */}
-      <div className="px-3.5 py-2 border-b border-line bg-surface flex items-center gap-1.5 text-[11px]">
+      <div className="px-3.5 py-2 border-b border-line bg-surface flex items-center gap-1.5 text-[11px] shrink-0">
         <button
           type="button"
           onClick={() => setTab('current')}
@@ -189,8 +183,8 @@ export const UnifiedNotesDrawer: React.FC<UnifiedNotesDrawerProps> = ({
           }`}
         >
           {isAr
-            ? `هذه المادة (${notes.length + highlights.length})`
-            : `This item (${notes.length + highlights.length})`}
+            ? `هذه الصفحة (${formatNumber(notes.length + highlights.length, 'ar')})`
+            : `This page (${notes.length + highlights.length})`}
         </button>
         <button
           type="button"
@@ -200,13 +194,12 @@ export const UnifiedNotesDrawer: React.FC<UnifiedNotesDrawerProps> = ({
           }`}
         >
           {isAr
-            ? `كل ملاحظاتي (${allNotes.length + allHighlights.length})`
+            ? `كل ملاحظاتي (${formatNumber(allNotes.length + allHighlights.length, 'ar')})`
             : `All (${allNotes.length + allHighlights.length})`}
         </button>
       </div>
 
-      <div className="flex-1 overflow-y-auto p-3.5 space-y-5">
-        {/* Add / Edit Note Form */}
+      <div className="flex-1 overflow-y-auto overscroll-contain p-3.5 space-y-5">
         {tab === 'current' && (
           <form onSubmit={handleSaveNote} className="space-y-2 p-3 rounded-lg bg-paper border border-line">
             <div className="text-xs font-semibold text-ink flex items-center gap-1.5">
@@ -214,7 +207,7 @@ export const UnifiedNotesDrawer: React.FC<UnifiedNotesDrawerProps> = ({
               <span>
                 {editingNoteId
                   ? isAr ? 'تعديل الملاحظة' : 'Edit Note'
-                  : isAr ? 'إضافة ملاحظة شخصية' : 'Add Note'}
+                  : isAr ? 'إضافة ملاحظة' : 'Add Note'}
               </span>
             </div>
             <input
@@ -228,7 +221,7 @@ export const UnifiedNotesDrawer: React.FC<UnifiedNotesDrawerProps> = ({
               rows={3}
               value={noteBody}
               onChange={(e) => setNoteBody(e.target.value)}
-              placeholder={isAr ? 'دوّن فكرتك أو سؤالك حول هذا الموضع...' : 'Write your personal note...'}
+              placeholder={isAr ? 'دوّن فكرتك أو سؤالك هنا...' : 'Write your note here...'}
               className="w-full px-2.5 py-1.5 rounded border border-line bg-canvas text-xs text-ink resize-none focus:outline-none focus:border-olive"
             />
             <div className="flex items-center gap-2">
@@ -236,7 +229,7 @@ export const UnifiedNotesDrawer: React.FC<UnifiedNotesDrawerProps> = ({
                 type="submit"
                 className="flex-1 py-1.5 rounded bg-forest text-accent-fg text-xs font-medium cursor-pointer hover:opacity-95"
               >
-                {editingNoteId ? (isAr ? 'حفظ التعديل' : 'Save') : isAr ? 'حفظ الملاحظة' : 'Save Note'}
+                {editingNoteId ? (isAr ? 'حفظ التعديل' : 'Save') : isAr ? 'حفظ' : 'Save'}
               </button>
               {editingNoteId && (
                 <button
@@ -256,17 +249,20 @@ export const UnifiedNotesDrawer: React.FC<UnifiedNotesDrawerProps> = ({
           </form>
         )}
 
-        {/* Saved Notes List */}
         <div className="space-y-2">
           {displayedNotes.length > 0 && (
             <div className="text-[11px] font-semibold text-ink-muted">
-              {isAr ? `الملاحظات (${displayedNotes.length})` : `Notes (${displayedNotes.length})`}
+              {isAr
+                ? `الملاحظات (${formatNumber(displayedNotes.length, 'ar')})`
+                : `Notes (${displayedNotes.length})`}
             </div>
           )}
           {displayedNotes.map((n) => (
             <div key={n.id} className="p-2.5 rounded-md bg-paper border border-line space-y-1.5">
               <div className="flex items-start justify-between gap-2">
-                <div className="text-xs font-semibold text-forest">{n.title || resolveLabel(n.targetType, n.targetId)}</div>
+                <div className="text-xs font-semibold text-forest">
+                  {n.title || resolveLabel(n.targetType, n.targetId)}
+                </div>
                 <div className="flex items-center gap-1.5 shrink-0">
                   <button
                     type="button"
@@ -289,34 +285,27 @@ export const UnifiedNotesDrawer: React.FC<UnifiedNotesDrawerProps> = ({
                 </div>
               </div>
               <p className="text-xs text-ink-muted whitespace-pre-wrap leading-relaxed">{n.body}</p>
-              <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] text-ink-subtle pt-1 border-t border-line/60">
-                <span className="truncate">
-                  {tab === 'all' ? (
-                    <button
-                      type="button"
-                      onClick={() => jumpToTarget(n.targetType, n.targetId)}
-                      className="text-olive hover:text-forest hover:underline cursor-pointer inline-flex items-center gap-1"
-                    >
-                      <BookOpen className="w-2.5 h-2.5" />
-                      <span className="font-id">{n.targetId}</span>
-                      <span>· {resolveLabel(n.targetType, n.targetId)}</span>
-                    </button>
-                  ) : (
-                    <span>{n.locationLabel || n.targetId}</span>
-                  )}
-                </span>
-                {tab === 'all' && n.locationLabel && <span>{n.locationLabel}</span>}
-              </div>
+              {tab === 'all' && (
+                <div className="pt-1 border-t border-line/60">
+                  <button
+                    type="button"
+                    onClick={() => jumpToTarget(n.targetType, n.targetId)}
+                    className="text-[10px] text-olive hover:text-forest hover:underline cursor-pointer inline-flex items-center gap-1"
+                  >
+                    <BookOpen className="w-2.5 h-2.5" />
+                    <span>{resolveLabel(n.targetType, n.targetId)}</span>
+                  </button>
+                </div>
+              )}
             </div>
           ))}
         </div>
 
-        {/* Add Highlight Form (on current item) */}
         {tab === 'current' && (
           <form onSubmit={handleAddHighlight} className="space-y-2 p-3 rounded-lg bg-paper border border-line">
             <div className="text-xs font-semibold text-ink flex items-center gap-1.5">
               <Highlighter className="w-3.5 h-3.5 text-amber-600" />
-              <span>{isAr ? 'حفظ مقطع مظلَّل' : 'Save Highlight'}</span>
+              <span>{isAr ? 'حفظ مقطع مميّز' : 'Save Excerpt'}</span>
             </div>
             <textarea
               rows={2}
@@ -331,7 +320,11 @@ export const UnifiedNotesDrawer: React.FC<UnifiedNotesDrawerProps> = ({
                   <button
                     key={c}
                     type="button"
-                    aria-label={c}
+                    aria-label={
+                      isAr
+                        ? c === 'amber' ? 'لون عنبري' : c === 'emerald' ? 'لون أخضر' : 'لون أزرق'
+                        : c
+                    }
                     onClick={() => setHighlightColor(c)}
                     className={`w-5 h-5 rounded-full border-2 cursor-pointer ${
                       c === 'amber' ? 'bg-amber-200' : c === 'emerald' ? 'bg-emerald-200' : 'bg-sky-200'
@@ -343,17 +336,18 @@ export const UnifiedNotesDrawer: React.FC<UnifiedNotesDrawerProps> = ({
                 type="submit"
                 className="px-3 py-1 rounded bg-forest text-accent-fg text-xs font-medium cursor-pointer"
               >
-                {isAr ? 'تظليل' : 'Highlight'}
+                {isAr ? 'حفظ' : 'Save'}
               </button>
             </div>
           </form>
         )}
 
-        {/* Highlights List */}
         {displayedHighlights.length > 0 && (
           <div className="space-y-2">
             <div className="text-[11px] font-semibold text-ink-muted">
-              {isAr ? `التظليلات (${displayedHighlights.length})` : `Highlights (${displayedHighlights.length})`}
+              {isAr
+                ? `المقاطع المحفوظة (${formatNumber(displayedHighlights.length, 'ar')})`
+                : `Highlights (${displayedHighlights.length})`}
             </div>
             {displayedHighlights.map((h) => (
               <div
@@ -374,7 +368,7 @@ export const UnifiedNotesDrawer: React.FC<UnifiedNotesDrawerProps> = ({
                       deleteHighlight(h.id);
                       reload();
                     }}
-                    aria-label={isAr ? 'حذف التظليل' : 'Delete highlight'}
+                    aria-label={isAr ? 'حذف المقطع' : 'Delete highlight'}
                     className="text-ink-subtle hover:text-red-600 shrink-0 cursor-pointer"
                   >
                     <Trash2 className="w-3 h-3" />
@@ -386,8 +380,7 @@ export const UnifiedNotesDrawer: React.FC<UnifiedNotesDrawerProps> = ({
                     onClick={() => jumpToTarget(h.targetType, h.targetId)}
                     className="text-[10px] text-olive hover:text-forest hover:underline cursor-pointer block"
                   >
-                    {h.targetId} · {resolveLabel(h.targetType, h.targetId)}
-                    {h.locationLabel ? ` (${h.locationLabel})` : ''}
+                    {resolveLabel(h.targetType, h.targetId)}
                   </button>
                 )}
               </div>
@@ -395,12 +388,15 @@ export const UnifiedNotesDrawer: React.FC<UnifiedNotesDrawerProps> = ({
           </div>
         )}
 
-        {/* Quick Bookmarks Overview in "All" Tab */}
         {tab === 'all' && bookmarks.length > 0 && (
           <div className="space-y-2 pt-3 border-t border-line">
             <div className="text-[11px] font-semibold text-ink-muted flex items-center gap-1.5">
               <Bookmark className="w-3.5 h-3.5 text-forest" />
-              <span>{isAr ? `الإشارات المرجعية (${bookmarks.length})` : `Bookmarks (${bookmarks.length})`}</span>
+              <span>
+                {isAr
+                  ? `الإشارات المرجعية (${formatNumber(bookmarks.length, 'ar')})`
+                  : `Bookmarks (${bookmarks.length})`}
+              </span>
             </div>
             <div className="space-y-1.5">
               {bookmarks.map((bid) => {
@@ -412,12 +408,12 @@ export const UnifiedNotesDrawer: React.FC<UnifiedNotesDrawerProps> = ({
                     key={bid}
                     type="button"
                     onClick={() => jumpToTarget(isWork ? 'work' : 'article', cleanId)}
-                    className="w-full p-2 rounded bg-paper border border-line hover:border-forest text-start text-[11px] cursor-pointer"
+                    className="w-full p-2.5 rounded bg-paper border border-line hover:border-forest text-start text-xs cursor-pointer"
                   >
-                    <div className="font-id text-[10px] text-olive">
-                      {isWork ? (isAr ? `مكتبة العلماء · ${cleanId}` : `Library · ${cleanId}`) : cleanId}
+                    <div className="text-[10px] text-olive">
+                      {isWork ? (isAr ? 'مكتبة العلماء' : 'Scholar Library') : isAr ? 'مقال موسوعي' : 'Article'}
                     </div>
-                    <div className="text-ink line-clamp-1">{label}</div>
+                    <div className="text-ink line-clamp-1 mt-0.5">{label}</div>
                   </button>
                 );
               })}
@@ -428,8 +424,8 @@ export const UnifiedNotesDrawer: React.FC<UnifiedNotesDrawerProps> = ({
         {tab === 'all' && allNotes.length === 0 && allHighlights.length === 0 && bookmarks.length === 0 && (
           <p className="text-xs text-ink-subtle text-center py-6 leading-relaxed">
             {isAr
-              ? 'لا توجد ملاحظات أو تظليلات أو إشارات مرجعية محفوظة بعد.'
-              : 'No saved notes, highlights, or bookmarks yet.'}
+              ? 'لا توجد ملاحظات أو إشارات مرجعية محفوظة بعد.'
+              : 'No saved notes or bookmarks yet.'}
           </p>
         )}
       </div>

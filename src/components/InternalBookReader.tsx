@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
   ArrowLeft,
   ArrowRight,
@@ -10,7 +11,6 @@ import {
   List,
   NotebookPen,
   Search,
-  ShieldAlert,
   Type,
   X,
 } from 'lucide-react';
@@ -35,20 +35,31 @@ import {
   saveLibraryBookPositionRecord,
   saveReaderFontSize,
 } from '../utils/readerStorage';
+import {
+  formatAvailabilityLabel,
+  formatContentKindLabel,
+  formatCopyrightLabel,
+  formatNumber,
+  formatPaginationText,
+  formatReferenceShortTitle,
+  sanitizeEditorialHeading,
+  sanitizeProseForReader,
+} from '../utils/editorialPresenter';
 import { UnifiedNotesDrawer } from './UnifiedNotesDrawer';
+import { forceScrollTop, useBodyScrollLock } from '../utils/scrollHelpers';
 
 const FONT_SIZE_CLASS: Record<ReaderFontSize, string> = {
-  sm: 'text-[0.94rem] leading-[1.85]',
-  base: 'text-[1.04rem] leading-[1.95]',
-  lg: 'text-[1.16rem] leading-[2.0]',
-  xl: 'text-[1.28rem] leading-[2.05]',
+  sm: 'text-[0.94rem] leading-[1.88]',
+  base: 'text-[1.04rem] leading-[1.98]',
+  lg: 'text-[1.16rem] leading-[2.05]',
+  xl: 'text-[1.28rem] leading-[2.1]',
 };
 
 const FONT_SIZE_LABELS: Record<ReaderFontSize, { ar: string; en: string }> = {
-  sm: { ar: 'صغير', en: 'S' },
-  base: { ar: 'قياسي', en: 'M' },
-  lg: { ar: 'كبير', en: 'L' },
-  xl: { ar: 'أكبر', en: 'XL' },
+  sm: { ar: 'أ-', en: 'S' },
+  base: { ar: 'أ', en: 'M' },
+  lg: { ar: 'أ+', en: 'L' },
+  xl: { ar: 'أ++', en: 'XL' },
 };
 
 interface InternalBookReaderProps {
@@ -58,8 +69,13 @@ interface InternalBookReaderProps {
   lang: LanguageCode;
   dir: Direction;
   bookmarks: string[];
+  initialChapterIdx?: number;
+  initialPageIdx?: number;
+  resumeSaved?: boolean;
   onToggleBookmark: (bookmarkId: string) => void;
   onBack: () => void;
+  onBackToWork?: () => void;
+  onOpenScholar?: (scholarId: string) => void;
   onOpenArticle: (articleId: string) => void;
   onOpenWork?: (workId: string) => void;
   onOpenReferences: (refId?: string) => void;
@@ -93,8 +109,13 @@ export const InternalBookReader: React.FC<InternalBookReaderProps> = ({
   lang,
   dir,
   bookmarks,
+  initialChapterIdx,
+  initialPageIdx,
+  resumeSaved = false,
   onToggleBookmark,
   onBack,
+  onBackToWork,
+  onOpenScholar,
   onOpenArticle,
   onOpenWork,
   onOpenReferences,
@@ -130,27 +151,67 @@ export const InternalBookReader: React.FC<InternalBookReaderProps> = ({
     return items;
   }, [book]);
 
-  const initialPos = useMemo(() => {
-    const stored = getLibraryBookPositionRecord(book.workId);
-    if (stored) {
-      const ch = book.chapters[stored.chapterIdx];
-      if (ch && ch.pages[stored.pageIdx]) {
-        return { chapterIdx: stored.chapterIdx, pageIdx: stored.pageIdx, restored: true };
+  const resolveStartPosition = (
+    targetBook: LibraryBookContent,
+    cIdx?: number,
+    pIdx?: number,
+    shouldResume?: boolean
+  ) => {
+    if (
+      typeof cIdx === 'number' &&
+      typeof pIdx === 'number' &&
+      targetBook.chapters[cIdx]?.pages[pIdx]
+    ) {
+      return { chapterIdx: cIdx, pageIdx: pIdx, restored: false };
+    }
+    if (shouldResume) {
+      const stored = getLibraryBookPositionRecord(targetBook.workId);
+      if (stored && targetBook.chapters[stored.chapterIdx]?.pages[stored.pageIdx]) {
+        return {
+          chapterIdx: stored.chapterIdx,
+          pageIdx: stored.pageIdx,
+          restored: stored.chapterIdx > 0 || stored.pageIdx > 0,
+        };
       }
     }
     return { chapterIdx: 0, pageIdx: 0, restored: false };
-  }, [book]);
+  };
+
+  const initialPos = useMemo(
+    () => resolveStartPosition(book, initialChapterIdx, initialPageIdx, resumeSaved),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [book.workId, initialChapterIdx, initialPageIdx, resumeSaved]
+  );
 
   const [chapterIdx, setChapterIdx] = useState(initialPos.chapterIdx);
   const [pageIdx, setPageIdx] = useState(initialPos.pageIdx);
   const [resumedBanner, setResumedBanner] = useState(initialPos.restored);
   const [fontSize, setFontSize] = useState<ReaderFontSize>(getReaderFontSize);
-  const [tocOpen, setTocOpen] = useState(true);
+  // Mobile-friendly default: collapsed on narrow phones, open on desktop
+  const [tocOpen, setTocOpen] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 1024 : true
+  );
   const [notesOpen, setNotesOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const [noteBadgeCount, setNoteBadgeCount] = useState(
     () => getNotesForTarget('work', book.workId).length + getHighlightsForTarget('work', book.workId).length
   );
   const [searchQuery, setSearchQuery] = useState('');
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (!notesOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setNotesOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [notesOpen]);
+
+  useBodyScrollLock(notesOpen);
 
   useEffect(() => {
     const refreshCounts = () => {
@@ -168,18 +229,13 @@ export const InternalBookReader: React.FC<InternalBookReaderProps> = ({
   }, [book.workId]);
 
   useEffect(() => {
-    const stored = getLibraryBookPositionRecord(book.workId);
-    if (stored && book.chapters[stored.chapterIdx]?.pages[stored.pageIdx]) {
-      setChapterIdx(stored.chapterIdx);
-      setPageIdx(stored.pageIdx);
-      setResumedBanner(stored.chapterIdx > 0 || stored.pageIdx > 0);
-    } else {
-      setChapterIdx(0);
-      setPageIdx(0);
-      setResumedBanner(false);
-    }
+    const resolved = resolveStartPosition(book, initialChapterIdx, initialPageIdx, resumeSaved);
+    setChapterIdx(resolved.chapterIdx);
+    setPageIdx(resolved.pageIdx);
+    setResumedBanner(resolved.restored);
     setSearchQuery('');
-  }, [book.workId, book.chapters]);
+    forceScrollTop();
+  }, [book.workId, book.chapters, initialChapterIdx, initialPageIdx, resumeSaved]);
 
   const handleFontSize = (next: ReaderFontSize) => {
     setFontSize(next);
@@ -202,20 +258,37 @@ export const InternalBookReader: React.FC<InternalBookReaderProps> = ({
   const totalPages = flattenedPages.length;
   const progressPct = totalPages > 0 ? Math.round(((flatIdx + 1) / totalPages) * 100) : 0;
 
+  const bookWordCount = useMemo(
+    () =>
+      flattenedPages.reduce((sum, fp) => {
+        const text = isAr ? fp.bodyAr : fp.bodyEn;
+        return sum + text.trim().split(/\s+/).filter(Boolean).length;
+      }, 0),
+    [flattenedPages, isAr]
+  );
+
+  const activePageText = currentPage ? (isAr ? currentPage.bodyAr : currentPage.bodyEn) : '';
+  const activePageWords = activePageText.trim().split(/\s+/).filter(Boolean).length;
+  const activePageMinutes = Math.max(1, Math.round(activePageWords / (isAr ? 165 : 200)));
+  const bookMinutes = Math.max(1, Math.round(bookWordCount / (isAr ? 165 : 200)));
+  const nextFlatPage = flatIdx < totalPages - 1 ? flattenedPages[flatIdx + 1] : null;
+  const nextEntersNewChapter = Boolean(nextFlatPage && nextFlatPage.chapterIdx !== chapterIdx);
+
   const jumpToFlatIndex = (idx: number) => {
     const target = flattenedPages[idx];
     if (!target) return;
     setChapterIdx(target.chapterIdx);
     setPageIdx(target.pageIdx);
     setResumedBanner(false);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    forceScrollTop();
   };
 
   const jumpToChapterPage = (cIdx: number, pIdx: number) => {
     setChapterIdx(cIdx);
     setPageIdx(pIdx);
     setResumedBanner(false);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (typeof window !== 'undefined' && window.innerWidth < 1024) setTocOpen(false);
+    forceScrollTop();
   };
 
   useEffect(() => {
@@ -265,13 +338,7 @@ export const InternalBookReader: React.FC<InternalBookReaderProps> = ({
         normalizeArabicText(ch.summaryEn).includes(q);
 
       ch.pages.forEach((p, pIdx) => {
-        const haystacks = [
-          p.headingAr,
-          p.headingEn,
-          p.bodyAr,
-          p.bodyEn,
-          p.quoteOriginalAr || '',
-        ];
+        const haystacks = [p.headingAr, p.headingEn, p.bodyAr, p.bodyEn, p.quoteOriginalAr || ''];
         const hitText = haystacks.find((h) => normalizeArabicText(h).includes(q));
         if (hitText || (chMatch && pIdx === 0)) {
           const sourceText =
@@ -285,55 +352,31 @@ export const InternalBookReader: React.FC<InternalBookReaderProps> = ({
             chapterIdx: cIdx,
             pageIdx: pIdx,
             digitalLocation: p.digitalLocation,
-            title: isAr ? p.headingAr : p.headingEn,
-            snippet,
+            title: sanitizeEditorialHeading(isAr ? p.headingAr : p.headingEn, lang),
+            snippet: sanitizeProseForReader(snippet, lang),
           });
         }
       });
     });
     return results;
-  }, [searchQuery, book, isAr]);
-
-  const copyrightLabel = useMemo(() => {
-    const map = {
-      public_domain: isAr ? 'ملكية عامة (الأصل التراثي / التاريخي)' : 'Public Domain (original text)',
-      open_license: isAr ? 'ترخيص مفتوح' : 'Open License',
-      authorized_permission: isAr ? 'إذن موثق' : 'Authorized Permission',
-      copyrighted_protected: isAr ? 'محمي بحقوق النشر' : 'Copyright Protected',
-    };
-    return map[book.copyrightStatus];
-  }, [book.copyrightStatus, isAr]);
-
-  const availabilityLabel = useMemo(() => {
-    const map = {
-      full_text_available: isAr ? 'نص كامل مرقمن' : 'Full Text Digitized',
-      curated_public_domain_text: isAr ? 'نصوص ملكية عامة مختارة موثقة' : 'Curated Public Domain Text',
-      editorial_study_only: isAr
-        ? 'دراسة تحليلية داخلية فقط (ليست النص الكامل للكتاب)'
-        : 'Internal Analytical Study Only (Not Full Book Text)',
-      metadata_only: isAr ? 'بيانات مرجعية فقط' : 'Metadata Only',
-    };
-    return map[book.textAvailability];
-  }, [book.textAvailability, isAr]);
+  }, [searchQuery, book, isAr, lang]);
 
   const contentTypeLabel = (ct: string) => {
     if (isAr) {
-      if (ct === 'public_domain_excerpt') return 'مقتطف تراثي ملكية عامة';
-      if (ct === 'bibliographic_note') return 'بطاقة توثيقية وسياقية';
-      if (ct === 'conceptual_analysis') return 'تحليل مفاهيمي مقارن';
-      return 'دراسة تحريرية موثقة';
+      if (ct === 'public_domain_excerpt') return 'مقتطف تراثي موثق';
+      if (ct === 'bibliographic_note') return 'تعريف وسياق';
+      if (ct === 'conceptual_analysis') return 'تحليل مفاهيمي';
+      return 'دراسة تحليلية';
     }
-    if (ct === 'public_domain_excerpt') return 'Public Domain Excerpt';
-    if (ct === 'bibliographic_note') return 'Bibliographic & Context Note';
-    if (ct === 'conceptual_analysis') return 'Comparative Conceptual Analysis';
-    return 'Editorial Study';
+    if (ct === 'public_domain_excerpt') return 'Curated Excerpt';
+    if (ct === 'bibliographic_note') return 'Context & Overview';
+    if (ct === 'conceptual_analysis') return 'Conceptual Analysis';
+    return 'Analytical Study';
   };
 
   const BackArrow = dir === 'rtl' ? ArrowRight : ArrowLeft;
   const PrevIcon = dir === 'rtl' ? ChevronRight : ChevronLeft;
   const NextIcon = dir === 'rtl' ? ChevronLeft : ChevronRight;
-
-  // Determine inner reading direction from the active text language
   const textDir: Direction = isAr ? 'rtl' : 'ltr';
 
   const pageRefObjects = useMemo(() => {
@@ -351,7 +394,6 @@ export const InternalBookReader: React.FC<InternalBookReaderProps> = ({
     [book.linkedArticleIds]
   );
 
-  // Group chapters by part label for clean TOC display
   const tocParts = useMemo(() => {
     const groups: {
       label: string;
@@ -360,7 +402,7 @@ export const InternalBookReader: React.FC<InternalBookReaderProps> = ({
     book.chapters.forEach((ch, cIdx) => {
       const label =
         (isAr ? ch.partLabelAr : ch.partLabelEn) ||
-        (isAr ? 'الفصول الدراسية' : 'Study Chapters');
+        (isAr ? 'الفصول' : 'Chapters');
       const existing = groups.find((g) => g.label === label);
       if (existing) {
         existing.chapters.push({ chapterIdx: cIdx, ch });
@@ -372,29 +414,41 @@ export const InternalBookReader: React.FC<InternalBookReaderProps> = ({
   }, [book.chapters, isAr]);
 
   return (
-    <div className="zahed-enter max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-10 space-y-6">
+    <div className="zahed-enter max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-10 space-y-6">
       {/* Top Reader Controls Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-line">
-        <div className="flex flex-wrap items-center gap-3 text-xs">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-ink-muted min-w-0">
           <button
             type="button"
-            onClick={onBack}
-            className="inline-flex items-center gap-1.5 text-forest font-medium hover:underline underline-offset-4 cursor-pointer"
+            onClick={onBackToWork || onBack}
+            className="inline-flex items-center gap-1.5 text-forest font-medium hover:underline underline-offset-4 cursor-pointer shrink-0"
           >
             <BackArrow className="w-3.5 h-3.5" />
-            <span>{isAr ? 'العودة إلى مكتبة كبار العلماء' : 'Back to Scholar Library'}</span>
+            <span>
+              {onBackToWork
+                ? isAr ? 'العودة إلى صفحة الكتاب' : 'Back to Book'
+                : isAr ? 'العودة إلى مكتبة كبار العلماء' : 'Back to Library'}
+            </span>
           </button>
-          <span className="text-line" aria-hidden="true">|</span>
-          <span className="font-id text-olive">{work.id}</span>
-          <span className="text-ink-subtle">·</span>
-          <span className="font-id text-forest">{book.refId}</span>
+          {scholar && onOpenScholar && (
+            <>
+              <span aria-hidden="true">/</span>
+              <button
+                type="button"
+                onClick={() => onOpenScholar(scholar.id)}
+                className="hover:text-forest cursor-pointer truncate max-w-[160px]"
+              >
+                {isAr ? scholar.nameAr : scholar.nameEn}
+              </button>
+            </>
+          )}
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={() => onToggleBookmark(workBookmarkId)}
-            title={isAr ? 'حفظ إشارة مرجعية لهذا الكتاب' : 'Bookmark this library work'}
+            title={isAr ? 'حفظ إشارة مرجعية' : 'Bookmark this work'}
             className={`h-9 px-3 rounded-md border text-xs inline-flex items-center gap-1.5 cursor-pointer ${
               isWorkBookmarked
                 ? 'border-forest bg-olive-tint text-forest font-medium'
@@ -402,13 +456,14 @@ export const InternalBookReader: React.FC<InternalBookReaderProps> = ({
             }`}
           >
             <Bookmark className="w-3.5 h-3.5" fill={isWorkBookmarked ? 'currentColor' : 'none'} />
-            <span className="hidden sm:inline">{isWorkBookmarked ? (isAr ? 'محفوظ' : 'Saved') : (isAr ? 'إشارة' : 'Bookmark')}</span>
+            <span className="hidden sm:inline">
+              {isWorkBookmarked ? (isAr ? 'محفوظ' : 'Saved') : (isAr ? 'إشارة' : 'Bookmark')}
+            </span>
           </button>
 
           <button
             type="button"
             onClick={() => setNotesOpen((v) => !v)}
-            title={isAr ? 'الملاحظات والتظليلات الموحدة' : 'Unified Notes & Highlights'}
             className={`h-9 px-3 rounded-md border text-xs inline-flex items-center gap-1.5 cursor-pointer ${
               notesOpen
                 ? 'border-forest bg-olive-tint text-forest font-medium'
@@ -417,7 +472,7 @@ export const InternalBookReader: React.FC<InternalBookReaderProps> = ({
           >
             <NotebookPen className="w-3.5 h-3.5 text-olive" />
             <span className="hidden sm:inline">{isAr ? 'ملاحظاتي' : 'Notes'}</span>
-            <span className="tabular-nums text-[11px]">{noteBadgeCount}</span>
+            {noteBadgeCount > 0 && <span className="text-[11px]">{formatNumber(noteBadgeCount, lang)}</span>}
           </button>
 
           <button
@@ -426,11 +481,11 @@ export const InternalBookReader: React.FC<InternalBookReaderProps> = ({
             className="h-9 px-3 rounded-md border border-line bg-paper hover:bg-surface text-xs text-ink inline-flex items-center gap-1.5 cursor-pointer"
           >
             <List className="w-3.5 h-3.5 text-olive" />
-            <span>{isAr ? (tocOpen ? 'إخفاء الفهرس' : 'إظهار الفهرس') : tocOpen ? 'Hide TOC' : 'Show TOC'}</span>
+            <span>{isAr ? (tocOpen ? 'إخفاء الفهرس' : 'فهرس الكتاب') : tocOpen ? 'Hide Contents' : 'Contents'}</span>
           </button>
 
           <div
-            className="inline-flex items-center gap-0.5 p-0.5 rounded-md border border-line bg-surface"
+            className="hidden sm:inline-flex items-center gap-0.5 p-0.5 rounded-md border border-line bg-surface"
             role="group"
             aria-label={isAr ? 'حجم خط القراءة' : 'Reading font size'}
           >
@@ -453,39 +508,33 @@ export const InternalBookReader: React.FC<InternalBookReaderProps> = ({
         </div>
       </div>
 
-      {/* Editorial Cover & Copyright Honesty Banner */}
-      <header className="p-6 sm:p-8 rounded-md bg-paper border border-line space-y-5">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+      {/* Calm Book Header & Transparent Nature Notice */}
+      <header className="p-6 sm:p-8 rounded-md bg-paper border border-line space-y-4">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="space-y-2 max-w-3xl">
-            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-ink-subtle">
-              <span className="inline-flex items-center gap-1 text-olive font-medium">
-                <BookOpen className="w-3.5 h-3.5" />
-                {isAr ? 'القارئ الداخلي لموسوعة الزاهد' : 'Zahed Internal Book Reader'}
-              </span>
-              <span aria-hidden="true">·</span>
-              <span>{isAr ? 'داخل التطبيق (لا يُحوَّل لروابط خارجية)' : 'In-App Reading'}</span>
+            <div className="inline-flex items-center gap-1.5 text-xs text-olive font-medium">
+              <BookOpen className="w-3.5 h-3.5" />
+              <span>{formatContentKindLabel(book.contentKind, lang)}</span>
             </div>
-            <h1 className="font-editorial text-3xl sm:text-4xl font-bold text-forest leading-tight">
+            <h1 className="font-editorial text-2xl sm:text-4xl font-bold text-forest leading-tight">
               {isAr ? work.titleAr : work.titleEn}
             </h1>
             <p className="text-sm text-ink-muted">
               {scholar ? (isAr ? scholar.fullNameAr : scholar.fullNameEn) : ''}
-              {work.publicationYear ? ` · ${work.publicationYear}` : ''}
+              {work.publicationYear ? ` · ${formatNumber(work.publicationYear, lang)}` : ''}
             </p>
           </div>
 
-          <div className="text-xs text-ink-subtle space-y-1 md:text-end shrink-0 tabular-nums">
-            <div className="text-ink font-medium">
-              {isAr
-                ? `الموضع الرقمي: ${currentPage?.digitalLocation || 1} من ${totalPages}`
-                : `Digital Location: ${currentPage?.digitalLocation || 1} of ${totalPages}`}
+          <div className="text-xs text-ink-subtle space-y-1.5 md:text-end shrink-0">
+            <div dir={dir} className="text-forest font-medium">
+              <bdi>{formatPaginationText(flatIdx + 1, totalPages, lang)}</bdi>
             </div>
-            <div className="text-[11px]">
+            <div className="text-[11px] text-ink-subtle">
               {isAr
-                ? 'ترقيم القارئ الرقمي الداخلي — ليس رقم الصفحة الورقية'
-                : 'Internal reader position — not a print page number'}
+                ? `${formatNumber(book.chapters.length, 'ar')} فصول · نحو ${formatNumber(bookWordCount, 'ar')} كلمة (${formatNumber(bookMinutes, 'ar')} د)`
+                : `${book.chapters.length} chapters · ~${formatNumber(bookWordCount, 'en')} words (${bookMinutes} min)`}
             </div>
-            <div className="w-44 h-1.5 rounded-full bg-surface border border-line overflow-hidden md:ms-auto mt-1.5">
+            <div className="w-40 h-1 rounded-full bg-surface border border-line overflow-hidden md:ms-auto">
               <div
                 className="h-full bg-forest transition-all duration-300"
                 style={{ width: `${progressPct}%` }}
@@ -494,62 +543,18 @@ export const InternalBookReader: React.FC<InternalBookReaderProps> = ({
           </div>
         </div>
 
-        {/* Transparent Copyright & Coverage Notice */}
-        <div className="p-4 rounded-md bg-surface/75 border border-line flex items-start gap-3 text-xs leading-relaxed">
-          <ShieldAlert className="w-4 h-4 text-olive shrink-0 mt-0.5" />
-          <div className="space-y-1.5 text-ink-muted">
-            <div className="flex flex-wrap gap-x-4 gap-y-1">
-              <span>
-                <strong className="text-ink">{isAr ? 'حالة الحقوق: ' : 'Copyright: '}</strong>
-                {copyrightLabel}
-              </span>
-              <span>
-                <strong className="text-ink">{isAr ? 'طبيعة المحتوى المتاح: ' : 'Availability: '}</strong>
-                <span className="text-forest font-medium">{availabilityLabel}</span>
-              </span>
-              {book.contentKind && (
-                <span>
-                  <strong className="text-ink">{isAr ? 'نوع العرض: ' : 'Content Kind: '}</strong>
-                  <span className="text-olive font-medium">
-                    {isAr
-                      ? book.contentKind === 'original_summary'
-                        ? 'تلخيص تحليلي أصلي'
-                        : book.contentKind === 'zahed_study'
-                          ? 'دراسة تحليلية داخلية'
-                          : 'ملكية عامة كاملة'
-                      : book.contentKind}
-                  </span>
-                </span>
-              )}
-            </div>
-            {(book.contentKind === 'original_summary' || book.contentKind === 'zahed_study' || book.textAvailability === 'editorial_study_only') && (
-              <p className="text-forest font-medium">
-                {isAr
-                  ? '«هذا عرض تلخيصي وتحليلي أصلي لموضوعات الكتاب، وليس النص الكامل للمؤلف».'
-                  : '“This is an original analytical summary and study of the book’s themes, not the author’s full verbatim text.”'}
-              </p>
-            )}
-            <p>{isAr ? book.coverageNoticeAr : book.coverageNoticeEn}</p>
-            <p className="text-ink-subtle">
-              <strong className="text-ink-muted">{isAr ? 'الطبعة المرجعية: ' : 'Edition Note: '}</strong>
-              {isAr ? book.editionDisplayAr : book.editionDisplayEn} ·{' '}
-              {isAr ? book.verificationNoteAr : book.verificationNoteEn}
-            </p>
-            {(isAr ? book.editionRightsNoteAr : book.editionRightsNoteEn) && (
-              <p className="text-ink-subtle">
-                <strong className="text-ink-muted">{isAr ? 'تمييز حقوق الأصل عن التحقيق الحديث: ' : 'Edition Rights Note: '}</strong>
-                {isAr ? book.editionRightsNoteAr : book.editionRightsNoteEn}
-              </p>
-            )}
-          </div>
-        </div>
+        <p className="text-xs text-ink-muted leading-relaxed pt-3 border-t border-line">
+          {formatAvailabilityLabel(book.textAvailability, lang)} · {formatCopyrightLabel(book.copyrightStatus, lang)}
+          {' — '}
+          {isAr ? book.coverageNoticeAr : book.coverageNoticeEn}
+        </p>
 
         {resumedBanner && (
           <div className="text-[11px] text-forest bg-olive-tint/60 border border-line rounded px-3 py-1.5 inline-flex items-center gap-2">
             <span>
               {isAr
-                ? `تم استئناف القراءة من آخر موضع محفوظ (الموضع الرقمي ${currentPage?.digitalLocation || 1}).`
-                : `Resumed from your last saved position (digital location ${currentPage?.digitalLocation || 1}).`}
+                ? `متابعة القراءة من ${formatPaginationText(flatIdx + 1, totalPages, 'ar')}`
+                : `Resumed at ${formatPaginationText(flatIdx + 1, totalPages, 'en')}`}
             </span>
             <button
               type="button"
@@ -562,11 +567,11 @@ export const InternalBookReader: React.FC<InternalBookReaderProps> = ({
         )}
       </header>
 
-      {/* Main Reader Grid: TOC + Reading Canvas */}
+      {/* Main Reader Layout */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {tocOpen && (
           <aside className="lg:col-span-4 space-y-5 p-5 rounded-md bg-paper border border-line">
-            {/* In-Book Full-Text Search */}
+            {/* In-Book Search */}
             <div className="space-y-2">
               <label className="text-xs font-semibold text-ink block" htmlFor="inbook-search">
                 {isAr ? 'بحث داخل هذا الكتاب' : 'Search inside this book'}
@@ -578,7 +583,7 @@ export const InternalBookReader: React.FC<InternalBookReaderProps> = ({
                   type="search"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder={isAr ? 'ابحث في الفصول والنصوص...' : 'Search chapters & passages...'}
+                  placeholder={isAr ? 'ابحث في الفصول...' : 'Search chapters...'}
                   className="w-full h-9 ps-9 pe-8 rounded-md bg-surface border border-line text-xs text-ink placeholder:text-ink-subtle focus:outline-none focus:ring-2 focus:ring-olive"
                 />
                 {searchQuery && (
@@ -597,7 +602,7 @@ export const InternalBookReader: React.FC<InternalBookReaderProps> = ({
                 <div className="pt-1 space-y-2 max-h-64 overflow-y-auto">
                   {searchResults.length === 0 ? (
                     <p className="text-xs text-ink-subtle py-2">
-                      {isAr ? 'لا توجد نتائج مطابقة داخل هذا الكتاب.' : 'No matches found inside this book.'}
+                      {isAr ? 'لا توجد نتائج مطابقة.' : 'No matches found.'}
                     </p>
                   ) : (
                     searchResults.map((res, idx) => (
@@ -607,10 +612,7 @@ export const InternalBookReader: React.FC<InternalBookReaderProps> = ({
                         onClick={() => jumpToChapterPage(res.chapterIdx, res.pageIdx)}
                         className="w-full p-2.5 rounded bg-olive-tint/50 border border-line hover:border-forest text-start transition-colors cursor-pointer space-y-1"
                       >
-                        <div className="flex items-center justify-between gap-2 text-[10px]">
-                          <span className="font-semibold text-forest truncate">{res.title}</span>
-                          <span className="font-id text-olive shrink-0">#{res.digitalLocation}</span>
-                        </div>
+                        <div className="text-xs font-semibold text-forest truncate">{res.title}</div>
                         <p className="text-[11px] text-ink-muted line-clamp-2 leading-relaxed">
                           {res.snippet}
                         </p>
@@ -640,8 +642,7 @@ export const InternalBookReader: React.FC<InternalBookReaderProps> = ({
                           cIdx === chapterIdx ? 'text-forest' : 'text-ink hover:text-forest'
                         }`}
                       >
-                        <span className="font-id text-olive me-1.5">{ch.chapterNum}.</span>
-                        {isAr ? ch.titleAr : ch.titleEn}
+                        {formatNumber(ch.chapterNum, lang)}. {isAr ? ch.titleAr : ch.titleEn}
                       </button>
                       <ul className="space-y-0.5 ps-4 border-s border-line">
                         {ch.pages.map((p, pIdx) => {
@@ -657,9 +658,11 @@ export const InternalBookReader: React.FC<InternalBookReaderProps> = ({
                                     : 'text-ink-muted hover:text-ink hover:bg-surface'
                                 }`}
                               >
-                                <span className="line-clamp-1">{isAr ? p.headingAr : p.headingEn}</span>
-                                <span className="font-id text-[10px] text-ink-subtle shrink-0">
-                                  {p.digitalLocation}
+                                <span className="line-clamp-1">
+                                  {sanitizeEditorialHeading(isAr ? p.headingAr : p.headingEn, lang)}
+                                </span>
+                                <span className="text-[10px] text-ink-subtle shrink-0">
+                                  {formatNumber(p.digitalLocation, lang)}
                                 </span>
                               </button>
                             </li>
@@ -672,12 +675,12 @@ export const InternalBookReader: React.FC<InternalBookReaderProps> = ({
               ))}
             </nav>
 
-            {/* Linked Encyclopedia Articles */}
+            {/* Linked Encyclopedia Topics — Human Titles Only */}
             {linkedBookArticles.length > 0 && (
               <div className="space-y-2 pt-3 border-t border-line">
                 <h3 className="text-xs font-semibold text-ink flex items-center gap-1.5">
                   <FileText className="w-3.5 h-3.5 text-olive" />
-                  <span>{isAr ? 'مقالات مرتبطة في الموسوعة' : 'Linked Encyclopedia Articles'}</span>
+                  <span>{isAr ? 'موضوعات مرتبطة في الموسوعة' : 'Related Encyclopedia Topics'}</span>
                 </h3>
                 <div className="space-y-1.5">
                   {linkedBookArticles.map((art) => (
@@ -685,12 +688,9 @@ export const InternalBookReader: React.FC<InternalBookReaderProps> = ({
                       key={art.id}
                       type="button"
                       onClick={() => onOpenArticle(art.id)}
-                      className="w-full p-2 rounded bg-surface/60 border border-line hover:border-forest text-start text-[11px] transition-colors cursor-pointer"
+                      className="w-full px-2.5 py-2 rounded bg-surface/60 border border-line hover:border-forest text-start text-xs text-ink font-medium line-clamp-1 transition-colors cursor-pointer"
                     >
-                      <div className="font-id text-[10px] text-olive">{art.id}</div>
-                      <div className="text-ink font-medium line-clamp-1">
-                        {isAr ? art.titleAr : art.titleEn}
-                      </div>
+                      {isAr ? art.titleAr : art.titleEn}
                     </button>
                   ))}
                 </div>
@@ -703,7 +703,7 @@ export const InternalBookReader: React.FC<InternalBookReaderProps> = ({
         <article
           dir={textDir}
           className={`${
-            tocOpen ? 'lg:col-span-8' : 'lg:col-span-12 max-w-4xl mx-auto w-full'
+            tocOpen ? 'lg:col-span-8' : 'lg:col-span-12 max-w-[780px] mx-auto w-full'
           } p-6 sm:p-10 rounded-md bg-paper border border-line space-y-8`}
         >
           {currentChapter && currentPage && (
@@ -714,60 +714,71 @@ export const InternalBookReader: React.FC<InternalBookReaderProps> = ({
                     {(isAr ? currentChapter.partLabelAr : currentChapter.partLabelEn) || ''}
                     {(isAr ? currentChapter.partLabelAr : currentChapter.partLabelEn) ? ' · ' : ''}
                     {isAr
-                      ? `الفصل ${currentChapter.chapterNum}: ${currentChapter.titleAr}`
+                      ? `الفصل ${formatNumber(currentChapter.chapterNum, 'ar')}: ${currentChapter.titleAr}`
                       : `Chapter ${currentChapter.chapterNum}: ${currentChapter.titleEn}`}
                   </span>
-                  <span className="font-id text-olive">
-                    {isAr
-                      ? `موضع رقمي ${currentPage.digitalLocation}`
-                      : `Location ${currentPage.digitalLocation}`}
+                  <span dir={dir} className="text-olive font-medium">
+                    <bdi>{formatPaginationText(flatIdx + 1, totalPages, lang)}</bdi>
                   </span>
                 </div>
                 <h2 className="font-editorial text-2xl sm:text-3xl font-bold text-forest leading-snug">
-                  {isAr ? currentPage.headingAr : currentPage.headingEn}
+                  {sanitizeEditorialHeading(isAr ? currentPage.headingAr : currentPage.headingEn, lang)}
                 </h2>
-                <div className="text-[11px] text-ink-subtle">
-                  {contentTypeLabel(currentPage.contentType)}
-                  {currentPage.printPageRef && (
-                    <span>
-                      {' '}
-                      · {isAr ? `صفحة ورقية: ${currentPage.printPageRef}` : `Print page: ${currentPage.printPageRef}`}
-                    </span>
-                  )}
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-ink-subtle">
+                  <span>{contentTypeLabel(currentPage.contentType)}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>
+                    {isAr
+                      ? `${formatNumber(activePageWords, 'ar')} كلمة · قراءة ~${formatNumber(activePageMinutes, 'ar')} د`
+                      : `${activePageWords} words · ~${activePageMinutes} min read`}
+                  </span>
                 </div>
+                {pageIdx === 0 && (isAr ? currentChapter.summaryAr : currentChapter.summaryEn) && (
+                  <p className="text-xs text-ink-muted leading-relaxed pt-1 max-w-[66ch]">
+                    {isAr ? currentChapter.summaryAr : currentChapter.summaryEn}
+                  </p>
+                )}
               </div>
 
-              {/* Page Body */}
+              {/* Body — clean multi-paragraph book typesetting */}
               <div className="space-y-6">
-                <p className={`text-ink max-w-prose ${FONT_SIZE_CLASS[fontSize]}`}>
-                  {isAr ? currentPage.bodyAr : currentPage.bodyEn}
-                </p>
+                <div className="space-y-4 max-w-[66ch]">
+                  {activePageText
+                    .split(/\n{2,}/)
+                    .map((para) => sanitizeProseForReader(para.trim(), lang))
+                    .filter(Boolean)
+                    .map((para, i) => (
+                      <p key={i} className={`text-ink ${FONT_SIZE_CLASS[fontSize]}`}>
+                        {para}
+                      </p>
+                    ))}
+                </div>
 
-                {currentPage.quoteOriginalAr && (
+                {currentPage.quoteOriginalAr && isAr && (
                   <blockquote
                     dir="rtl"
-                    className="p-5 rounded-md bg-olive-tint/50 border-s-2 border-forest space-y-2 max-w-prose"
+                    className="p-5 rounded-md bg-olive-tint/50 border-s-2 border-forest space-y-2 max-w-[66ch]"
                   >
                     <p className={`font-editorial text-forest ${FONT_SIZE_CLASS[fontSize]}`}>
                       «{currentPage.quoteOriginalAr}»
                     </p>
-                    {(isAr ? currentPage.quoteNoteAr : currentPage.quoteNoteEn) && (
+                    {currentPage.quoteNoteAr && (
                       <footer className="text-xs text-ink-muted">
-                        {isAr ? currentPage.quoteNoteAr : currentPage.quoteNoteEn}
+                        {sanitizeProseForReader(currentPage.quoteNoteAr, 'ar')}
                       </footer>
                     )}
                   </blockquote>
                 )}
               </div>
 
-              {/* Page Citations & Related Articles */}
+              {/* Sources & Related Topics — Zero Raw IDs */}
               <div className="pt-6 border-t border-line space-y-4">
                 {pageRefObjects.length > 0 && (
                   <div className="space-y-1.5 text-xs">
                     <div className="font-medium text-ink-muted">
-                      {isAr ? 'المرجع الموثق لهذا الموضع:' : 'Source Reference:'}
+                      {isAr ? 'المرجع المعتمد:' : 'Source Reference:'}
                     </div>
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
                       {pageRefObjects.map((ref) => (
                         <button
                           key={ref.id}
@@ -775,8 +786,7 @@ export const InternalBookReader: React.FC<InternalBookReaderProps> = ({
                           onClick={() => onOpenReferences(ref.id)}
                           className="text-start hover:underline underline-offset-4 cursor-pointer text-forest"
                         >
-                          <span className="font-id text-olive me-1">{ref.id}</span>
-                          <span>{isAr ? ref.titleAr : ref.titleEn}</span>
+                          {formatReferenceShortTitle(ref.id, lang)}
                         </button>
                       ))}
                     </div>
@@ -786,7 +796,7 @@ export const InternalBookReader: React.FC<InternalBookReaderProps> = ({
                 {currentPage.relatedArticleIds && currentPage.relatedArticleIds.length > 0 && (
                   <div className="space-y-1.5 text-xs">
                     <div className="font-medium text-ink-muted">
-                      {isAr ? 'صفحات موسوعية مرتبطة بهذا الموضع:' : 'Related Articles:'}
+                      {isAr ? 'موضوعات مرتبطة في الموسوعة:' : 'Related Topics:'}
                     </div>
                     <div className="flex flex-wrap gap-2">
                       {currentPage.relatedArticleIds.map((aid) => {
@@ -797,10 +807,9 @@ export const InternalBookReader: React.FC<InternalBookReaderProps> = ({
                             key={aid}
                             type="button"
                             onClick={() => onOpenArticle(aid)}
-                            className="px-2.5 py-1.5 rounded bg-surface border border-line hover:border-forest text-[11px] text-ink transition-colors cursor-pointer"
+                            className="px-3 py-1.5 rounded bg-surface border border-line hover:border-forest text-xs text-ink transition-colors cursor-pointer"
                           >
-                            <span className="font-id text-olive me-1.5">{aid}</span>
-                            <span>{isAr ? art.titleAr : art.titleEn}</span>
+                            {isAr ? art.titleAr : art.titleEn}
                           </button>
                         );
                       })}
@@ -809,7 +818,7 @@ export const InternalBookReader: React.FC<InternalBookReaderProps> = ({
                 )}
               </div>
 
-              {/* Prev / Next Digital Page Navigation */}
+              {/* Prev / Next Navigation */}
               <nav
                 aria-label={isAr ? 'التنقل داخل الكتاب' : 'Book pagination'}
                 className="pt-6 border-t border-line flex flex-wrap items-center justify-between gap-4"
@@ -821,11 +830,11 @@ export const InternalBookReader: React.FC<InternalBookReaderProps> = ({
                   className="h-10 px-4 rounded-md border border-line text-xs font-medium inline-flex items-center gap-1.5 text-ink hover:bg-surface disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                 >
                   <PrevIcon className="w-4 h-4" />
-                  <span>{isAr ? 'الموضع السابق' : 'Previous Location'}</span>
+                  <span>{isAr ? 'السابقة' : 'Previous'}</span>
                 </button>
 
-                <span className="text-xs text-ink-subtle tabular-nums">
-                  {flatIdx + 1} / {totalPages}
+                <span dir={dir} className="text-xs text-ink-subtle">
+                  <bdi>{formatPaginationText(flatIdx + 1, totalPages, lang)}</bdi>
                 </span>
 
                 <button
@@ -834,7 +843,15 @@ export const InternalBookReader: React.FC<InternalBookReaderProps> = ({
                   onClick={() => jumpToFlatIndex(flatIdx + 1)}
                   className="h-10 px-4 rounded-md border border-line bg-forest text-white text-xs font-medium inline-flex items-center gap-1.5 hover:opacity-95 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                 >
-                  <span>{isAr ? 'الموضع التالي' : 'Next Location'}</span>
+                  <span>
+                    {nextEntersNewChapter
+                      ? isAr
+                        ? 'الفصل التالي'
+                        : 'Next Chapter'
+                      : isAr
+                        ? 'التالية'
+                        : 'Next'}
+                  </span>
                   <NextIcon className="w-4 h-4" />
                 </button>
               </nav>
@@ -843,37 +860,39 @@ export const InternalBookReader: React.FC<InternalBookReaderProps> = ({
         </article>
       </div>
 
-      {/* Unified Notes & Highlights Drawer (same localStorage store as ZahedBookReader & ArticleReader) */}
-      {notesOpen && (
-        <div className="fixed inset-0 z-40 flex justify-end bg-black/25" onClick={() => setNotesOpen(false)}>
-          <div onClick={(e) => e.stopPropagation()} className="h-full flex">
-            <UnifiedNotesDrawer
-              open={notesOpen}
-              lang={lang}
-              targetType="work"
-              targetId={book.workId}
-              targetTitle={isAr ? work.titleAr : work.titleEn}
-              locationLabel={
-                currentPage
-                  ? isAr
-                    ? `موضع رقمي ${currentPage.digitalLocation}`
-                    : `Loc. ${currentPage.digitalLocation}`
-                  : undefined
-              }
-              bookmarks={bookmarks}
-              onClose={() => setNotesOpen(false)}
-              onJumpToArticle={(aid) => {
-                setNotesOpen(false);
-                onOpenArticle(aid);
-              }}
-              onJumpToWork={(wid) => {
-                setNotesOpen(false);
-                if (wid !== book.workId) onOpenWork?.(wid);
-              }}
-            />
-          </div>
-        </div>
-      )}
+      {/* Unified Notes & Highlights Drawer — Portaled & Viewport-Locked */}
+      {notesOpen &&
+        mounted &&
+        typeof document !== 'undefined' &&
+        createPortal(
+          <div
+            dir={dir}
+            className="fixed inset-0 h-[100dvh] z-[75] flex justify-end bg-black/35 backdrop-blur-[1px]"
+            onClick={() => setNotesOpen(false)}
+          >
+            <div onClick={(e) => e.stopPropagation()} className="h-[100dvh] flex">
+              <UnifiedNotesDrawer
+                open={notesOpen}
+                lang={lang}
+                targetType="work"
+                targetId={book.workId}
+                targetTitle={isAr ? work.titleAr : work.titleEn}
+                locationLabel={formatPaginationText(flatIdx + 1, totalPages, lang)}
+                bookmarks={bookmarks}
+                onClose={() => setNotesOpen(false)}
+                onJumpToArticle={(aid) => {
+                  setNotesOpen(false);
+                  onOpenArticle(aid);
+                }}
+                onJumpToWork={(wid) => {
+                  setNotesOpen(false);
+                  if (wid !== book.workId) onOpenWork?.(wid);
+                }}
+              />
+            </div>
+          </div>,
+          document.body
+        )}
     </div>
   );
 };

@@ -1,9 +1,10 @@
-import { ALL_ARTICLES, ALL_BOOKS, BOOK_BY_ID, VOLUME_BY_ID, VOLUMES } from '../data/volumes';
+import { ALL_ARTICLES, ALL_BOOKS, BOOK_BY_ID, VOLUMES } from '../data/volumes';
 import { SAMPLE_ARTICLES } from '../data/articles';
 import { INTERNAL_BOOKS_DB } from '../data/internalBooks';
 import { SCHOLARS_DB, WORK_BY_ID } from '../data/scholars';
 import { REFERENCES_DB } from '../data/references';
 import { InternalLinkTarget } from '../types/encyclopedia';
+import { sanitizeProseForReader } from './editorialPresenter';
 
 /**
  * Client-side full-text global search across ALL Zahed Encyclopedia content:
@@ -69,6 +70,35 @@ function makeSnippet(raw: string, queryNorm: string, maxLen = 140): string {
 
 let cachedIndex: IndexDoc[] | null = null;
 
+const AR_ORDINAL_VOL = [
+  '',
+  'المجلد الأول',
+  'المجلد الثاني',
+  'المجلد الثالث',
+  'المجلد الرابع',
+  'المجلد الخامس',
+  'المجلد السادس',
+  'المجلد السابع',
+  'المجلد الثامن',
+  'المجلد التاسع',
+  'المجلد العاشر',
+];
+
+function naturalVolumeLabel(volId: string, lang: 'ar' | 'en'): string {
+  const m = volId.match(/^M(\d{2})$/);
+  if (m) {
+    const n = parseInt(m[1], 10);
+    if (lang === 'ar') return AR_ORDINAL_VOL[n] || 'مجلد موسوعي';
+    return `Volume ${n}`;
+  }
+  return lang === 'ar' ? 'مجلد موسوعي' : 'Volume';
+}
+
+function cleanVolTitle(raw: string, lang: 'ar' | 'en'): string {
+  if (lang === 'ar') return raw.replace(/^المجلد\s+[^:]+:\s*/, '').trim();
+  return raw.replace(/^Volume\s+[^:]+:\s*/i, '').trim();
+}
+
 function buildIndex(): IndexDoc[] {
   if (cachedIndex) return cachedIndex;
   const docs: IndexDoc[] = [];
@@ -78,10 +108,10 @@ function buildIndex(): IndexDoc[] {
     docs.push({
       key: `vol:${v.id}`,
       type: 'volume',
-      titleAr: `${v.roman} — ${v.titleAr}`,
-      titleEn: `${v.roman} — ${v.titleEn}`,
-      containerLabelAr: 'مجلد موسوعي (قراءة ككتاب)',
-      containerLabelEn: 'Encyclopedia Volume (Book Reader)',
+      titleAr: `${naturalVolumeLabel(v.id, 'ar')}: ${cleanVolTitle(v.titleAr, 'ar')}`,
+      titleEn: `${naturalVolumeLabel(v.id, 'en')}: ${cleanVolTitle(v.titleEn, 'en')}`,
+      containerLabelAr: 'مجلد موسوعي',
+      containerLabelEn: 'Encyclopedia Volume',
       textAr: `${v.titleAr} ${v.subtitleAr} ${v.descriptionAr}`,
       textEn: `${v.titleEn} ${v.subtitleEn} ${v.descriptionEn}`,
       target: { type: 'book_page', id: v.id, volumeId: v.id, internalLocation: 0 },
@@ -90,14 +120,13 @@ function buildIndex(): IndexDoc[] {
 
   // Books
   for (const b of ALL_BOOKS) {
-    const v = VOLUME_BY_ID[b.volumeId];
     docs.push({
       key: `book:${b.id}`,
       type: 'book',
       titleAr: b.titleAr,
       titleEn: b.titleEn,
-      containerLabelAr: `${v?.roman || b.volumeId} · كتاب`,
-      containerLabelEn: `${v?.roman || b.volumeId} · Book`,
+      containerLabelAr: `${naturalVolumeLabel(b.volumeId, 'ar')} · كتاب`,
+      containerLabelEn: `${naturalVolumeLabel(b.volumeId, 'en')} · Book`,
       textAr: `${b.id} ${b.titleAr} ${b.purposeAr}`,
       textEn: `${b.id} ${b.titleEn} ${b.purposeEn}`,
       target: { type: 'book', id: b.id, volumeId: b.volumeId, bookId: b.id },
@@ -106,7 +135,6 @@ function buildIndex(): IndexDoc[] {
 
   // Articles (full body search when authored)
   for (const a of ALL_ARTICLES) {
-    const v = VOLUME_BY_ID[a.volumeId];
     const b = BOOK_BY_ID[a.bookId];
     const full = SAMPLE_ARTICLES[a.id];
     const bodyAr = full
@@ -131,8 +159,8 @@ function buildIndex(): IndexDoc[] {
       type: 'article',
       titleAr: a.titleAr,
       titleEn: a.titleEn,
-      containerLabelAr: `${v?.roman || a.volumeId} · ${b?.titleAr || a.bookId}`,
-      containerLabelEn: `${v?.roman || a.volumeId} · ${b?.titleEn || a.bookId}`,
+      containerLabelAr: `${naturalVolumeLabel(a.volumeId, 'ar')} · ${b?.titleAr || ''}`,
+      containerLabelEn: `${naturalVolumeLabel(a.volumeId, 'en')} · ${b?.titleEn || ''}`,
       textAr: `${a.id} ${a.titleAr} ${a.chapterTitleAr || ''} ${bodyAr}`,
       textEn: `${a.id} ${a.titleEn} ${a.chapterTitleEn || ''} ${bodyEn}`,
       target: { type: 'article', id: a.id, articleId: a.id, volumeId: a.volumeId, bookId: a.bookId },
@@ -182,8 +210,8 @@ function buildIndex(): IndexDoc[] {
       type: 'reference',
       titleAr: r.titleAr,
       titleEn: r.titleEn,
-      containerLabelAr: `قاعدة المراجع · ${r.id}`,
-      containerLabelEn: `Reference DB · ${r.id}`,
+      containerLabelAr: `المراجع · ${r.authorAr}`,
+      containerLabelEn: `References · ${r.authorEn}`,
       textAr: `${r.id} ${r.authorAr} ${r.titleAr} ${r.disciplineAr} ${r.publisherNoteAr}`,
       textEn: `${r.id} ${r.authorEn} ${r.titleEn} ${r.disciplineEn} ${r.publisherNoteEn}`,
       target: { type: 'reference', id: r.id, referenceId: r.id },
@@ -235,15 +263,31 @@ export function searchGlobalContent(
     if (d.type === 'article' && d.isAuthored) score += 2;
     if (d.key.toLowerCase().includes(qNorm)) score += 15;
 
+    const cleanDisplayTitleAr = (raw: string) =>
+      raw
+        .replace(/\s*\((?:TIIP|DSM-5-TR|DSM-5|ICD-11|APA|WHO|IASP|OCD|CBT)[^)]*\)?\s*/gi, ' ')
+        .replace(/\b(M\d{2}(?:\.[A-Z]\d{2})*|REF-[A-Z]+-\d{3}|WRK-\d{3}|SCH-\d{3})\b/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+
+    const stripRedundantAcronymParens = (raw: string) =>
+      raw.replace(/\s*\((?:TIIP|DSM-5-TR|DSM-5|ICD-11|APA|WHO|IASP|OCD|CBT)(?:[,\s—–-][^)]*)?\)?/gi, '');
+
     results.push({
       key: d.key,
       type: d.type,
-      titleAr: d.titleAr,
+      titleAr: cleanDisplayTitleAr(d.titleAr),
       titleEn: d.titleEn,
-      containerLabelAr: d.containerLabelAr,
+      containerLabelAr: cleanDisplayTitleAr(d.containerLabelAr),
       containerLabelEn: d.containerLabelEn,
-      snippetAr: makeSnippet(d.textAr, tokens[0]),
-      snippetEn: makeSnippet(d.textEn, tokens[0]),
+      snippetAr: sanitizeProseForReader(makeSnippet(stripRedundantAcronymParens(d.textAr), tokens[0]), 'ar')
+        .replace(/\b(M\d{2}(?:\.[A-Z]\d{2})*|REF-[A-Z]+-\d{3}|WRK-\d{3}|SCH-\d{3})\b/g, '')
+        .replace(/\s+/g, ' ')
+        .trim(),
+      snippetEn: sanitizeProseForReader(makeSnippet(d.textEn, tokens[0]), 'en')
+        .replace(/\b(M\d{2}(?:\.[A-Z]\d{2})*|REF-[A-Z]+-\d{3}|WRK-\d{3}|SCH-\d{3})\b/g, '')
+        .replace(/\s+/g, ' ')
+        .trim(),
       score,
       target: d.target,
       isAuthored: d.isAuthored,

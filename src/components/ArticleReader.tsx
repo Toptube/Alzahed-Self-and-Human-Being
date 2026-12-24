@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowLeft, ArrowRight, Bookmark, BookOpen, ChevronDown, NotebookPen, ShieldAlert } from 'lucide-react';
+import { createPortal } from 'react-dom';
+import { ArrowLeft, ArrowRight, Bookmark, BookOpen, ChevronDown, NotebookPen } from 'lucide-react';
 import { Direction, LanguageCode } from '../types/encyclopedia';
 import { UIStrings } from '../data/i18n';
 import { ALL_ARTICLES, ARTICLE_BY_ID, BOOK_BY_ID, VOLUME_BY_ID } from '../data/volumes';
@@ -11,7 +12,20 @@ import { SCHOLARS_BY_REF_ID, WORK_BY_ID } from '../data/scholars';
 import { INTERNAL_BOOK_BY_WORK_ID } from '../data/internalBooks';
 import { INTERNAL_AUDIT_BY_ARTICLE_ID } from '../data/internalPublicationLog';
 import { getHighlightsForTarget, getNotesForTarget, READER_STORAGE_EVENT } from '../utils/readerStorage';
+import {
+  cleanVolumeTitle,
+  formatEditorialDate,
+  formatNumber,
+  formatPaginationText,
+  formatReferenceLine,
+  formatReferenceShortTitle,
+  formatSourceClassLabel,
+  formatVolumeLabel,
+  sanitizeEditorialHeading,
+  sanitizeProseForReader,
+} from '../utils/editorialPresenter';
 import { UnifiedNotesDrawer } from './UnifiedNotesDrawer';
+import { useBodyScrollLock } from '../utils/scrollHelpers';
 
 interface ArticleReaderProps {
   articleId: string;
@@ -50,9 +64,26 @@ export const ArticleReader: React.FC<ArticleReaderProps> = ({
   const [auditOpen, setAuditOpen] = useState(false);
   const [notesOpen, setNotesOpen] = useState(false);
   const [noteCount, setNoteCount] = useState(0);
+  const [mounted, setMounted] = useState(false);
   const article = ARTICLE_BY_ID[articleId];
 
   useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (!notesOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setNotesOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [notesOpen]);
+
+  useBodyScrollLock(notesOpen);
+
+  useEffect(() => {
+    setAuditOpen(false);
     const sync = () => {
       setNoteCount(
         getNotesForTarget('article', articleId).length +
@@ -87,11 +118,12 @@ export const ArticleReader: React.FC<ArticleReaderProps> = ({
   const book = BOOK_BY_ID[article.bookId];
   const fullContent = SAMPLE_ARTICLES[article.id];
   const internalAudit = INTERNAL_AUDIT_BY_ARTICLE_ID[article.id];
-  const isInternallyPublished =
-    article.status === 'published' || fullContent?.publicationStatus === 'published';
   const linkedWorks = (fullContent?.linkedWorkIds || [])
     .map((wid) => WORK_BY_ID[wid])
     .filter((w): w is NonNullable<typeof w> => Boolean(w));
+
+  const volumeArticles = volume.books.flatMap((b) => b.articles);
+  const volPageIdx = volumeArticles.findIndex((a) => a.id === article.id);
 
   const currentIdx = ALL_ARTICLES.findIndex((a) => a.id === article.id);
   const prevArticle = currentIdx > 0 ? ALL_ARTICLES[currentIdx - 1] : null;
@@ -108,55 +140,22 @@ export const ArticleReader: React.FC<ArticleReaderProps> = ({
     .map((rid) => REFERENCES_DB.find((r) => r.id === rid))
     .filter((r): r is NonNullable<typeof r> => !!r);
 
-  const roleLabels = isAr
-    ? { foundational: 'صفحة تأسيسية', applied: 'صفحة تطبيقية', reference: 'صفحة مرجعية', index: 'صفحة فهرسية' }
-    : { foundational: 'Foundational', applied: 'Applied', reference: 'Reference', index: 'Index' };
-
-  const reviewLabels = isAr
-    ? {
-        not_started: 'لم تبدأ المراجعة',
-        pending_sharia: 'بانتظار المراجعة الشرعية',
-        pending_scientific: 'بانتظار المراجعة العلمية',
-        pending_linguistic: 'بانتظار المراجعة اللغوية',
-        reviewed: 'تمت المراجعة',
-        approved: 'معتمد',
-      }
-    : {
-        not_started: 'Review not started',
-        pending_sharia: 'Pending Sharia review',
-        pending_scientific: 'Pending scientific review',
-        pending_linguistic: 'Pending linguistic review',
-        reviewed: 'Reviewed',
-        approved: 'Approved',
-      };
-
-  const verificationLabels = isAr
-    ? {
-        structural_only: 'هيكل تعريفي فقط',
-        source_pending: 'مصادر أولية بانتظار توثيق الطبعات',
-        partially_verified: 'تحقق جزئي',
-        verified: 'موثق',
-      }
-    : {
-        structural_only: 'Structural blueprint only',
-        source_pending: 'Sources awaiting edition audit',
-        partially_verified: 'Partially verified',
-        verified: 'Verified',
-      };
-
   const BackArrow = dir === 'rtl' ? ArrowRight : ArrowLeft;
   const PrevArrow = dir === 'rtl' ? ArrowRight : ArrowLeft;
   const NextArrow = dir === 'rtl' ? ArrowLeft : ArrowRight;
 
+  const volumeLabel = formatVolumeLabel(volume.id, lang);
+  const volShortTitle = cleanVolumeTitle(isAr ? volume.titleAr : volume.titleEn, volume.id, lang);
+
   return (
-    <div className="zahed-enter max-w-[920px] mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
-      {/* Top Breadcrumb & Bookmark Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-line mb-8">
-        <div className="flex flex-wrap items-center gap-2 text-xs text-ink-muted">
+    <div className="zahed-enter max-w-[820px] mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+      {/* Clean Human Breadcrumb & Reading Actions */}
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-line mb-9">
+        <div className="flex flex-wrap items-center gap-1.5 text-xs text-ink-muted min-w-0">
           <button
             type="button"
             onClick={onBack}
-            className="inline-flex items-center gap-1.5 text-forest font-medium hover:underline underline-offset-4 cursor-pointer"
+            className="inline-flex items-center gap-1 text-forest font-medium hover:underline underline-offset-4 cursor-pointer shrink-0"
           >
             <BackArrow className="w-3.5 h-3.5" />
             <span>{strings.actions.backToIndex}</span>
@@ -165,20 +164,12 @@ export const ArticleReader: React.FC<ArticleReaderProps> = ({
           <button
             type="button"
             onClick={() => onJumpToVolume(volume.id)}
-            className="hover:text-forest cursor-pointer"
+            className="hover:text-forest cursor-pointer truncate"
           >
-            {volume.id}
+            {volumeLabel}
           </button>
-          {article.partCode && (
-            <>
-              <span aria-hidden="true">/</span>
-              <span className="text-ink-subtle">{article.partCode}</span>
-            </>
-          )}
           <span aria-hidden="true">/</span>
-          <span className="text-ink-subtle">{book.id}</span>
-          <span aria-hidden="true">/</span>
-          <span className="text-ink-subtle">{article.chapterCode}</span>
+          <span className="text-ink-subtle truncate">{isAr ? book.titleAr : book.titleEn}</span>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -186,10 +177,10 @@ export const ArticleReader: React.FC<ArticleReaderProps> = ({
             <button
               type="button"
               onClick={() => onOpenBookReader(volume.id, article.id)}
-              className="h-9 px-3.5 rounded-md border border-forest/30 bg-olive-tint/60 text-forest hover:border-forest text-xs font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+              className="h-9 px-3 rounded-md border border-forest/30 bg-olive-tint/60 text-forest hover:border-forest text-xs font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer"
             >
               <BookOpen className="w-3.5 h-3.5" />
-              <span>{isAr ? 'اقرأ داخل كتاب المجلد' : 'Read in Volume Book'}</span>
+              <span>{isAr ? 'وضع الكتاب' : 'Book Mode'}</span>
             </button>
           )}
           <button
@@ -199,355 +190,190 @@ export const ArticleReader: React.FC<ArticleReaderProps> = ({
           >
             <NotebookPen className="w-3.5 h-3.5 text-olive" />
             <span>{isAr ? 'ملاحظاتي' : 'Notes'}</span>
-            <span className="tabular-nums text-[11px]">{noteCount}</span>
+            {noteCount > 0 && <span className="text-[11px]">{formatNumber(noteCount, lang)}</span>}
           </button>
           <button
             type="button"
             onClick={() => onToggleBookmark(article.id)}
-            className={`h-9 px-3.5 rounded-md border text-xs font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
+            className={`h-9 px-3 rounded-md border text-xs font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
               isBookmarked
                 ? 'border-forest bg-olive-tint text-forest'
                 : 'border-line text-ink-muted hover:text-ink hover:bg-surface'
             }`}
           >
             <Bookmark className={`w-3.5 h-3.5 ${isBookmarked ? 'fill-forest' : ''}`} />
-            <span>{isBookmarked ? strings.actions.bookmarked : strings.actions.bookmark}</span>
+            <span className="hidden sm:inline">
+              {isBookmarked ? strings.actions.bookmarked : strings.actions.bookmark}
+            </span>
           </button>
         </div>
       </div>
 
-      {/* Article Header — Scholarly Title First, ID Quietly Subordinated */}
-      <header className="mb-10 space-y-3">
-        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-ink-subtle">
-          <span className={isInternallyPublished ? 'font-semibold text-forest' : 'font-medium text-olive'}>
-            {isInternallyPublished
-              ? isAr
-                ? 'منشور داخليًا (دورة 16 خطوة + مراجعة داخلية ثانية)'
-                : 'Internally Published (16-step + 2nd internal pass)'
-              : fullContent
-                ? strings.misc.sampleArticleLabel
-                : strings.misc.blueprintLabel}
+      {/* Article Header — Pure Book-Page Dignity */}
+      <header className="mb-10 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-olive">
+          <span>
+            {volumeLabel}: {volShortTitle}
+            {article.partTitleAr && ` · ${isAr ? article.partTitleAr : article.partTitleEn}`}
           </span>
-          {article.role && (
-            <>
-              <span aria-hidden="true">·</span>
-              <span>{roleLabels[article.role]}</span>
-            </>
+          {volPageIdx >= 0 && (
+            <span dir={dir} className="text-ink-subtle">
+              <bdi>{formatPaginationText(volPageIdx + 1, volumeArticles.length, lang)}</bdi>
+            </span>
           )}
-          <span aria-hidden="true">·</span>
-          <span>{strings.statusLabels[article.status]}</span>
-          {(fullContent?.internalPublishedAt || fullContent?.lastRevisedAt) && (
-            <>
-              <span aria-hidden="true">·</span>
-              <span className="font-id">
-                {fullContent.internalPublishedAt || fullContent.lastRevisedAt}
-              </span>
-            </>
-          )}
-          <span aria-hidden="true">·</span>
-          <span>{strings.misc.readingModeNote}</span>
         </div>
 
-        <h1 className="font-editorial text-3xl sm:text-5xl font-bold text-forest leading-[1.2]">
+        <h1 className="font-editorial text-3xl sm:text-4xl md:text-[2.8rem] font-bold text-forest leading-[1.24]">
           {isAr ? article.titleAr : article.titleEn}
         </h1>
 
-        <p className="text-base sm:text-lg text-ink-muted leading-relaxed max-w-prose">
-          {isAr ? article.summaryAr : article.summaryEn}
+        <p className="text-base sm:text-lg text-ink-muted leading-[1.9] max-w-[66ch]">
+          {sanitizeProseForReader(isAr ? article.summaryAr : article.summaryEn, lang)}
         </p>
 
-        <div className="pt-2 text-xs text-ink-subtle space-y-1">
-          <div>
-            {isAr ? volume.titleAr : volume.titleEn}
-            {article.partTitleAr && (
-              <>
-                <span className="mx-1.5" aria-hidden="true">·</span>
-                {isAr ? article.partTitleAr : article.partTitleEn}
-              </>
+        {article.chapterTitleAr && (
+          <p className="text-xs text-ink-subtle pt-1">
+            {isAr ? book.titleAr : book.titleEn} ·{' '}
+            {sanitizeEditorialHeading(
+              isAr ? article.chapterTitleAr : article.chapterTitleEn || '',
+              lang
             )}
-          </div>
-          <div>
-            {isAr ? book.titleAr : book.titleEn}
-            <span className="mx-1.5" aria-hidden="true">·</span>
-            {isAr ? article.chapterTitleAr : article.chapterTitleEn}
-          </div>
-        </div>
+          </p>
+        )}
       </header>
 
-      {/* Main Article Body OR Blueprint Scaffold */}
+      {/* Main Article Prose OR Clean Planned Topic Card */}
       {fullContent ? (
         <article className="space-y-10">
-          <div className="p-4 rounded-md bg-surface/65 border border-line space-y-2.5 text-xs text-ink-muted leading-relaxed">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="inline-flex items-center gap-1.5 text-forest font-medium">
-                <ShieldAlert className="w-3.5 h-3.5 text-olive shrink-0" />
-                <span>
-                  {isInternallyPublished
-                    ? isAr
-                      ? 'منشور تحريريًا داخل التطبيق — المراجعة البشرية المتخصصة لم تبدأ بعد'
-                      : 'Internal Editorial Publication — Human Specialist Review Not Started'
-                    : isAr
-                      ? 'مسودة أولية — بانتظار المراجعة التحريرية والبشرية'
-                      : 'Draft — Awaiting Editorial & Human Review'}
-                </span>
-              </div>
-              {(fullContent.secondReviewSummaryAr || internalAudit) && (
-                <button
-                  type="button"
-                  onClick={() => setAuditOpen((o) => !o)}
-                  className="inline-flex items-center gap-1 text-forest hover:underline underline-offset-4 cursor-pointer"
-                >
-                  <span>{isAr ? 'سجل المراجعة الداخلية' : 'Internal Review Log'}</span>
-                  <ChevronDown
-                    className={`w-3.5 h-3.5 transition-transform ${auditOpen ? 'rotate-180' : ''}`}
-                  />
-                </button>
-              )}
-            </div>
+          {fullContent.sections.map((sec) => {
+            const cleanHeading = sanitizeEditorialHeading(
+              isAr ? sec.headingAr : sec.headingEn,
+              lang
+            );
+            const cleanBody = sanitizeProseForReader(
+              isAr ? sec.bodyAr : sec.bodyEn,
+              lang
+            );
+            const rawBullets = isAr ? sec.bulletsAr : sec.bulletsEn;
+            const cleanBullets = rawBullets
+              ? rawBullets.map((b) => sanitizeProseForReader(b, lang))
+              : null;
 
-            {(isAr ? fullContent.editorialNoteAr : fullContent.editorialNoteEn) && (
-              <p>
-                <strong className="text-ink">
-                  {isAr ? 'حالة التحرير والتوثيق: ' : 'Editorial & Citation Status: '}
-                </strong>
-                {isAr ? fullContent.editorialNoteAr : fullContent.editorialNoteEn}
-              </p>
-            )}
-            {(isAr ? fullContent.reviewNoteAr : fullContent.reviewNoteEn) && (
-              <p className="text-ink-subtle">
-                <strong className="text-ink-muted">
-                  {isAr ? 'حالة المراجعة البشرية: ' : 'Human Review Status: '}
-                </strong>
-                {isAr ? fullContent.reviewNoteAr : fullContent.reviewNoteEn}
-              </p>
-            )}
-
-            {auditOpen && (fullContent.secondReviewSummaryAr || internalAudit) && (
-              <div className="pt-3 mt-2 border-t border-line space-y-2.5">
-                {(isAr ? fullContent.secondReviewSummaryAr : fullContent.secondReviewSummaryEn) && (
-                  <p className="text-ink">
-                    <strong className="text-forest">
-                      {isAr ? 'ملخص المراجعة الداخلية الثانية: ' : '2nd Internal Review: '}
-                    </strong>
-                    {isAr ? fullContent.secondReviewSummaryAr : fullContent.secondReviewSummaryEn}
-                  </p>
-                )}
-                {internalAudit && (
-                  <div className="text-[11px] text-ink-subtle">
-                    {isAr
-                      ? `خطوات دورة التأليف والمراجعة الداخلية المكتملة: ${internalAudit.cycleStepsCompleted}/16 · تاريخ الدورة: ${internalAudit.cycleCompletedAt} · المراجعة البشرية المتخصصة: غير مكتملة (لم تبدأ)`
-                      : `Internal cycle steps completed: ${internalAudit.cycleStepsCompleted}/16 · Date: ${internalAudit.cycleCompletedAt} · Human specialist review: false`}
-                  </div>
-                )}
-                {(isAr
-                  ? fullContent.secondReviewFixesAr || internalAudit?.fixesMadeAr
-                  : fullContent.secondReviewFixesEn || internalAudit?.fixesMadeEn
-                )?.length ? (
-                  <div>
-                    <div className="font-medium text-ink mb-1">
-                      {isAr ? 'تصحيحات نُفِّذت في المراجعة الثانية:' : 'Fixes in 2nd Internal Pass:'}
-                    </div>
-                    <ul className="list-disc ps-5 space-y-1">
-                      {(isAr
-                        ? fullContent.secondReviewFixesAr || internalAudit?.fixesMadeAr || []
-                        : fullContent.secondReviewFixesEn || internalAudit?.fixesMadeEn || []
-                      ).map((fix, i) => (
-                        <li key={i}>{fix}</li>
-                      ))}
-                    </ul>
-                  </div>
-                ) : null}
-                {(isAr
-                  ? fullContent.openVerificationItemsAr || internalAudit?.openVerificationItemsAr
-                  : fullContent.openVerificationItemsEn || internalAudit?.openVerificationItemsEn
-                )?.length ? (
-                  <div>
-                    <div className="font-medium text-olive mb-1">
-                      {isAr
-                        ? 'بنود تحقق ومراجعة بشرية مفتوحة (بشفافية):'
-                        : 'Open Verification / Human Review Items:'}
-                    </div>
-                    <ul className="list-disc ps-5 space-y-1 text-ink-subtle">
-                      {(isAr
-                        ? fullContent.openVerificationItemsAr || internalAudit?.openVerificationItemsAr || []
-                        : fullContent.openVerificationItemsEn || internalAudit?.openVerificationItemsEn || []
-                      ).map((item, i) => (
-                        <li key={i}>{item}</li>
-                      ))}
-                    </ul>
-                  </div>
-                ) : null}
-              </div>
-            )}
-          </div>
-
-          {fullContent.sections.map((sec) => (
-            <section key={sec.key} className="space-y-3.5 pb-8 border-b border-line">
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h2 className="font-editorial text-2xl sm:text-3xl font-bold text-ink">
-                  {isAr ? sec.headingAr : sec.headingEn}
-                </h2>
-                {sec.epistemicTag && (
-                  <span className="text-[11px] text-ink-subtle font-id shrink-0">
-                    {sec.epistemicTag} · {strings.sourceLabels[sec.epistemicTag]}
-                  </span>
-                )}
-              </div>
-              <p className="text-[1.04rem] text-ink leading-[1.95] max-w-prose">
-                {isAr ? sec.bodyAr : sec.bodyEn}
-              </p>
-              {(isAr ? sec.bulletsAr : sec.bulletsEn) && (
-                <ul className="space-y-2.5 ps-6 list-disc marker:text-olive pt-1 max-w-prose">
-                  {(isAr ? sec.bulletsAr! : sec.bulletsEn!).map((b, i) => (
-                    <li key={i} className="text-[0.98rem] text-ink-muted leading-[1.85]">
-                      {b}
-                    </li>
-                  ))}
-                </ul>
-              )}
-              {sec.citationIds && sec.citationIds.length > 0 && (
-                <div className="pt-2 flex flex-wrap gap-1.5">
-                  {sec.citationIds.map((rid) => {
-                    const refObj = REFERENCES_DB.find((r) => r.id === rid);
-                    return (
-                      <button
-                        key={rid}
-                        type="button"
-                        onClick={() => onOpenReference?.(rid)}
-                        title={refObj ? (isAr ? refObj.titleAr : refObj.titleEn) : rid}
-                        className="font-id text-[11px] px-2 py-0.5 rounded border border-line bg-surface hover:border-forest text-olive hover:text-forest transition-colors cursor-pointer"
-                      >
-                        {rid}
-                      </button>
-                    );
-                  })}
+            return (
+              <section key={sec.key} className="space-y-4 pb-8 border-b border-line">
+                <div className="space-y-1">
+                  <h2 className="font-editorial text-2xl sm:text-[1.75rem] font-bold text-ink leading-snug">
+                    {cleanHeading}
+                  </h2>
+                  {sec.epistemicTag && (
+                    <p className="text-[11px] text-olive">
+                      {formatSourceClassLabel(sec.epistemicTag, lang)}
+                    </p>
+                  )}
                 </div>
-              )}
-            </section>
-          ))}
+                <p className="text-[1.06rem] text-ink leading-[2.0] max-w-[66ch]">
+                  {cleanBody}
+                </p>
+                {cleanBullets && cleanBullets.length > 0 && (
+                  <ul className="space-y-2.5 ps-6 list-disc marker:text-olive pt-1 max-w-[66ch]">
+                    {cleanBullets.map((b, i) => (
+                      <li key={i} className="text-[1rem] text-ink-muted leading-[1.9]">
+                        {b}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {sec.citationIds && sec.citationIds.length > 0 && (
+                  <div className="pt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-ink-subtle">
+                    <span className="font-medium text-ink-muted">{isAr ? 'مصادر هذا المبحث:' : 'Sources:'}</span>
+                    {sec.citationIds.map((rid) => {
+                      const refObj = REFERENCES_DB.find((r) => r.id === rid);
+                      if (!refObj) return null;
+                      return (
+                        <button
+                          key={rid}
+                          type="button"
+                          onClick={() => onOpenReference?.(rid)}
+                          className="text-olive hover:text-forest hover:underline underline-offset-4 transition-colors cursor-pointer text-start"
+                        >
+                          {formatReferenceShortTitle(rid, lang)}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </section>
+            );
+          })}
 
           {/* Common Misconceptions */}
-          <section className="space-y-3 pb-8 border-b border-line">
-            <h2 className="font-editorial text-2xl font-bold text-forest">
-              {strings.misc.commonMistakes}
-            </h2>
-            <ul className="space-y-2.5 ps-6 list-disc marker:text-olive max-w-prose">
-              {(isAr ? fullContent.misconceptionsAr : fullContent.misconceptionsEn).map((m, i) => (
-                <li key={i} className="text-sm text-ink-muted leading-[1.8]">
-                  {m}
-                </li>
-              ))}
-            </ul>
-          </section>
+          {(isAr ? fullContent.misconceptionsAr : fullContent.misconceptionsEn).length > 0 && (
+            <section className="space-y-3 pb-8 border-b border-line">
+              <h2 className="font-editorial text-2xl font-bold text-forest">
+                {strings.misc.commonMistakes}
+              </h2>
+              <ul className="space-y-2.5 ps-6 list-disc marker:text-olive max-w-[66ch]">
+                {(isAr ? fullContent.misconceptionsAr : fullContent.misconceptionsEn).map((m, i) => (
+                  <li key={i} className="text-[0.98rem] text-ink-muted leading-[1.88]">
+                    {sanitizeProseForReader(m, lang)}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
           {/* FAQs */}
-          <section className="space-y-4 pb-8 border-b border-line">
-            <h2 className="font-editorial text-2xl font-bold text-forest">
-              {strings.misc.faqHeading}
-            </h2>
-            <div className="space-y-4 max-w-prose">
-              {(isAr ? fullContent.faqsAr : fullContent.faqsEn).map((f, i) => (
-                <div key={i} className="p-5 rounded-md bg-paper border border-line">
-                  <h3 className="font-semibold text-sm text-ink mb-2">{f.q}</h3>
-                  <p className="text-sm text-ink-muted leading-[1.8]">{f.a}</p>
-                </div>
-              ))}
-            </div>
-          </section>
+          {(isAr ? fullContent.faqsAr : fullContent.faqsEn).length > 0 && (
+            <section className="space-y-4 pb-8 border-b border-line">
+              <h2 className="font-editorial text-2xl font-bold text-forest">
+                {strings.misc.faqHeading}
+              </h2>
+              <div className="space-y-3.5 max-w-[66ch]">
+                {(isAr ? fullContent.faqsAr : fullContent.faqsEn).map((f, i) => (
+                  <div key={i} className="p-5 rounded-md bg-paper border border-line space-y-2">
+                    <h3 className="font-semibold text-sm text-forest">
+                      {sanitizeProseForReader(f.q, lang)}
+                    </h3>
+                    <p className="text-sm text-ink-muted leading-[1.88]">
+                      {sanitizeProseForReader(f.a, lang)}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
         </article>
       ) : (
-        <div className="space-y-8">
+        <div className="space-y-6">
           <div className="p-6 sm:p-8 rounded-md bg-paper border border-line space-y-5">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm pb-5 border-b border-line">
-              <div>
-                <div className="text-xs text-ink-subtle mb-1">
-                  {isAr ? 'المعرف التنظيمي الثابت' : 'Immutable Internal ID'}
-                </div>
-                <div className="font-id text-forest font-medium">{article.id}</div>
-              </div>
-              <div>
-                <div className="text-xs text-ink-subtle mb-1">
-                  {isAr ? 'حالة التحرير' : 'Editorial Status'}
-                </div>
-                <div className="text-ink font-medium">{strings.statusLabels[article.status]}</div>
-              </div>
-              <div>
-                <div className="text-xs text-ink-subtle mb-1">
-                  {isAr ? 'حالة المراجعة المتخصصة' : 'Specialist Review Status'}
-                </div>
-                <div className="text-ink">
-                  {reviewLabels[article.reviewStatus || 'not_started']}
-                </div>
-              </div>
-              <div>
-                <div className="text-xs text-ink-subtle mb-1">
-                  {isAr ? 'حالة التحقق من البيانات' : 'Verification Status'}
-                </div>
-                <div className="text-ink">
-                  {verificationLabels[article.verificationStatus || 'structural_only']}
-                </div>
-              </div>
-              <div>
-                <div className="text-xs text-ink-subtle mb-1">
-                  {isAr ? 'تصنيفات المصادر المخططة' : 'Planned Source Classes'}
-                </div>
-                <div className="text-ink">
-                  {article.sourceClasses
-                    .map((c) => `${c} (${strings.sourceLabels[c]})`)
-                    .join(' · ')}
-                </div>
-              </div>
-              <div>
-                <div className="text-xs text-ink-subtle mb-1">
-                  {isAr ? 'الإصدار وتاريخ الإنشاء والتحديث' : 'Version & Dates'}
-                </div>
-                <div className="font-id text-ink-muted text-xs">
-                  v{article.version} · {article.createdAt || article.updatedAt}
-                </div>
-              </div>
-            </div>
-
-            {article.needsExpansion && (
-              <div className="p-4 rounded-md bg-surface/75 border border-line text-xs text-ink-muted leading-relaxed">
-                <strong className="text-forest">
-                  {isAr ? 'ملاحظة هيكلية: ' : 'Structural Note: '}
-                </strong>
-                {isAr
-                  ? 'صُنفت هذه الصفحة ضمن الموضوعات الكبرى المرشحة للتفكيك إلى عدة صفحات فرعية متخصصة قبل بدء التحرير الكامل، دون حذف المعرف الأصلي.'
-                  : 'This topic is flagged for sub-article splitting prior to Phase 3 drafting while keeping its immutable parent ID intact.'}
-              </div>
-            )}
-
             <div>
               <h2 className="font-editorial text-xl font-bold text-forest mb-2">
-                {isAr ? 'وظيفة الصفحة في الهيكل الموسوعي' : 'Page Scope in the Encyclopedia'}
+                {isAr ? 'نطاق هذا الموضوع في الموسوعة' : 'Topic Scope'}
               </h2>
-              <p className="text-sm text-ink-muted leading-[1.85]">
-                {isAr ? article.summaryAr : article.summaryEn}
+              <p className="text-sm text-ink-muted leading-[1.9]">
+                {sanitizeProseForReader(isAr ? article.summaryAr : article.summaryEn, lang)}
               </p>
             </div>
 
-            {(isAr ? article.keywordsAr : article.keywordsEn)?.length ? (
+            {article.sourceClasses.length > 0 && (
               <div className="text-xs text-ink-subtle">
                 <span className="font-medium text-ink-muted">
-                  {isAr ? 'الكلمات المفتاحية: ' : 'Keywords: '}
+                  {isAr ? 'مجالات المصادر المرتقبة: ' : 'Expected source fields: '}
                 </span>
-                {(isAr ? article.keywordsAr : article.keywordsEn)!.join(' · ')}
+                {article.sourceClasses
+                  .map((c) => formatSourceClassLabel(c, lang))
+                  .join(' · ')}
               </div>
-            ) : null}
+            )}
 
             <div className="pt-4 border-t border-line">
               <h3 className="text-sm font-semibold text-ink mb-3">
-                {isAr
-                  ? 'خريطة التأليف المقررة عند بدء التحرير (القالب القياسي)'
-                  : 'Standard Authoring Scaffold for Phase 3 Drafting'}
+                {isAr ? 'المحاور المقررة عند تحرير هذا الموضوع' : 'Planned Structure for Writing'}
               </h3>
               <ol className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-xs text-ink-muted">
                 {ARTICLE_TEMPLATE_15.map((el) => (
                   <li key={el.num} className="flex items-baseline gap-2">
-                    <span className="font-id text-olive w-5 shrink-0">
-                      {String(el.num).padStart(2, '0')}
-                    </span>
+                    <span className="text-olive w-5 shrink-0">{formatNumber(el.num, lang)}.</span>
                     <span>{isAr ? el.ar : el.en}</span>
                   </li>
                 ))}
@@ -557,20 +383,20 @@ export const ArticleReader: React.FC<ArticleReaderProps> = ({
 
           <p className="text-xs text-ink-subtle leading-relaxed">
             {isAr
-              ? 'هذه الصفحة ضمن الخريطة الهيكلية المعتمدة ولم يبدأ تحريرها الكامل بعد. التزامًا بالأمانة العلمية لا تُعد البطاقة التعريفية محتوى مؤلفًا ولا معتمدًا.'
-              : 'This entry is a structural blueprint card and has not yet been drafted or approved.'}
+              ? 'هذا العنوان مدرج حاليًا ضمن خريطة الموسوعة ولم يُكتَب متنه الكامل بعد.'
+              : 'This topic is currently part of the encyclopedia outline and has not yet been written.'}
           </p>
         </div>
       )}
 
-      {/* Ethical & Human Compass (shown only when genuinely bound) */}
+      {/* Ethical & Human Compass — Clean Human Titles Only */}
       {(() => {
         const binding = ETHICAL_BINDING_BY_ARTICLE[article.id];
         if (!binding) return null;
         const groups = [
-          { label: isAr ? 'فلسفة الزهد' : 'Zuhd Principles', ids: article.zuhdPrinciples || [] },
-          { label: isAr ? 'أخلاق الفارس' : 'Knightly Ethics', ids: article.ethicalDimensions || [] },
-          { label: isAr ? 'الرحمة' : 'Compassion', ids: article.compassionPrinciples || [] },
+          { label: isAr ? 'معاني الزهد الإيجابي' : 'Positive Restraint (Zuhd)', ids: article.zuhdPrinciples || [] },
+          { label: isAr ? 'أخلاق الفروسية والنبل' : 'Noble Character', ids: article.ethicalDimensions || [] },
+          { label: isAr ? 'الرحمة والمواساة' : 'Compassion', ids: article.compassionPrinciples || [] },
           { label: isAr ? 'كرامة الإنسان' : 'Human Dignity', ids: article.humanDignityLinks || [] },
         ].filter((g) => g.ids.length > 0);
         if (groups.length === 0) return null;
@@ -579,25 +405,23 @@ export const ArticleReader: React.FC<ArticleReaderProps> = ({
           <section className="mt-10 pt-8 border-t border-line space-y-4">
             <div className="space-y-1">
               <h2 className="font-editorial text-xl font-bold text-forest">
-                {isAr ? 'البوصلة الإنسانية والأخلاقية المرتبطة' : 'Linked Ethical & Human Compass'}
+                {isAr ? 'الأبعاد الأخلاقية والإنسانية' : 'Ethical & Human Dimensions'}
               </h2>
               <p className="text-xs text-ink-subtle leading-relaxed">
-                {isAr ? binding.rationaleAr : binding.rationaleEn}
+                {sanitizeProseForReader(isAr ? binding.rationaleAr : binding.rationaleEn, lang)}
               </p>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {groups.map((g) => (
                 <div key={g.label} className="p-4 rounded-md bg-paper border border-line space-y-2">
                   <div className="text-xs font-medium text-olive">{g.label}</div>
-                  <ul className="space-y-1.5 text-xs text-ink-muted">
+                  <ul className="space-y-1.5 text-xs text-ink list-disc ps-4 marker:text-olive/70">
                     {g.ids.map((id) => {
                       const node = ETHICAL_NODE_BY_ID[id];
+                      if (!node) return null;
                       return (
-                        <li key={id} className="flex items-baseline gap-2">
-                          <span className="font-id text-[10px] text-olive shrink-0">{id}</span>
-                          <span className="text-ink">
-                            {node ? (isAr ? node.titleAr : node.titleEn) : id}
-                          </span>
+                        <li key={id}>
+                          {isAr ? node.titleAr : node.titleEn}
                         </li>
                       );
                     })}
@@ -605,23 +429,17 @@ export const ArticleReader: React.FC<ArticleReaderProps> = ({
                 </div>
               ))}
             </div>
-            {article.ethicalApplications && article.ethicalApplications.length > 0 && (
-              <p className="text-xs text-ink-muted">
-                <strong className="text-ink">{isAr ? 'التطبيق المقصود: ' : 'Focus: '}</strong>
-                {article.ethicalApplications.join(' · ')}
-              </p>
-            )}
           </section>
         );
       })()}
 
-      {/* Linked Scholar Library Works */}
+      {/* Linked Scholar Library Works — Zero Raw IDs */}
       {linkedWorks.length > 0 && (
         <section className="mt-10 pt-8 border-t border-line space-y-3">
           <h2 className="font-editorial text-xl font-bold text-forest flex items-center gap-2">
             <BookOpen className="w-4 h-4 text-olive" />
             <span>
-              {isAr ? 'المؤلفات المرتبطة في مكتبة كبار العلماء' : 'Linked Works in Scholar Library'}
+              {isAr ? 'مؤلفات مرتبطة في مكتبة كبار العلماء' : 'Related Works in Scholar Library'}
             </span>
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -630,12 +448,9 @@ export const ArticleReader: React.FC<ArticleReaderProps> = ({
               return (
                 <div
                   key={w.id}
-                  className="p-3.5 rounded-md bg-paper border border-line flex items-center justify-between gap-3"
+                  className="p-4 rounded-md bg-paper border border-line flex items-center justify-between gap-3"
                 >
                   <div className="min-w-0">
-                    <div className="font-id text-[10px] text-olive">
-                      {w.id} · {w.refId}
-                    </div>
                     <div className="text-xs font-semibold text-ink truncate">
                       {isAr ? w.titleAr : w.titleEn}
                     </div>
@@ -644,15 +459,15 @@ export const ArticleReader: React.FC<ArticleReaderProps> = ({
                     <button
                       type="button"
                       onClick={() => onOpenWork(w.id)}
-                      className="px-2.5 py-1.5 rounded bg-olive-tint border border-forest/30 hover:border-forest text-[11px] font-medium text-forest shrink-0 cursor-pointer"
+                      className="px-3 py-1.5 rounded bg-olive-tint border border-forest/30 hover:border-forest text-[11px] font-medium text-forest shrink-0 cursor-pointer"
                     >
-                      {isAr ? 'اقرأ الدراسة' : 'Open Study'}
+                      {isAr ? 'اقرأ الدراسة' : 'Read Study'}
                     </button>
                   ) : onOpenScholar ? (
                     <button
                       type="button"
                       onClick={() => onOpenScholar(w.scholarId)}
-                      className="px-2.5 py-1.5 rounded bg-surface border border-line text-[11px] text-ink-muted hover:text-forest shrink-0 cursor-pointer"
+                      className="px-3 py-1.5 rounded bg-surface border border-line text-[11px] text-ink-muted hover:text-forest shrink-0 cursor-pointer"
                     >
                       {isAr ? 'المؤلف' : 'Author'}
                     </button>
@@ -664,39 +479,33 @@ export const ArticleReader: React.FC<ArticleReaderProps> = ({
         </section>
       )}
 
-      {/* Approved / Linked References */}
+      {/* Human-Readable References Footnotes */}
       {refs.length > 0 && (
         <section className="mt-10 pt-8 border-t border-line space-y-3">
           <h2 className="font-editorial text-xl font-bold text-forest">
             {strings.misc.referencesHeading}
           </h2>
-          <ol className="space-y-2.5 text-sm">
-            {refs.map((r) => {
-              const refStatusText =
-                r.verificationStatus === 'verified'
-                  ? (isAr ? 'موثق' : 'Verified')
-                  : r.verificationStatus === 'partially_verified'
-                    ? (isAr ? 'تحقق جزئي' : 'Partially verified')
-                    : (isAr ? 'يحتاج إلى تحقق' : 'Needs verification');
+          <ol className="space-y-3 text-sm">
+            {refs.map((r, idx) => {
+              const formatted = formatReferenceLine(r, lang);
               return (
-                <li key={r.id} className="flex flex-wrap items-baseline gap-2">
+                <li key={r.id} className="flex flex-wrap items-baseline gap-2 leading-relaxed">
+                  <span className="text-xs text-olive font-medium shrink-0">
+                    [{formatNumber(idx + 1, lang)}]
+                  </span>
                   {onOpenReference ? (
                     <button
                       type="button"
                       onClick={() => onOpenReference(r.id)}
-                      className="font-id text-xs text-olive hover:text-forest hover:underline underline-offset-4 cursor-pointer"
+                      className="font-medium text-forest hover:underline underline-offset-4 cursor-pointer text-start"
                     >
-                      {r.id}
+                      {formatted.title}
                     </button>
                   ) : (
-                    <span className="font-id text-xs text-olive">{r.id}</span>
+                    <span className="font-medium text-ink">{formatted.title}</span>
                   )}
-                  <span className="font-medium text-ink">
-                    {isAr ? r.titleAr : r.titleEn}
-                  </span>
                   <span className="text-ink-subtle text-xs">
-                    — {isAr ? r.authorAr : r.authorEn} ({r.effectiveSourceClass || r.sourceClass}
-                    {r.isInternalDocument ? (isAr ? ' · وثيقة داخلية' : ' · internal') : ''} · {refStatusText})
+                    — {formatted.author} · {formatted.classLabel}
                   </span>
                   {onOpenScholar &&
                     (SCHOLARS_BY_REF_ID[r.id] || []).map((sch) => (
@@ -704,9 +513,9 @@ export const ArticleReader: React.FC<ArticleReaderProps> = ({
                         key={sch.id}
                         type="button"
                         onClick={() => onOpenScholar(sch.id)}
-                        className="text-[11px] text-forest hover:underline underline-offset-4 cursor-pointer"
+                        className="text-[11px] text-olive hover:text-forest hover:underline underline-offset-4 cursor-pointer"
                       >
-                        [{isAr ? `ترجمة: ${sch.nameAr}` : `Profile: ${sch.nameEn}`}]
+                        ({isAr ? sch.nameAr : sch.nameEn})
                       </button>
                     ))}
                 </li>
@@ -716,7 +525,7 @@ export const ArticleReader: React.FC<ArticleReaderProps> = ({
         </section>
       )}
 
-      {/* Related Cross-References */}
+      {/* Related Topics — Human Titles Only */}
       {relatedArticles.length > 0 && (
         <section className="mt-10 pt-8 border-t border-line">
           <h2 className="font-editorial text-xl font-bold text-forest mb-4">
@@ -730,24 +539,77 @@ export const ArticleReader: React.FC<ArticleReaderProps> = ({
                 onClick={() => onOpenArticle(rel.id)}
                 className="p-4 rounded-md bg-paper border border-line hover:border-olive text-start transition-colors cursor-pointer"
               >
-                <div className="text-sm font-medium text-ink mb-1">
+                <div className="text-sm font-medium text-ink">
                   {isAr ? rel.titleAr : rel.titleEn}
                 </div>
-                <div className="font-id text-[11px] text-olive">{rel.id}</div>
+                <div className="text-[11px] text-olive mt-1">
+                  {formatVolumeLabel(rel.volumeId, lang)}
+                </div>
               </button>
             ))}
           </div>
         </section>
       )}
 
-      {/* Methodological Disclaimer */}
-      <p className="mt-10 pt-6 border-t border-line text-xs text-ink-subtle leading-relaxed">
+      {/* Subtle Collapsed Documentation & Review Note at the BOTTOM */}
+      {fullContent && (
+        <section className="mt-10 pt-6 border-t border-line">
+          <button
+            type="button"
+            onClick={() => setAuditOpen((o) => !o)}
+            className="w-full flex items-center justify-between gap-2 text-xs text-ink-subtle hover:text-ink py-2 cursor-pointer"
+          >
+            <span>
+              {isAr ? 'بطاقة التوثيق والمراجعة العلمية' : 'Documentation & Review Note'}
+              {(fullContent.internalPublishedAt || fullContent.lastRevisedAt) && (
+                <span className="ms-2">
+                  · {formatEditorialDate(fullContent.internalPublishedAt || fullContent.lastRevisedAt, lang)}
+                </span>
+              )}
+            </span>
+            <ChevronDown className={`w-4 h-4 transition-transform ${auditOpen ? 'rotate-180' : ''}`} />
+          </button>
+
+          {auditOpen && (
+            <div className="mt-2 p-4 rounded-md bg-surface/70 border border-line space-y-2.5 text-xs text-ink-muted leading-relaxed">
+              <p>
+                {isAr
+                  ? 'أُعدّ هذا المدخل تحريريًا ومُورِس عليه تدقيق داخلي أولي، ولم تبدأ بعد المراجعة البشرية من متخصص شرعي أو نفسي معتمد.'
+                  : 'This entry has undergone initial editorial review and awaits formal review by qualified Islamic and psychological specialists.'}
+              </p>
+              {(isAr ? fullContent.secondReviewSummaryAr : fullContent.secondReviewSummaryEn) && (
+                <p>
+                  {sanitizeProseForReader(
+                    (isAr ? fullContent.secondReviewSummaryAr : fullContent.secondReviewSummaryEn) || '',
+                    lang
+                  )}
+                </p>
+              )}
+              {(isAr
+                ? fullContent.openVerificationItemsAr || internalAudit?.openVerificationItemsAr
+                : fullContent.openVerificationItemsEn || internalAudit?.openVerificationItemsEn
+              )?.length ? (
+                <ul className="list-disc ps-5 space-y-1 text-ink-subtle">
+                  {(isAr
+                    ? fullContent.openVerificationItemsAr || internalAudit?.openVerificationItemsAr || []
+                    : fullContent.openVerificationItemsEn || internalAudit?.openVerificationItemsEn || []
+                  ).map((item, i) => (
+                    <li key={i}>{sanitizeProseForReader(item, lang)}</li>
+                  ))}
+                </ul>
+              ) : null}
+            </div>
+          )}
+        </section>
+      )}
+
+      <p className="mt-6 text-xs text-ink-subtle leading-relaxed">
         {strings.misc.aiDisclaimer}
       </p>
 
       {/* Previous / Next Entry Navigation */}
       <nav
-        aria-label="Entry navigation"
+        aria-label={isAr ? 'التنقل بين المقالات' : 'Entry navigation'}
         className="mt-8 pt-6 border-t border-line grid grid-cols-1 sm:grid-cols-2 gap-4"
       >
         {prevArticle ? (
@@ -763,7 +625,6 @@ export const ArticleReader: React.FC<ArticleReaderProps> = ({
             <div className="text-sm font-medium text-ink line-clamp-1">
               {isAr ? prevArticle.titleAr : prevArticle.titleEn}
             </div>
-            <div className="font-id text-[10px] text-olive mt-0.5">{prevArticle.id}</div>
           </button>
         ) : (
           <div />
@@ -782,36 +643,43 @@ export const ArticleReader: React.FC<ArticleReaderProps> = ({
             <div className="text-sm font-medium text-ink line-clamp-1">
               {isAr ? nextArticle.titleAr : nextArticle.titleEn}
             </div>
-            <div className="font-id text-[10px] text-olive mt-0.5">{nextArticle.id}</div>
           </button>
         )}
       </nav>
 
-      {notesOpen && (
-        <div className="fixed inset-0 z-40 flex justify-end bg-black/25" onClick={() => setNotesOpen(false)}>
-          <div onClick={(e) => e.stopPropagation()} className="h-full flex">
-            <UnifiedNotesDrawer
-              open={notesOpen}
-              lang={lang}
-              targetType="article"
-              targetId={article.id}
-              targetTitle={isAr ? article.titleAr : article.titleEn}
-              volumeId={volume.id}
-              locationLabel={article.id}
-              bookmarks={bookmarks}
-              onClose={() => setNotesOpen(false)}
-              onJumpToArticle={(aid) => {
-                setNotesOpen(false);
-                if (aid !== article.id) onOpenArticle(aid);
-              }}
-              onJumpToWork={(wid) => {
-                setNotesOpen(false);
-                onOpenWork?.(wid);
-              }}
-            />
-          </div>
-        </div>
-      )}
+      {notesOpen &&
+        mounted &&
+        typeof document !== 'undefined' &&
+        createPortal(
+          <div
+            dir={dir}
+            className="fixed inset-0 h-[100dvh] z-[75] flex justify-end bg-black/35 backdrop-blur-[1px]"
+            onClick={() => setNotesOpen(false)}
+          >
+            <div onClick={(e) => e.stopPropagation()} className="h-[100dvh] flex">
+              <UnifiedNotesDrawer
+                open={notesOpen}
+                lang={lang}
+                targetType="article"
+                targetId={article.id}
+                targetTitle={isAr ? article.titleAr : article.titleEn}
+                volumeId={volume.id}
+                locationLabel={volPageIdx >= 0 ? formatPaginationText(volPageIdx + 1, volumeArticles.length, lang) : volumeLabel}
+                bookmarks={bookmarks}
+                onClose={() => setNotesOpen(false)}
+                onJumpToArticle={(aid) => {
+                  setNotesOpen(false);
+                  if (aid !== article.id) onOpenArticle(aid);
+                }}
+                onJumpToWork={(wid) => {
+                  setNotesOpen(false);
+                  onOpenWork?.(wid);
+                }}
+              />
+            </div>
+          </div>,
+          document.body
+        )}
     </div>
   );
 };
