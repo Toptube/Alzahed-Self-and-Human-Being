@@ -1,0 +1,6 @@
+{
+  "name": "موسوعة النفس والإنسان في الإسلام — الزاهد",
+  "description": "الوثيقة التأسيسية والهيكل الموسوعي الكامل لموسوعة النفس والإنسان في الإسلام ضمن موسوعة الزاهد الإسلامية الشاملة.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

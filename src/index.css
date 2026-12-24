@@ -1,0 +1,117 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-serif-editorial: "Amiri", Georgia, "Times New Roman", serif;
+  --font-sans-ui: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+  --font-mono-id: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-paper: var(--bg-paper);
+  --color-line: var(--border-line);
+  --color-line-strong: var(--border-line-strong);
+  --color-ink: var(--text-ink);
+  --color-ink-muted: var(--text-muted);
+  --color-ink-subtle: var(--text-subtle);
+  --color-forest: var(--accent-forest);
+  --color-olive: var(--accent-olive);
+  --color-sage: var(--accent-sage);
+  --color-accent-fg: var(--accent-fg);
+  --color-sand-50: #faf7f2;
+  --color-sand-100: #f4efe4;
+  --color-sand-200: #e7dfd0;
+  --color-olive-tint: var(--bg-olive-tint);
+}
+
+:root {
+  --bg-canvas: #f5f1e8;
+  --bg-surface: #ece6d9;
+  --bg-paper: #fbf9f4;
+  --bg-olive-tint: rgba(61, 90, 62, 0.08);
+  --border-line: #dad1c0;
+  --border-line-strong: #c2b7a2;
+  --text-ink: #1e271f;
+  --text-muted: #4a5348;
+  --text-subtle: #667064;
+  --accent-forest: #1f3a25;
+  --accent-olive: #4a633b;
+  --accent-sage: #6a7f56;
+  --accent-fg: #f8f5ee;
+}
+
+.dark {
+  --bg-canvas: #121713;
+  --bg-surface: #19201a;
+  --bg-paper: #1e2720;
+  --bg-olive-tint: rgba(143, 175, 126, 0.12);
+  --border-line: #2c382e;
+  --border-line-strong: #3e4e41;
+  --text-ink: #ede7db;
+  --text-muted: #bbb4a4;
+  --text-subtle: #969081;
+  --accent-forest: #a9c598;
+  --accent-olive: #8ea977;
+  --accent-sage: #6f8b5b;
+  --accent-fg: #121713;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans-ui);
+    scroll-behavior: smooth;
+    background-color: var(--bg-canvas);
+    color: var(--text-ink);
+  }
+
+  .dark body {
+    letter-spacing: 0.005em;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: var(--font-serif-editorial);
+    text-wrap: balance;
+  }
+}
+
+.font-id {
+  font-family: var(--font-mono-id);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom calm scrollbar matching the sandy olive palette */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-surface);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-line-strong);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-sage);
+}
+
+/* Smooth fade-in only using compositor properties */
+@media (prefers-reduced-motion: no-preference) {
+  .zahed-enter {
+    animation: zahedFade 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  @keyframes zahedFade {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
