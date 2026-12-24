@@ -3,6 +3,7 @@ import { ChevronDown, ChevronLeft, ChevronRight, Search, X, Download, Bookmark, 
 import { Direction, EntryRole, LanguageCode, SourceClass } from '../types/encyclopedia';
 import { UIStrings } from '../data/i18n';
 import { ENCYCLOPEDIA_STATS, VOLUMES, exportTaxonomySchemaJson } from '../data/volumes';
+import { normalizeArabicText } from '../utils/readerStorage';
 
 type StatusModeFilter = 'all' | 'published' | 'drafted' | 'blueprintOnly' | 'needsExpansion';
 
@@ -84,7 +85,7 @@ export const VolumesExplorer: React.FC<VolumesExplorerProps> = ({
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'zahed-human-psychology-taxonomy-v7.json';
+    a.download = 'zahed-human-psychology-taxonomy-v8.json';
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -98,7 +99,7 @@ export const VolumesExplorer: React.FC<VolumesExplorerProps> = ({
     roleFilter !== 'all';
 
   const filteredVolumes = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = normalizeArabicText(query);
     return VOLUMES.filter((v) => !selectedVolumeId || v.id === selectedVolumeId)
       .map((v) => {
         const parts = (v.parts || [])
@@ -130,13 +131,13 @@ export const VolumesExplorer: React.FC<VolumesExplorerProps> = ({
                           }
                           if (!q) return true;
                           return (
-                            a.id.toLowerCase().includes(q) ||
-                            a.titleAr.toLowerCase().includes(q) ||
-                            a.titleEn.toLowerCase().includes(q) ||
-                            a.summaryAr.toLowerCase().includes(q) ||
-                            a.summaryEn.toLowerCase().includes(q) ||
-                            (a.keywordsAr || []).some((k) => k.toLowerCase().includes(q)) ||
-                            (a.keywordsEn || []).some((k) => k.toLowerCase().includes(q))
+                            normalizeArabicText(a.id).includes(q) ||
+                            normalizeArabicText(a.titleAr).includes(q) ||
+                            normalizeArabicText(a.titleEn).includes(q) ||
+                            normalizeArabicText(a.summaryAr).includes(q) ||
+                            normalizeArabicText(a.summaryEn).includes(q) ||
+                            (a.keywordsAr || []).some((k) => normalizeArabicText(k).includes(q)) ||
+                            (a.keywordsEn || []).some((k) => normalizeArabicText(k).includes(q))
                           );
                         });
                         return { ...sec, articles };

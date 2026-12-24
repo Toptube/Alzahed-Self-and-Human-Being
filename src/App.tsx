@@ -17,15 +17,13 @@ import { ArticleReader } from './components/ArticleReader';
 import { ScholarsView } from './components/ScholarsView';
 import { ZahedBookReader } from './components/ZahedBookReader';
 import { GlobalSearchModal } from './components/GlobalSearchModal';
-
-function readStored<T>(key: string, fallback: T): T {
-  try {
-    const raw = localStorage.getItem(key);
-    return raw ? (JSON.parse(raw) as T) : fallback;
-  } catch {
-    return fallback;
-  }
-}
+import {
+  getBookmarks,
+  READER_STORAGE_EVENT,
+  recordLastArticleRead,
+  toggleBookmark as toggleStoredBookmark,
+} from './utils/readerStorage';
+import { ARTICLE_BY_ID } from './data/volumes';
 
 export default function App() {
   const [lang, setLang] = useState<LanguageCode>(() => {
@@ -56,9 +54,7 @@ export default function App() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [bookReaderState, setBookReaderState] = useState<{ volumeId: string; articleId?: string | null } | null>(null);
 
-  const [bookmarks, setBookmarks] = useState<string[]>(() =>
-    readStored<string[]>('zahed_bookmarks', [])
-  );
+  const [bookmarks, setBookmarks] = useState<string[]>(() => getBookmarks());
   const [lastReadId, setLastReadId] = useState<string | null>(() => {
     try {
       return localStorage.getItem('zahed_last_read');
@@ -91,12 +87,14 @@ export default function App() {
   }, [theme]);
 
   useEffect(() => {
-    try {
-      localStorage.setItem('zahed_bookmarks', JSON.stringify(bookmarks));
-    } catch {
-      // ignore storage errors
-    }
-  }, [bookmarks]);
+    const syncBookmarks = () => setBookmarks(getBookmarks());
+    window.addEventListener(READER_STORAGE_EVENT, syncBookmarks);
+    window.addEventListener('storage', syncBookmarks);
+    return () => {
+      window.removeEventListener(READER_STORAGE_EVENT, syncBookmarks);
+      window.removeEventListener('storage', syncBookmarks);
+    };
+  }, []);
 
   useEffect(() => {
     const onGlobalKey = (e: KeyboardEvent) => {
@@ -169,18 +167,13 @@ export default function App() {
     setActiveArticleId(articleId);
     setActiveView('volumes');
     setLastReadId(articleId);
-    try {
-      localStorage.setItem('zahed_last_read', articleId);
-    } catch {
-      // ignore storage errors
-    }
+    recordLastArticleRead(articleId, ARTICLE_BY_ID[articleId]?.volumeId);
     scrollTop();
   };
 
-  const handleToggleBookmark = (articleId: string) => {
-    setBookmarks((prev) =>
-      prev.includes(articleId) ? prev.filter((id) => id !== articleId) : [articleId, ...prev]
-    );
+  const handleToggleBookmark = (bookmarkId: string) => {
+    const next = toggleStoredBookmark(bookmarkId);
+    setBookmarks(next);
   };
 
   const handleOpenBookReader = (volumeId: string, articleId?: string | null) => {
@@ -271,6 +264,7 @@ export default function App() {
             lang={lang}
             dir={dir}
             strings={strings}
+            bookmarks={bookmarks}
             isBookmarked={bookmarks.includes(activeArticleId)}
             onToggleBookmark={handleToggleBookmark}
             onBack={() => setActiveArticleId(null)}
@@ -313,6 +307,8 @@ export default function App() {
             lang={lang}
             dir={dir}
             strings={strings}
+            bookmarks={bookmarks}
+            onToggleBookmark={handleToggleBookmark}
             initialScholarId={selectedScholarId}
             initialWorkId={selectedWorkId}
             onClearInitialWork={() => setSelectedWorkId(null)}

@@ -35,3 +35,4 @@
 3. **يُحظر** الخلط بين تاريخ وفاة المؤلف الكلاسيكي وحقوق الطبعة المحققة الحديثة (يوضّح ذلك حقل `editionRightsNoteAr/En`).
 4. **يُحظر** إدخال تفريغات OCR غير مراجعة أو نصوص مجهولة المصدر أو مقتطفات مختلقة.
 5. عند الترحيل المستقبلي إلى قاعدة بيانات المشروع الأم، تُحفظ حقول `copyrightStatus`, `copyrightNormalized`, `contentKind`, `editionRightsNoteAr/En`, `textAvailability`, و`coverageNoticeAr/En` ولا يُرفع أي متن كامل إلا بعد مراجعة ملكية فكرية بشرية.
+6. **تأكيد المرحلة الثامنة:** بقيت أعداد `REFERENCES_DB` (`44`) و`copyrightNormalized` (`26/16/1/1`) و`INTERNAL_BOOKS_DB` (`41/41`: `25 zahed_study`, `16 original_summary`, `0 legal_full_text`, `0 metadata_only`) كما هي دون أي نسخ أو ادعاء نصوص كاملة.

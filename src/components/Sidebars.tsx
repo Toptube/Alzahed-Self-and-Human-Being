@@ -3,7 +3,8 @@ import { X, Bookmark, Download, BookOpen, History, ChevronDown, Library } from '
 import { AppView, Direction, LanguageCode, ScholarCategory, SourceClass } from '../types/encyclopedia';
 import { UIStrings } from '../data/i18n';
 import { ARTICLE_BY_ID, ENCYCLOPEDIA_STATS, VOLUMES, exportTaxonomySchemaJson } from '../data/volumes';
-import { SCHOLARS_DB, SCHOLAR_WORKS_DB } from '../data/scholars';
+import { SCHOLARS_DB, SCHOLAR_WORKS_DB, WORK_BY_ID } from '../data/scholars';
+import { extractWorkIdFromBookmark, isWorkBookmarkId } from '../utils/readerStorage';
 
 interface PrimarySidebarProps {
   open: boolean;
@@ -319,6 +320,29 @@ export const PrimarySidebar: React.FC<PrimarySidebarProps> = ({
             ) : (
               <div className="space-y-1.5">
                 {bookmarks.map((id) => {
+                  if (isWorkBookmarkId(id)) {
+                    const wid = extractWorkIdFromBookmark(id);
+                    const work = WORK_BY_ID[wid];
+                    if (!work) return null;
+                    return (
+                      <button
+                        key={id}
+                        type="button"
+                        onClick={() => {
+                          onOpenWork?.(wid);
+                          onClose();
+                        }}
+                        className="w-full px-2.5 py-2 rounded-md bg-paper/70 hover:bg-paper border border-transparent hover:border-line text-start transition-colors cursor-pointer"
+                      >
+                        <div className="font-id text-[10px] text-olive">
+                          {isAr ? `مكتبة العلماء · ${work.id}` : `Library · ${work.id}`}
+                        </div>
+                        <div className="text-xs text-ink line-clamp-1 mt-0.5">
+                          {isAr ? work.titleAr : work.titleEn}
+                        </div>
+                      </button>
+                    );
+                  }
                   const art = ARTICLE_BY_ID[id];
                   if (!art) return null;
                   return (
@@ -377,7 +401,7 @@ export const SecondaryDrawer: React.FC<SecondaryDrawerProps> = ({
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'zahed-human-psychology-taxonomy-v7.json';
+    a.download = 'zahed-human-psychology-taxonomy-v8.json';
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -422,8 +446,8 @@ export const SecondaryDrawer: React.FC<SecondaryDrawerProps> = ({
             </p>
             <p className="text-xs text-ink-muted leading-relaxed mb-3">
               {isAr
-                ? `يمكنك تصدير شجرة المجلدات (${ENCYCLOPEDIA_STATS.volumes}) والكتب (${ENCYCLOPEDIA_STATS.books}) والصفحات (${ENCYCLOPEDIA_STATS.articles}) ومكتبة العلماء (${ENCYCLOPEDIA_STATS.scholarsCount}) والمقالات المنشورة داخليًا (${ENCYCLOPEDIA_STATS.internalPublishedArticles}) والكلمات العربية (${ENCYCLOPEDIA_STATS.totalWordsAr.toLocaleString()}) وجميع كتب القارئ الداخلي (${ENCYCLOPEDIA_STATS.editorialStudyBooksCount}) بصيغة JSON (v7) للدمج في المشروع الأم.`
-                : `Download the full ${ENCYCLOPEDIA_STATS.volumes}-volume taxonomy (${ENCYCLOPEDIA_STATS.books} books, ${ENCYCLOPEDIA_STATS.articles} entries, ${ENCYCLOPEDIA_STATS.scholarsCount} scholars, ${ENCYCLOPEDIA_STATS.internalPublishedArticles} internally published, ${ENCYCLOPEDIA_STATS.totalWordsAr.toLocaleString()} Arabic words, ${ENCYCLOPEDIA_STATS.editorialStudyBooksCount} reader studies) as JSON (v7).`}
+                ? `يمكنك تصدير شجرة المجلدات (${ENCYCLOPEDIA_STATS.volumes}) والكتب (${ENCYCLOPEDIA_STATS.books}) والصفحات (${ENCYCLOPEDIA_STATS.articles}) ومكتبة العلماء (${ENCYCLOPEDIA_STATS.scholarsCount}) والمقالات المنشورة داخليًا (${ENCYCLOPEDIA_STATS.internalPublishedArticles}) والكلمات العربية (${ENCYCLOPEDIA_STATS.totalWordsAr.toLocaleString()}) وجميع كتب القارئ الداخلي (${ENCYCLOPEDIA_STATS.editorialStudyBooksCount}) بصيغة JSON (v8) للدمج في المشروع الأم.`
+                : `Download the full ${ENCYCLOPEDIA_STATS.volumes}-volume taxonomy (${ENCYCLOPEDIA_STATS.books} books, ${ENCYCLOPEDIA_STATS.articles} entries, ${ENCYCLOPEDIA_STATS.scholarsCount} scholars, ${ENCYCLOPEDIA_STATS.internalPublishedArticles} internally published, ${ENCYCLOPEDIA_STATS.totalWordsAr.toLocaleString()} Arabic words, ${ENCYCLOPEDIA_STATS.editorialStudyBooksCount} reader studies) as JSON (v8).`}
             </p>
             <button
               type="button"

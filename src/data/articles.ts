@@ -5,6 +5,10 @@ import { AUTHORED_M01_B03_AND_FITRAH } from './authoredM01B03';
 import { AUTHORED_M01_B04 } from './authoredM01B04';
 import { AUTHORED_M01_B05 } from './authoredM01B05';
 import { AUTHORED_M02_B01 } from './authoredM02B01';
+import { AUTHORED_M02_B02 } from './authoredM02B02';
+import { AUTHORED_M02_B03 } from './authoredM02B03';
+import { AUTHORED_M02_B04 } from './authoredM02B04';
+import { AUTHORED_M02_B05 } from './authoredM02B05';
 import { INTERNAL_AUDIT_BY_ARTICLE_ID } from './internalPublicationLog';
 
 const BASE_ARTICLES: Record<string, FullArticleContent> = {
@@ -199,6 +203,14 @@ const BASE_ARTICLES: Record<string, FullArticleContent> = {
   ...AUTHORED_M01_B05,
 
   ...AUTHORED_M02_B01,
+
+  ...AUTHORED_M02_B02,
+
+  ...AUTHORED_M02_B03,
+
+  ...AUTHORED_M02_B04,
+
+  ...AUTHORED_M02_B05,
 
   'M08.B02.C01.S01.A01': {
     articleId: 'M08.B02.C01.S01.A01',

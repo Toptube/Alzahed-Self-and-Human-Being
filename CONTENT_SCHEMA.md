@@ -1,6 +1,6 @@
 # مخطط البيانات والعقود البرمجية (`CONTENT_SCHEMA.md`)
 
-**إصدار المخطط الحالي:** `7.0.0` (المصدر البرمجي: `src/types/encyclopedia.ts`).
+**إصدار المخطط الحالي:** `8.0.0` (المصدر البرمجي: `src/types/encyclopedia.ts`).
 
 ## 1. التسلسل الهرمي الموسوعي
 
@@ -14,7 +14,7 @@ VolumeNode (M01..M10)
 ```
 
 - يتم توليد شجرة `chapters` و`sections` و`parts` ديناميكيًا داخل `buildEnrichedVolumes()` في `src/data/volumes.ts` انطلاقًا من الملفات الأصلية + `taxonomyExpansion.ts` + `phase7Expansion.ts`، مع الحفاظ على `volumesPart1.ts` و`volumesPart2.ts` دون تعديل.
-- إذا وُجدت مقالة مقابلة للمعرف داخل `SAMPLE_ARTICLES` (`src/data/articles.ts` وملفات `authoredM01B01..B05.ts` و`authoredM02B01.ts`)، تُرقّى تلقائيًا إلى حالتها الفعلية (`published` داخليًا أو `draft`) مع `hasFullSample: true` وحفظ سجل الحالة الأصلي داخل `statusHistory`.
+- إذا وُجدت مقالة مقابلة للمعرف داخل `SAMPLE_ARTICLES` (`src/data/articles.ts` وملفات `authoredM01B01..B05.ts` و`authoredM02B01..B05.ts`)، تُرقّى تلقائيًا إلى حالتها الفعلية (`published` داخليًا أو `draft`) مع `hasFullSample: true` وحفظ سجل الحالة الأصلي داخل `statusHistory`.
 
 ## 2. طبقة المقالات المؤلَّفة (`FullArticleContent`)
 
@@ -64,9 +64,9 @@ VolumeNode (M01..M10)
 - `InternalLinkTarget`: عقدة موحدة للتنقل الداخلي بين المقالات والكتب والمجلدات والعلماء والمصنفات والمراجع.
 
 ## 5. سجل النشر الداخلي (`InternalPublicationAudit`) وسجل المراجعات البشرية (`ReviewRecord`)
-- **`InternalPublicationAudit`** (**51** سجلًا): يوثّق اكتمال دورة الـ 16 خطوة الداخلية والمراجعة الداخلية الثانية، مع إلزام `humanSpecialistReviewCompleted: false`.
+- **`InternalPublicationAudit`** (**96** سجلًا): يوثّق اكتمال دورة الـ 16 خطوة الداخلية والمراجعة الداخلية الثانية، مع إلزام `humanSpecialistReviewCompleted: false`.
 - **`ReviewRecord`** (23 سجلًا في `M01.B01`): 9 أنواع مراجعة متخصصة؛ جميعها حاليًا `status: 'not_started'`, `decision: 'pending'`.
 
 ## 6. حالات التحرير (`EditorialStatus`)
 `blueprint` · `planned` · `draft` · `research` · `researching` · `editing` · `sharia_review` · `scientific_review` · `language_review` · `approved` · `published` · `needs_update`.
-- في المرحلة السابعة: **`51`** مقالة في حالة `published` (نشر تحريري داخلي فقط، وليست اعتمادًا بشريًا)، و**`1`** `draft`، و**`415`** `planned`، و**`0`** `approved`.
+- في المرحلة الثامنة: **`96`** مقالة في حالة `published` (نشر تحريري داخلي فقط، وليست اعتمادًا بشريًا)، و**`1`** `draft`، و**`370`** `planned`، و**`0`** `approved`.

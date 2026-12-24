@@ -1,36 +1,34 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
-  ArrowLeft,
-  ArrowRight,
   Bookmark,
   BookOpen,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
-  Highlighter,
   List,
   NotebookPen,
   Search,
-  Trash2,
   X,
+  ArrowLeft,
+  ArrowRight,
 } from 'lucide-react';
-import { ArticleBlueprint, Direction, LanguageCode, ReadingNote, TextHighlight } from '../types/encyclopedia';
-import { ARTICLE_BY_ID, BOOK_BY_ID, VOLUME_BY_ID, VOLUMES } from '../data/volumes';
+import { ArticleBlueprint, Direction, LanguageCode } from '../types/encyclopedia';
+import { ARTICLE_BY_ID, VOLUME_BY_ID, VOLUMES } from '../data/volumes';
 import { SAMPLE_ARTICLES } from '../data/articles';
 import { REFERENCES_DB } from '../data/references';
 import { WORK_BY_ID } from '../data/scholars';
 import {
-  addHighlight,
-  deleteHighlight,
-  deleteNote,
   getHighlightsForTarget,
   getNotesForTarget,
   getReaderFontSize,
   getZahedBookPosition,
-  saveNote,
+  normalizeArabicText,
+  READER_STORAGE_EVENT,
+  ReaderFontSize,
   saveReaderFontSize,
   saveZahedBookPosition,
 } from '../utils/readerStorage';
+import { UnifiedNotesDrawer } from './UnifiedNotesDrawer';
 
 interface ZahedBookReaderProps {
   volumeId: string;
@@ -129,20 +127,13 @@ export const ZahedBookReader: React.FC<ZahedBookReaderProps> = ({
   const [expandedBookId, setExpandedBookId] = useState<string | null>(volume.books[0]?.id || null);
   const [jumpInput, setJumpInput] = useState('');
   const [inBookSearch, setInBookSearch] = useState('');
-  const [fontSize, setFontSize] = useState<'sm' | 'base' | 'lg'>(() => getReaderFontSize());
+  const [fontSize, setFontSize] = useState<ReaderFontSize>(() => getReaderFontSize());
+  const [noteBadgeCount, setNoteBadgeCount] = useState(0);
 
-  // Notes & Highlights state for current page
+  // Notes & Highlights state for current page (synchronized via UnifiedNotesDrawer & READER_STORAGE_EVENT)
   const activePage = pageNumber > 0 ? flatPages[pageNumber - 1] : null;
   const activeArticle = activePage?.article || null;
   const activeFull = activeArticle ? SAMPLE_ARTICLES[activeArticle.id] : null;
-
-  const [notes, setNotes] = useState<ReadingNote[]>([]);
-  const [highlights, setHighlights] = useState<TextHighlight[]>([]);
-  const [noteTitle, setNoteTitle] = useState('');
-  const [noteBody, setNoteBody] = useState('');
-  const [editingNoteId, setEditingNoteId] = useState<string | null>(null);
-  const [highlightText, setHighlightText] = useState('');
-  const [highlightColor, setHighlightColor] = useState<'amber' | 'emerald' | 'sky'>('amber');
 
   useEffect(() => {
     if (initialArticleId) {
@@ -157,21 +148,37 @@ export const ZahedBookReader: React.FC<ZahedBookReaderProps> = ({
   }, [volume.id, initialArticleId, flatPages, volume.books]);
 
   useEffect(() => {
-    saveZahedBookPosition({
-      volumeId: volume.id,
-      pageNumber,
-      articleId: activeArticle?.id,
-    });
-    if (activeArticle) {
+    // Do NOT overwrite an existing saved content page just by viewing the cover (page 0).
+    if (pageNumber > 0 && activeArticle) {
+      saveZahedBookPosition({
+        volumeId: volume.id,
+        pageNumber,
+        articleId: activeArticle.id,
+      });
       setExpandedBookId(activeArticle.bookId);
-      setNotes(getNotesForTarget('article', activeArticle.id));
-      setHighlights(getHighlightsForTarget('article', activeArticle.id));
-    } else {
-      setNotes([]);
-      setHighlights([]);
     }
     setJumpInput(pageNumber === 0 ? '' : String(pageNumber));
   }, [volume.id, pageNumber, activeArticle]);
+
+  useEffect(() => {
+    const refreshCounts = () => {
+      if (activeArticle) {
+        setNoteBadgeCount(
+          getNotesForTarget('article', activeArticle.id).length +
+            getHighlightsForTarget('article', activeArticle.id).length
+        );
+      } else {
+        setNoteBadgeCount(0);
+      }
+    };
+    refreshCounts();
+    window.addEventListener(READER_STORAGE_EVENT, refreshCounts);
+    window.addEventListener('storage', refreshCounts);
+    return () => {
+      window.removeEventListener(READER_STORAGE_EVENT, refreshCounts);
+      window.removeEventListener('storage', refreshCounts);
+    };
+  }, [activeArticle]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -194,9 +201,16 @@ export const ZahedBookReader: React.FC<ZahedBookReaderProps> = ({
 
   const progressPct = totalPages === 0 ? 0 : Math.round((pageNumber / totalPages) * 100);
 
-  const fontClass = fontSize === 'sm' ? 'text-[15px] leading-relaxed' : fontSize === 'lg' ? 'text-[19px] leading-loose' : 'text-[17px] leading-[1.9]';
+  const fontClass =
+    fontSize === 'sm'
+      ? 'text-[15px] leading-relaxed'
+      : fontSize === 'lg'
+        ? 'text-[19px] leading-loose'
+        : fontSize === 'xl'
+          ? 'text-[21px] leading-loose'
+          : 'text-[17px] leading-[1.9]';
 
-  const handleSetFont = (next: 'sm' | 'base' | 'lg') => {
+  const handleSetFont = (next: ReaderFontSize) => {
     setFontSize(next);
     saveReaderFontSize(next);
   };
@@ -209,58 +223,26 @@ export const ZahedBookReader: React.FC<ZahedBookReaderProps> = ({
     }
   };
 
-  const handleSaveNote = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!activeArticle || !noteBody.trim()) return;
-    saveNote({
-      id: editingNoteId || undefined,
-      targetType: 'article',
-      targetId: activeArticle.id,
-      volumeId: volume.id,
-      locationLabel: isAr ? `ص ${pageNumber}` : `p. ${pageNumber}`,
-      title: noteTitle.trim() || (isAr ? activeArticle.titleAr : activeArticle.titleEn),
-      body: noteBody.trim(),
-    });
-    setNotes(getNotesForTarget('article', activeArticle.id));
-    setNoteTitle('');
-    setNoteBody('');
-    setEditingNoteId(null);
-  };
-
-  const handleAddHighlight = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!activeArticle || !highlightText.trim()) return;
-    addHighlight({
-      targetType: 'article',
-      targetId: activeArticle.id,
-      volumeId: volume.id,
-      locationLabel: isAr ? `ص ${pageNumber}` : `p. ${pageNumber}`,
-      excerpt: highlightText.trim(),
-      color: highlightColor,
-    });
-    setHighlights(getHighlightsForTarget('article', activeArticle.id));
-    setHighlightText('');
-  };
-
   const inBookMatches = useMemo(() => {
-    const q = inBookSearch.trim().toLowerCase();
+    const q = normalizeArabicText(inBookSearch);
     if (!q) return [];
+    const tokens = q.split(/\s+/).filter(Boolean);
     return flatPages
       .filter((p) => {
         const full = SAMPLE_ARTICLES[p.article.id];
-        const hay = [
-          p.article.id,
-          p.article.titleAr,
-          p.article.titleEn,
-          p.article.summaryAr,
-          p.article.summaryEn,
-          ...(full ? full.sections.map((s) => `${s.headingAr} ${s.bodyAr} ${s.bodyEn}`) : []),
-        ]
-          .join(' ')
-          .toLowerCase();
-        return hay.includes(q);
+        const hay = normalizeArabicText(
+          [
+            p.article.id,
+            p.article.titleAr,
+            p.article.titleEn,
+            p.article.summaryAr,
+            p.article.summaryEn,
+            ...(full ? full.sections.map((s) => `${s.headingAr} ${s.bodyAr} ${s.headingEn} ${s.bodyEn}`) : []),
+          ].join(' ')
+        );
+        return tokens.every((tok) => hay.includes(tok));
       })
-      .slice(0, 12);
+      .slice(0, 16);
   }, [flatPages, inBookSearch]);
 
   const savedPosition = getZahedBookPosition(volume.id);
@@ -315,9 +297,9 @@ export const ZahedBookReader: React.FC<ZahedBookReaderProps> = ({
         </div>
 
         <div className="flex items-center gap-1.5 shrink-0">
-          {/* Font size switcher */}
+          {/* Font size switcher (unified with InternalBookReader) */}
           <div className="hidden sm:flex items-center rounded-md border border-line overflow-hidden text-[11px]">
-            {(['sm', 'base', 'lg'] as const).map((sz) => (
+            {(['sm', 'base', 'lg', 'xl'] as ReaderFontSize[]).map((sz) => (
               <button
                 key={sz}
                 type="button"
@@ -326,36 +308,35 @@ export const ZahedBookReader: React.FC<ZahedBookReaderProps> = ({
                   fontSize === sz ? 'bg-olive-tint text-forest font-semibold' : 'text-ink-muted hover:bg-surface'
                 }`}
               >
-                {sz === 'sm' ? 'A-' : sz === 'base' ? 'A' : 'A+'}
+                {sz === 'sm' ? 'A-' : sz === 'base' ? 'A' : sz === 'lg' ? 'A+' : 'XL'}
               </button>
             ))}
           </div>
 
           {activeArticle && (
-            <>
-              <button
-                type="button"
-                onClick={() => onToggleBookmark(activeArticle.id)}
-                title={isAr ? 'حفظ إشارة مرجعية' : 'Toggle bookmark'}
-                className={`w-9 h-9 rounded-md border flex items-center justify-center cursor-pointer ${
-                  isBookmarked ? 'border-forest bg-olive-tint text-forest' : 'border-line text-ink-muted hover:text-ink'
-                }`}
-              >
-                <Bookmark className="w-4 h-4" fill={isBookmarked ? 'currentColor' : 'none'} />
-              </button>
-              <button
-                type="button"
-                onClick={() => setNotesOpen((o) => !o)}
-                title={isAr ? 'الملاحظات والتظليلات الشخصية' : 'Notes & highlights'}
-                className={`h-9 px-2.5 rounded-md border flex items-center gap-1.5 text-xs cursor-pointer ${
-                  notesOpen ? 'border-forest bg-olive-tint text-forest font-medium' : 'border-line text-ink-muted hover:text-ink'
-                }`}
-              >
-                <NotebookPen className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline tabular-nums">{notes.length + highlights.length}</span>
-              </button>
-            </>
+            <button
+              type="button"
+              onClick={() => onToggleBookmark(activeArticle.id)}
+              title={isAr ? 'حفظ إشارة مرجعية' : 'Toggle bookmark'}
+              className={`w-9 h-9 rounded-md border flex items-center justify-center cursor-pointer ${
+                isBookmarked ? 'border-forest bg-olive-tint text-forest' : 'border-line text-ink-muted hover:text-ink'
+              }`}
+            >
+              <Bookmark className="w-4 h-4" fill={isBookmarked ? 'currentColor' : 'none'} />
+            </button>
           )}
+
+          <button
+            type="button"
+            onClick={() => setNotesOpen((o) => !o)}
+            title={isAr ? 'الملاحظات والتظليلات الموحدة' : 'Unified Notes & Highlights'}
+            className={`h-9 px-2.5 rounded-md border flex items-center gap-1.5 text-xs cursor-pointer ${
+              notesOpen ? 'border-forest bg-olive-tint text-forest font-medium' : 'border-line text-ink-muted hover:text-ink'
+            }`}
+          >
+            <NotebookPen className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline tabular-nums">{noteBadgeCount}</span>
+          </button>
         </div>
       </div>
 
@@ -764,170 +745,29 @@ export const ZahedBookReader: React.FC<ZahedBookReaderProps> = ({
           </div>
         </div>
 
-        {/* Personal Notes & Highlights Drawer (localStorage, private) */}
-        {notesOpen && activeArticle && (
-          <aside className="absolute md:relative inset-y-0 end-0 z-30 w-80 max-w-[90vw] bg-surface border-s border-line flex flex-col shrink-0 shadow-lg md:shadow-none">
-            <div className="p-3.5 border-b border-line flex items-center justify-between">
-              <div>
-                <h3 className="text-xs font-bold text-forest">
-                  {isAr ? 'ملاحظاتي وتظليلاتي (محلي فقط)' : 'My Notes & Highlights (Local)'}
-                </h3>
-                <p className="text-[10px] text-ink-subtle">
-                  {isAr ? 'محفوظة في هذا المتصفح فقط دون مزامنة سحابية' : 'Saved privately in this browser only'}
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setNotesOpen(false)}
-                className="p-1 text-ink-muted hover:text-ink cursor-pointer"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
-            <div className="flex-1 overflow-y-auto p-3.5 space-y-5">
-              {/* Add / Edit Note */}
-              <form onSubmit={handleSaveNote} className="space-y-2 p-3 rounded-lg bg-paper border border-line">
-                <div className="text-xs font-semibold text-ink flex items-center gap-1.5">
-                  <NotebookPen className="w-3.5 h-3.5 text-forest" />
-                  <span>{editingNoteId ? (isAr ? 'تعديل الملاحظة' : 'Edit Note') : isAr ? 'إضافة ملاحظة شخصية' : 'Add Note'}</span>
-                </div>
-                <input
-                  type="text"
-                  value={noteTitle}
-                  onChange={(e) => setNoteTitle(e.target.value)}
-                  placeholder={isAr ? 'عنوان مختصر (اختياري)' : 'Short title (optional)'}
-                  className="w-full px-2.5 py-1.5 rounded border border-line bg-canvas text-xs text-ink"
-                />
-                <textarea
-                  rows={3}
-                  value={noteBody}
-                  onChange={(e) => setNoteBody(e.target.value)}
-                  placeholder={isAr ? 'دوّن فكرتك أو سؤالك حول هذه الصفحة...' : 'Write your personal note...'}
-                  className="w-full px-2.5 py-1.5 rounded border border-line bg-canvas text-xs text-ink resize-none"
-                />
-                <div className="flex items-center gap-2">
-                  <button
-                    type="submit"
-                    className="flex-1 py-1.5 rounded bg-forest text-accent-fg text-xs font-medium cursor-pointer"
-                  >
-                    {editingNoteId ? (isAr ? 'حفظ التعديل' : 'Save') : isAr ? 'حفظ الملاحظة' : 'Save Note'}
-                  </button>
-                  {editingNoteId && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setEditingNoteId(null);
-                        setNoteTitle('');
-                        setNoteBody('');
-                      }}
-                      className="px-2.5 py-1.5 rounded border border-line text-xs text-ink-muted cursor-pointer"
-                    >
-                      {isAr ? 'إلغاء' : 'Cancel'}
-                    </button>
-                  )}
-                </div>
-              </form>
-
-              {/* Saved Notes List */}
-              <div className="space-y-2">
-                {notes.map((n) => (
-                  <div key={n.id} className="p-2.5 rounded-md bg-paper border border-line space-y-1">
-                    <div className="flex items-start justify-between gap-2">
-                      <div className="text-xs font-semibold text-forest">{n.title}</div>
-                      <div className="flex items-center gap-1">
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setEditingNoteId(n.id);
-                            setNoteTitle(n.title);
-                            setNoteBody(n.body);
-                          }}
-                          className="text-[10px] text-olive hover:underline cursor-pointer"
-                        >
-                          {isAr ? 'تعديل' : 'Edit'}
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            deleteNote(n.id);
-                            setNotes(getNotesForTarget('article', activeArticle.id));
-                          }}
-                          className="text-ink-subtle hover:text-red-600 cursor-pointer"
-                        >
-                          <Trash2 className="w-3 h-3" />
-                        </button>
-                      </div>
-                    </div>
-                    <p className="text-xs text-ink-muted whitespace-pre-wrap">{n.body}</p>
-                    {n.locationLabel && <div className="text-[10px] text-ink-subtle">{n.locationLabel}</div>}
-                  </div>
-                ))}
-              </div>
-
-              {/* Add Highlight Excerpt */}
-              <form onSubmit={handleAddHighlight} className="space-y-2 p-3 rounded-lg bg-paper border border-line">
-                <div className="text-xs font-semibold text-ink flex items-center gap-1.5">
-                  <Highlighter className="w-3.5 h-3.5 text-amber-600" />
-                  <span>{isAr ? 'حفظ مقطع مظلَّل' : 'Save Highlight'}</span>
-                </div>
-                <textarea
-                  rows={2}
-                  value={highlightText}
-                  onChange={(e) => setHighlightText(e.target.value)}
-                  placeholder={isAr ? 'انسخ جملة أو فقرة مهمة لحفظها...' : 'Paste an excerpt to save...'}
-                  className="w-full px-2.5 py-1.5 rounded border border-line bg-canvas text-xs text-ink resize-none"
-                />
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-1.5">
-                    {(['amber', 'emerald', 'sky'] as const).map((c) => (
-                      <button
-                        key={c}
-                        type="button"
-                        onClick={() => setHighlightColor(c)}
-                        className={`w-5 h-5 rounded-full border-2 cursor-pointer ${
-                          c === 'amber' ? 'bg-amber-200' : c === 'emerald' ? 'bg-emerald-200' : 'bg-sky-200'
-                        } ${highlightColor === c ? 'border-forest' : 'border-transparent'}`}
-                      />
-                    ))}
-                  </div>
-                  <button
-                    type="submit"
-                    className="px-3 py-1 rounded bg-forest text-accent-fg text-xs font-medium cursor-pointer"
-                  >
-                    {isAr ? 'تظليل' : 'Highlight'}
-                  </button>
-                </div>
-              </form>
-
-              <div className="space-y-2">
-                {highlights.map((h) => (
-                  <div
-                    key={h.id}
-                    className={`p-2.5 rounded-md border text-xs flex items-start justify-between gap-2 ${
-                      h.color === 'amber'
-                        ? 'bg-amber-50 dark:bg-amber-950/30 border-amber-200 dark:border-amber-800'
-                        : h.color === 'emerald'
-                          ? 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800'
-                          : 'bg-sky-50 dark:bg-sky-950/30 border-sky-200 dark:border-sky-800'
-                    }`}
-                  >
-                    <p className="text-ink leading-relaxed">{h.excerpt}</p>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        deleteHighlight(h.id);
-                        setHighlights(getHighlightsForTarget('article', activeArticle.id));
-                      }}
-                      className="text-ink-subtle hover:text-red-600 shrink-0 cursor-pointer"
-                    >
-                      <Trash2 className="w-3 h-3" />
-                    </button>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </aside>
+        {/* Unified Notes & Highlights Drawer (shared identically with InternalBookReader & ArticleReader) */}
+        {notesOpen && (
+          <UnifiedNotesDrawer
+            open={notesOpen}
+            lang={lang}
+            targetType="article"
+            targetId={activeArticle?.id || `${volume.id}.COVER`}
+            targetTitle={activeArticle ? (isAr ? activeArticle.titleAr : activeArticle.titleEn) : isAr ? volume.titleAr : volume.titleEn}
+            volumeId={volume.id}
+            locationLabel={activeArticle ? (isAr ? `ص ${pageNumber}` : `p. ${pageNumber}`) : isAr ? 'الغلاف' : 'Cover'}
+            bookmarks={bookmarks}
+            onClose={() => setNotesOpen(false)}
+            onJumpToArticle={(aid) => {
+              const targetInVol = flatPages.find((p) => p.article.id === aid);
+              if (targetInVol) {
+                setPageNumber(targetInVol.pageNumber);
+              } else {
+                const rel = ARTICLE_BY_ID[aid];
+                if (rel) onChangeVolume(rel.volumeId, rel.id);
+              }
+            }}
+            onJumpToWork={(wid) => onOpenWork(wid)}
+          />
         )}
       </div>
 

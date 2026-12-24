@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { ArrowLeft, ArrowRight, Bookmark, BookOpen, ChevronDown, ShieldAlert } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { ArrowLeft, ArrowRight, Bookmark, BookOpen, ChevronDown, NotebookPen, ShieldAlert } from 'lucide-react';
 import { Direction, LanguageCode } from '../types/encyclopedia';
 import { UIStrings } from '../data/i18n';
 import { ALL_ARTICLES, ARTICLE_BY_ID, BOOK_BY_ID, VOLUME_BY_ID } from '../data/volumes';
@@ -10,12 +10,15 @@ import { ETHICAL_BINDING_BY_ARTICLE, ETHICAL_NODE_BY_ID } from '../data/ethicalC
 import { SCHOLARS_BY_REF_ID, WORK_BY_ID } from '../data/scholars';
 import { INTERNAL_BOOK_BY_WORK_ID } from '../data/internalBooks';
 import { INTERNAL_AUDIT_BY_ARTICLE_ID } from '../data/internalPublicationLog';
+import { getHighlightsForTarget, getNotesForTarget, READER_STORAGE_EVENT } from '../utils/readerStorage';
+import { UnifiedNotesDrawer } from './UnifiedNotesDrawer';
 
 interface ArticleReaderProps {
   articleId: string;
   lang: LanguageCode;
   dir: Direction;
   strings: UIStrings;
+  bookmarks: string[];
   isBookmarked: boolean;
   onToggleBookmark: (articleId: string) => void;
   onBack: () => void;
@@ -32,6 +35,7 @@ export const ArticleReader: React.FC<ArticleReaderProps> = ({
   lang,
   dir,
   strings,
+  bookmarks,
   isBookmarked,
   onToggleBookmark,
   onBack,
@@ -44,7 +48,25 @@ export const ArticleReader: React.FC<ArticleReaderProps> = ({
 }) => {
   const isAr = lang === 'ar';
   const [auditOpen, setAuditOpen] = useState(false);
+  const [notesOpen, setNotesOpen] = useState(false);
+  const [noteCount, setNoteCount] = useState(0);
   const article = ARTICLE_BY_ID[articleId];
+
+  useEffect(() => {
+    const sync = () => {
+      setNoteCount(
+        getNotesForTarget('article', articleId).length +
+          getHighlightsForTarget('article', articleId).length
+      );
+    };
+    sync();
+    window.addEventListener(READER_STORAGE_EVENT, sync);
+    window.addEventListener('storage', sync);
+    return () => {
+      window.removeEventListener(READER_STORAGE_EVENT, sync);
+      window.removeEventListener('storage', sync);
+    };
+  }, [articleId]);
 
   if (!article) {
     return (
@@ -170,6 +192,15 @@ export const ArticleReader: React.FC<ArticleReaderProps> = ({
               <span>{isAr ? 'اقرأ داخل كتاب المجلد' : 'Read in Volume Book'}</span>
             </button>
           )}
+          <button
+            type="button"
+            onClick={() => setNotesOpen(true)}
+            className="h-9 px-3 rounded-md border border-line text-xs text-ink-muted hover:text-ink hover:bg-surface inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+          >
+            <NotebookPen className="w-3.5 h-3.5 text-olive" />
+            <span>{isAr ? 'ملاحظاتي' : 'Notes'}</span>
+            <span className="tabular-nums text-[11px]">{noteCount}</span>
+          </button>
           <button
             type="button"
             onClick={() => onToggleBookmark(article.id)}
@@ -755,6 +786,32 @@ export const ArticleReader: React.FC<ArticleReaderProps> = ({
           </button>
         )}
       </nav>
+
+      {notesOpen && (
+        <div className="fixed inset-0 z-40 flex justify-end bg-black/25" onClick={() => setNotesOpen(false)}>
+          <div onClick={(e) => e.stopPropagation()} className="h-full flex">
+            <UnifiedNotesDrawer
+              open={notesOpen}
+              lang={lang}
+              targetType="article"
+              targetId={article.id}
+              targetTitle={isAr ? article.titleAr : article.titleEn}
+              volumeId={volume.id}
+              locationLabel={article.id}
+              bookmarks={bookmarks}
+              onClose={() => setNotesOpen(false)}
+              onJumpToArticle={(aid) => {
+                setNotesOpen(false);
+                if (aid !== article.id) onOpenArticle(aid);
+              }}
+              onJumpToWork={(wid) => {
+                setNotesOpen(false);
+                onOpenWork?.(wid);
+              }}
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 };

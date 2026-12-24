@@ -13,6 +13,7 @@ import { INTERNAL_BOOKS_DB, INTERNAL_BOOK_BY_WORK_ID } from '../data/internalBoo
 import { ALL_ARTICLES } from '../data/volumes';
 import { SAMPLE_ARTICLES } from '../data/articles';
 import { InternalBookReader } from './InternalBookReader';
+import { normalizeArabicText } from '../utils/readerStorage';
 
 type CategoryFilter = 'all' | ScholarCategory;
 
@@ -20,6 +21,8 @@ interface ScholarsViewProps {
   lang: LanguageCode;
   dir: Direction;
   strings: UIStrings;
+  bookmarks: string[];
+  onToggleBookmark: (bookmarkId: string) => void;
   initialScholarId?: string | null;
   initialWorkId?: string | null;
   onClearInitialWork?: () => void;
@@ -32,6 +35,8 @@ export const ScholarsView: React.FC<ScholarsViewProps> = ({
   lang,
   dir,
   strings,
+  bookmarks,
+  onToggleBookmark,
   initialScholarId,
   initialWorkId,
   onClearInitialWork,
@@ -104,9 +109,9 @@ export const ScholarsView: React.FC<ScholarsViewProps> = ({
     return map;
   }, []);
 
-  // Unified search across internal book dossiers (chapters, headings, bodies, keywords)
+  // Unified search across internal book dossiers (normalized Arabic + English)
   const internalBookMatches = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = normalizeArabicText(query);
     if (!q) return [];
     const hits: {
       workId: string;
@@ -122,22 +127,22 @@ export const ScholarsView: React.FC<ScholarsViewProps> = ({
       if (selectedCategory !== 'all' && sch && sch.category !== selectedCategory) continue;
 
       const kwMatch =
-        book.keywordsAr.some((k) => k.toLowerCase().includes(q)) ||
-        book.keywordsEn.some((k) => k.toLowerCase().includes(q));
+        book.keywordsAr.some((k) => normalizeArabicText(k).includes(q)) ||
+        book.keywordsEn.some((k) => normalizeArabicText(k).includes(q));
       const titleMatch =
-        work.titleAr.toLowerCase().includes(q) || work.titleEn.toLowerCase().includes(q);
+        normalizeArabicText(work.titleAr).includes(q) || normalizeArabicText(work.titleEn).includes(q);
       const chapterHit = book.chapters.find(
         (ch) =>
-          ch.titleAr.toLowerCase().includes(q) ||
-          ch.titleEn.toLowerCase().includes(q) ||
-          ch.summaryAr.toLowerCase().includes(q) ||
-          ch.summaryEn.toLowerCase().includes(q) ||
+          normalizeArabicText(ch.titleAr).includes(q) ||
+          normalizeArabicText(ch.titleEn).includes(q) ||
+          normalizeArabicText(ch.summaryAr).includes(q) ||
+          normalizeArabicText(ch.summaryEn).includes(q) ||
           ch.pages.some(
             (p) =>
-              p.headingAr.toLowerCase().includes(q) ||
-              p.headingEn.toLowerCase().includes(q) ||
-              p.bodyAr.toLowerCase().includes(q) ||
-              p.bodyEn.toLowerCase().includes(q)
+              normalizeArabicText(p.headingAr).includes(q) ||
+              normalizeArabicText(p.headingEn).includes(q) ||
+              normalizeArabicText(p.bodyAr).includes(q) ||
+              normalizeArabicText(p.bodyEn).includes(q)
           )
       );
 
@@ -160,7 +165,7 @@ export const ScholarsView: React.FC<ScholarsViewProps> = ({
   }, [query, selectedCategory, isAr]);
 
   const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = normalizeArabicText(query);
     return SCHOLARS_DB.filter((s) => {
       if (selectedCategory !== 'all' && s.category !== selectedCategory) return false;
       const works = WORKS_BY_SCHOLAR_ID[s.id] || [];
@@ -171,18 +176,18 @@ export const ScholarsView: React.FC<ScholarsViewProps> = ({
         const b = INTERNAL_BOOK_BY_WORK_ID[w.id];
         if (!b) return false;
         return (
-          b.keywordsAr.some((k) => k.toLowerCase().includes(q)) ||
-          b.keywordsEn.some((k) => k.toLowerCase().includes(q)) ||
+          b.keywordsAr.some((k) => normalizeArabicText(k).includes(q)) ||
+          b.keywordsEn.some((k) => normalizeArabicText(k).includes(q)) ||
           b.chapters.some(
             (ch) =>
-              ch.titleAr.toLowerCase().includes(q) ||
-              ch.titleEn.toLowerCase().includes(q) ||
+              normalizeArabicText(ch.titleAr).includes(q) ||
+              normalizeArabicText(ch.titleEn).includes(q) ||
               ch.pages.some(
                 (p) =>
-                  p.headingAr.toLowerCase().includes(q) ||
-                  p.headingEn.toLowerCase().includes(q) ||
-                  p.bodyAr.toLowerCase().includes(q) ||
-                  p.bodyEn.toLowerCase().includes(q)
+                  normalizeArabicText(p.headingAr).includes(q) ||
+                  normalizeArabicText(p.headingEn).includes(q) ||
+                  normalizeArabicText(p.bodyAr).includes(q) ||
+                  normalizeArabicText(p.bodyEn).includes(q)
               )
           )
         );
@@ -190,21 +195,21 @@ export const ScholarsView: React.FC<ScholarsViewProps> = ({
 
       return (
         internalHit ||
-        s.id.toLowerCase().includes(q) ||
-        s.nameAr.toLowerCase().includes(q) ||
-        s.nameEn.toLowerCase().includes(q) ||
-        s.fullNameAr.toLowerCase().includes(q) ||
-        s.fullNameEn.toLowerCase().includes(q) ||
-        s.regionAr.toLowerCase().includes(q) ||
-        s.regionEn.toLowerCase().includes(q) ||
-        s.disciplinesAr.some((d) => d.toLowerCase().includes(q)) ||
-        s.disciplinesEn.some((d) => d.toLowerCase().includes(q)) ||
-        s.primaryRefIds.some((r) => r.toLowerCase().includes(q)) ||
+        normalizeArabicText(s.id).includes(q) ||
+        normalizeArabicText(s.nameAr).includes(q) ||
+        normalizeArabicText(s.nameEn).includes(q) ||
+        normalizeArabicText(s.fullNameAr).includes(q) ||
+        normalizeArabicText(s.fullNameEn).includes(q) ||
+        normalizeArabicText(s.regionAr).includes(q) ||
+        normalizeArabicText(s.regionEn).includes(q) ||
+        s.disciplinesAr.some((d) => normalizeArabicText(d).includes(q)) ||
+        s.disciplinesEn.some((d) => normalizeArabicText(d).includes(q)) ||
+        s.primaryRefIds.some((r) => normalizeArabicText(r).includes(q)) ||
         works.some(
           (w) =>
-            w.id.toLowerCase().includes(q) ||
-            w.titleAr.toLowerCase().includes(q) ||
-            w.titleEn.toLowerCase().includes(q)
+            normalizeArabicText(w.id).includes(q) ||
+            normalizeArabicText(w.titleAr).includes(q) ||
+            normalizeArabicText(w.titleEn).includes(q)
         )
       );
     });
@@ -222,8 +227,17 @@ export const ScholarsView: React.FC<ScholarsViewProps> = ({
         scholar={activeBookScholar}
         lang={lang}
         dir={dir}
+        bookmarks={bookmarks}
+        onToggleBookmark={onToggleBookmark}
         onBack={() => setActiveReaderWorkId(null)}
         onOpenArticle={onOpenArticle}
+        onOpenWork={(wid) => {
+          if (INTERNAL_BOOK_BY_WORK_ID[wid]) {
+            setActiveReaderWorkId(wid);
+            const w = WORK_BY_ID[wid];
+            if (w) setActiveScholarId(w.scholarId);
+          }
+        }}
         onOpenReferences={onOpenReferences}
       />
     );
@@ -286,8 +300,8 @@ export const ScholarsView: React.FC<ScholarsViewProps> = ({
       <header className="pb-8 border-b border-line space-y-4">
         <p className="text-xs font-medium text-olive">
           {isAr
-            ? 'المرحلة السادسة · مكتبة كبار العلماء والقارئ الداخلي (قابلة للدمج مع الموسوعة الأم)'
-            : 'Phase 6 · Complete Scholar Library & Internal Reader'}
+            ? 'المرحلة الثامنة · مكتبة كبار العلماء والقارئ الداخلي الموحّد (41/41 مصنفًا مقروءًا)'
+            : 'Phase 8 · Complete Scholar Library & Unified Internal Reader (41/41 readable)'}
         </p>
         <h1 className="font-editorial text-4xl sm:text-5xl font-bold text-forest leading-tight">
           {strings.nav.scholars}

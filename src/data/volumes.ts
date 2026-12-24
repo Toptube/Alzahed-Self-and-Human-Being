@@ -164,15 +164,19 @@ function buildEnrichedVolumes(): VolumeNode[] {
               : baseHistory;
 
         if (isInternallyPublished && sampleEntry) {
+          const pubDate = sampleEntry.internalPublishedAt || sampleEntry.lastRevisedAt || '2026-12-23';
+          const isPhase8 = pubDate >= '2026-12-24';
           statusHistory = [
             ...statusHistory,
             {
               status: 'published' as const,
-              date: sampleEntry.internalPublishedAt || sampleEntry.lastRevisedAt || '2026-12-23',
-              noteAr:
-                'المرحلة السادسة: نشر تحريري داخلي بعد إتمام دورة الـ 16 خطوة والمراجعة الداخلية الثانية. المراجعة البشرية المتخصصة لم تبدأ بعد.',
-              noteEn:
-                'Phase 6: internal editorial publication after 16-step cycle and 2nd internal review. Human specialist review has not started yet.',
+              date: pubDate,
+              noteAr: isPhase8
+                ? 'المرحلة الثامنة: نشر تحريري داخلي بعد إتمام دورة الـ 16 خطوة والمراجعة الداخلية الثانية. المراجعة البشرية المتخصصة لم تبدأ بعد.'
+                : 'المرحلة السادسة: نشر تحريري داخلي بعد إتمام دورة الـ 16 خطوة والمراجعة الداخلية الثانية. المراجعة البشرية المتخصصة لم تبدأ بعد.',
+              noteEn: isPhase8
+                ? 'Phase 8: internal editorial publication after 16-step cycle and 2nd internal review. Human specialist review has not started yet.'
+                : 'Phase 6: internal editorial publication after 16-step cycle and 2nd internal review. Human specialist review has not started yet.',
             },
           ];
         }
@@ -467,7 +471,7 @@ export const ENCYCLOPEDIA_STATS: EncyclopediaStats = computeEncyclopediaStats();
 export function exportTaxonomySchemaJson(): string {
   return JSON.stringify(
     {
-      schemaVersion: '7.0.0',
+      schemaVersion: '8.0.0',
       project: 'ZAHED – Human & Psychology Encyclopedia in Islam',
       parentProject: 'Zahed Comprehensive Islamic Encyclopedia',
       exportedAt: new Date().toISOString(),

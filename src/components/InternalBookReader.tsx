@@ -2,11 +2,13 @@ import React, { useEffect, useMemo, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
+  Bookmark,
   BookOpen,
   ChevronLeft,
   ChevronRight,
   FileText,
   List,
+  NotebookPen,
   Search,
   ShieldAlert,
   Type,
@@ -21,63 +23,33 @@ import {
 } from '../types/encyclopedia';
 import { ARTICLE_BY_ID } from '../data/volumes';
 import { REFERENCES_DB } from '../data/references';
+import {
+  formatWorkBookmarkId,
+  getHighlightsForTarget,
+  getLibraryBookPositionRecord,
+  getNotesForTarget,
+  getReaderFontSize,
+  normalizeArabicText,
+  READER_STORAGE_EVENT,
+  ReaderFontSize,
+  saveLibraryBookPositionRecord,
+  saveReaderFontSize,
+} from '../utils/readerStorage';
+import { UnifiedNotesDrawer } from './UnifiedNotesDrawer';
 
-type FontSizeKey = 'sm' | 'md' | 'lg' | 'xl';
-
-interface StoredBookPosition {
-  chapterIdx: number;
-  pageIdx: number;
-  updatedAt: string;
-}
-
-const FONT_SIZE_KEY = 'zahed_reader_font_size';
-const BOOK_POSITIONS_KEY = 'zahed_book_positions';
-
-const FONT_SIZE_CLASS: Record<FontSizeKey, string> = {
+const FONT_SIZE_CLASS: Record<ReaderFontSize, string> = {
   sm: 'text-[0.94rem] leading-[1.85]',
-  md: 'text-[1.04rem] leading-[1.95]',
+  base: 'text-[1.04rem] leading-[1.95]',
   lg: 'text-[1.16rem] leading-[2.0]',
   xl: 'text-[1.28rem] leading-[2.05]',
 };
 
-const FONT_SIZE_LABELS: Record<FontSizeKey, { ar: string; en: string }> = {
+const FONT_SIZE_LABELS: Record<ReaderFontSize, { ar: string; en: string }> = {
   sm: { ar: 'صغير', en: 'S' },
-  md: { ar: 'قياسي', en: 'M' },
+  base: { ar: 'قياسي', en: 'M' },
   lg: { ar: 'كبير', en: 'L' },
   xl: { ar: 'أكبر', en: 'XL' },
 };
-
-function readFontSize(): FontSizeKey {
-  try {
-    const raw = localStorage.getItem(FONT_SIZE_KEY) as FontSizeKey | null;
-    return raw && raw in FONT_SIZE_CLASS ? raw : 'md';
-  } catch {
-    return 'md';
-  }
-}
-
-function readBookPositions(): Record<string, StoredBookPosition> {
-  try {
-    const raw = localStorage.getItem(BOOK_POSITIONS_KEY);
-    return raw ? (JSON.parse(raw) as Record<string, StoredBookPosition>) : {};
-  } catch {
-    return {};
-  }
-}
-
-function saveBookPosition(workId: string, chapterIdx: number, pageIdx: number) {
-  try {
-    const all = readBookPositions();
-    all[workId] = {
-      chapterIdx,
-      pageIdx,
-      updatedAt: new Date().toISOString(),
-    };
-    localStorage.setItem(BOOK_POSITIONS_KEY, JSON.stringify(all));
-  } catch {
-    // Ignore storage errors
-  }
-}
 
 interface InternalBookReaderProps {
   book: LibraryBookContent;
@@ -85,8 +57,11 @@ interface InternalBookReaderProps {
   scholar: ScholarEntry | undefined;
   lang: LanguageCode;
   dir: Direction;
+  bookmarks: string[];
+  onToggleBookmark: (bookmarkId: string) => void;
   onBack: () => void;
   onOpenArticle: (articleId: string) => void;
+  onOpenWork?: (workId: string) => void;
   onOpenReferences: (refId?: string) => void;
 }
 
@@ -117,8 +92,11 @@ export const InternalBookReader: React.FC<InternalBookReaderProps> = ({
   scholar,
   lang,
   dir,
+  bookmarks,
+  onToggleBookmark,
   onBack,
   onOpenArticle,
+  onOpenWork,
   onOpenReferences,
 }) => {
   const isAr = lang === 'ar';
@@ -153,7 +131,7 @@ export const InternalBookReader: React.FC<InternalBookReaderProps> = ({
   }, [book]);
 
   const initialPos = useMemo(() => {
-    const stored = readBookPositions()[book.workId];
+    const stored = getLibraryBookPositionRecord(book.workId);
     if (stored) {
       const ch = book.chapters[stored.chapterIdx];
       if (ch && ch.pages[stored.pageIdx]) {
@@ -166,16 +144,35 @@ export const InternalBookReader: React.FC<InternalBookReaderProps> = ({
   const [chapterIdx, setChapterIdx] = useState(initialPos.chapterIdx);
   const [pageIdx, setPageIdx] = useState(initialPos.pageIdx);
   const [resumedBanner, setResumedBanner] = useState(initialPos.restored);
-  const [fontSize, setFontSize] = useState<FontSizeKey>(readFontSize);
+  const [fontSize, setFontSize] = useState<ReaderFontSize>(getReaderFontSize);
   const [tocOpen, setTocOpen] = useState(true);
+  const [notesOpen, setNotesOpen] = useState(false);
+  const [noteBadgeCount, setNoteBadgeCount] = useState(
+    () => getNotesForTarget('work', book.workId).length + getHighlightsForTarget('work', book.workId).length
+  );
   const [searchQuery, setSearchQuery] = useState('');
 
   useEffect(() => {
-    const stored = readBookPositions()[book.workId];
+    const refreshCounts = () => {
+      setNoteBadgeCount(
+        getNotesForTarget('work', book.workId).length + getHighlightsForTarget('work', book.workId).length
+      );
+    };
+    refreshCounts();
+    window.addEventListener(READER_STORAGE_EVENT, refreshCounts);
+    window.addEventListener('storage', refreshCounts);
+    return () => {
+      window.removeEventListener(READER_STORAGE_EVENT, refreshCounts);
+      window.removeEventListener('storage', refreshCounts);
+    };
+  }, [book.workId]);
+
+  useEffect(() => {
+    const stored = getLibraryBookPositionRecord(book.workId);
     if (stored && book.chapters[stored.chapterIdx]?.pages[stored.pageIdx]) {
       setChapterIdx(stored.chapterIdx);
       setPageIdx(stored.pageIdx);
-      setResumedBanner(true);
+      setResumedBanner(stored.chapterIdx > 0 || stored.pageIdx > 0);
     } else {
       setChapterIdx(0);
       setPageIdx(0);
@@ -184,18 +181,13 @@ export const InternalBookReader: React.FC<InternalBookReaderProps> = ({
     setSearchQuery('');
   }, [book.workId, book.chapters]);
 
-  useEffect(() => {
-    saveBookPosition(book.workId, chapterIdx, pageIdx);
-  }, [book.workId, chapterIdx, pageIdx]);
-
-  const handleFontSize = (next: FontSizeKey) => {
+  const handleFontSize = (next: ReaderFontSize) => {
     setFontSize(next);
-    try {
-      localStorage.setItem(FONT_SIZE_KEY, next);
-    } catch {
-      // ignore storage errors
-    }
+    saveReaderFontSize(next);
   };
+
+  const workBookmarkId = formatWorkBookmarkId(book.workId);
+  const isWorkBookmarked = bookmarks.includes(workBookmarkId);
 
   const currentChapter = book.chapters[chapterIdx] || book.chapters[0];
   const currentPage = currentChapter?.pages[pageIdx] || currentChapter?.pages[0];
@@ -226,8 +218,36 @@ export const InternalBookReader: React.FC<InternalBookReaderProps> = ({
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  useEffect(() => {
+    saveLibraryBookPositionRecord({
+      workId: book.workId,
+      chapterIdx,
+      pageIdx,
+      digitalLocation: currentPage?.digitalLocation,
+    });
+  }, [book.workId, chapterIdx, pageIdx, currentPage?.digitalLocation]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.target as HTMLElement)?.tagName === 'INPUT' || (e.target as HTMLElement)?.tagName === 'TEXTAREA') {
+        return;
+      }
+      if (e.key === 'ArrowRight') {
+        if (dir === 'rtl' && flatIdx > 0) jumpToFlatIndex(flatIdx - 1);
+        else if (dir === 'ltr' && flatIdx < totalPages - 1) jumpToFlatIndex(flatIdx + 1);
+      }
+      if (e.key === 'ArrowLeft') {
+        if (dir === 'rtl' && flatIdx < totalPages - 1) jumpToFlatIndex(flatIdx + 1);
+        else if (dir === 'ltr' && flatIdx > 0) jumpToFlatIndex(flatIdx - 1);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [dir, flatIdx, totalPages]);
+
   const searchResults = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
+    const q = normalizeArabicText(searchQuery);
     if (!q) return [];
     const results: {
       chapterIdx: number;
@@ -239,10 +259,10 @@ export const InternalBookReader: React.FC<InternalBookReaderProps> = ({
 
     book.chapters.forEach((ch, cIdx) => {
       const chMatch =
-        ch.titleAr.toLowerCase().includes(q) ||
-        ch.titleEn.toLowerCase().includes(q) ||
-        ch.summaryAr.toLowerCase().includes(q) ||
-        ch.summaryEn.toLowerCase().includes(q);
+        normalizeArabicText(ch.titleAr).includes(q) ||
+        normalizeArabicText(ch.titleEn).includes(q) ||
+        normalizeArabicText(ch.summaryAr).includes(q) ||
+        normalizeArabicText(ch.summaryEn).includes(q);
 
       ch.pages.forEach((p, pIdx) => {
         const haystacks = [
@@ -252,11 +272,11 @@ export const InternalBookReader: React.FC<InternalBookReaderProps> = ({
           p.bodyEn,
           p.quoteOriginalAr || '',
         ];
-        const hitText = haystacks.find((h) => h.toLowerCase().includes(q));
+        const hitText = haystacks.find((h) => normalizeArabicText(h).includes(q));
         if (hitText || (chMatch && pIdx === 0)) {
           const sourceText =
             hitText || (isAr ? `${ch.summaryAr} — ${p.bodyAr}` : `${ch.summaryEn} — ${p.bodyEn}`);
-          const pos = sourceText.toLowerCase().indexOf(q);
+          const pos = normalizeArabicText(sourceText).indexOf(q);
           const start = Math.max(0, pos - 40);
           const end = Math.min(sourceText.length, (pos >= 0 ? pos : 0) + q.length + 75);
           const snippet =
@@ -373,6 +393,35 @@ export const InternalBookReader: React.FC<InternalBookReaderProps> = ({
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
+            onClick={() => onToggleBookmark(workBookmarkId)}
+            title={isAr ? 'حفظ إشارة مرجعية لهذا الكتاب' : 'Bookmark this library work'}
+            className={`h-9 px-3 rounded-md border text-xs inline-flex items-center gap-1.5 cursor-pointer ${
+              isWorkBookmarked
+                ? 'border-forest bg-olive-tint text-forest font-medium'
+                : 'border-line bg-paper text-ink-muted hover:text-ink'
+            }`}
+          >
+            <Bookmark className="w-3.5 h-3.5" fill={isWorkBookmarked ? 'currentColor' : 'none'} />
+            <span className="hidden sm:inline">{isWorkBookmarked ? (isAr ? 'محفوظ' : 'Saved') : (isAr ? 'إشارة' : 'Bookmark')}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setNotesOpen((v) => !v)}
+            title={isAr ? 'الملاحظات والتظليلات الموحدة' : 'Unified Notes & Highlights'}
+            className={`h-9 px-3 rounded-md border text-xs inline-flex items-center gap-1.5 cursor-pointer ${
+              notesOpen
+                ? 'border-forest bg-olive-tint text-forest font-medium'
+                : 'border-line bg-paper text-ink-muted hover:text-ink'
+            }`}
+          >
+            <NotebookPen className="w-3.5 h-3.5 text-olive" />
+            <span className="hidden sm:inline">{isAr ? 'ملاحظاتي' : 'Notes'}</span>
+            <span className="tabular-nums text-[11px]">{noteBadgeCount}</span>
+          </button>
+
+          <button
+            type="button"
             onClick={() => setTocOpen((v) => !v)}
             className="h-9 px-3 rounded-md border border-line bg-paper hover:bg-surface text-xs text-ink inline-flex items-center gap-1.5 cursor-pointer"
           >
@@ -386,7 +435,7 @@ export const InternalBookReader: React.FC<InternalBookReaderProps> = ({
             aria-label={isAr ? 'حجم خط القراءة' : 'Reading font size'}
           >
             <Type className="w-3.5 h-3.5 text-ink-subtle mx-1.5" />
-            {(['sm', 'md', 'lg', 'xl'] as FontSizeKey[]).map((key) => (
+            {(['sm', 'base', 'lg', 'xl'] as ReaderFontSize[]).map((key) => (
               <button
                 key={key}
                 type="button"
@@ -793,6 +842,38 @@ export const InternalBookReader: React.FC<InternalBookReaderProps> = ({
           )}
         </article>
       </div>
+
+      {/* Unified Notes & Highlights Drawer (same localStorage store as ZahedBookReader & ArticleReader) */}
+      {notesOpen && (
+        <div className="fixed inset-0 z-40 flex justify-end bg-black/25" onClick={() => setNotesOpen(false)}>
+          <div onClick={(e) => e.stopPropagation()} className="h-full flex">
+            <UnifiedNotesDrawer
+              open={notesOpen}
+              lang={lang}
+              targetType="work"
+              targetId={book.workId}
+              targetTitle={isAr ? work.titleAr : work.titleEn}
+              locationLabel={
+                currentPage
+                  ? isAr
+                    ? `موضع رقمي ${currentPage.digitalLocation}`
+                    : `Loc. ${currentPage.digitalLocation}`
+                  : undefined
+              }
+              bookmarks={bookmarks}
+              onClose={() => setNotesOpen(false)}
+              onJumpToArticle={(aid) => {
+                setNotesOpen(false);
+                onOpenArticle(aid);
+              }}
+              onJumpToWork={(wid) => {
+                setNotesOpen(false);
+                if (wid !== book.workId) onOpenWork?.(wid);
+              }}
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 };
