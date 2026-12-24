@@ -40,7 +40,7 @@ interface ZahedBookReaderProps {
   bookmarks: string[];
   onToggleBookmark: (articleId: string) => void;
   onClose: () => void;
-  onChangeVolume: (volumeId: string) => void;
+  onChangeVolume: (volumeId: string, articleId?: string | null) => void;
   onOpenScholar: (scholarId: string) => void;
   onOpenWork: (workId: string) => void;
   onOpenReference: (refId: string) => void;
@@ -725,9 +725,7 @@ export const ZahedBookReader: React.FC<ZahedBookReaderProps> = ({
                                 onClick={() => {
                                   if (targetInVol) setPageNumber(targetInVol.pageNumber);
                                   else {
-                                    onChangeVolume(rel.volumeId);
-                                    const b = BOOK_BY_ID[rel.bookId];
-                                    if (b) setExpandedBookId(b.id);
+                                    onChangeVolume(rel.volumeId, rel.id);
                                   }
                                 }}
                                 className="px-2.5 py-1 rounded border border-line text-xs text-ink-muted hover:text-forest hover:border-forest cursor-pointer"

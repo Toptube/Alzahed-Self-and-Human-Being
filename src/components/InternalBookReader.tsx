@@ -87,7 +87,7 @@ interface InternalBookReaderProps {
   dir: Direction;
   onBack: () => void;
   onOpenArticle: (articleId: string) => void;
-  onOpenReferences: () => void;
+  onOpenReferences: (refId?: string) => void;
 }
 
 interface FlattenedPage {
@@ -723,7 +723,7 @@ export const InternalBookReader: React.FC<InternalBookReaderProps> = ({
                         <button
                           key={ref.id}
                           type="button"
-                          onClick={onOpenReferences}
+                          onClick={() => onOpenReferences(ref.id)}
                           className="text-start hover:underline underline-offset-4 cursor-pointer text-forest"
                         >
                           <span className="font-id text-olive me-1">{ref.id}</span>

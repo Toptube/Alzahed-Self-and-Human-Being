@@ -25,7 +25,7 @@ interface ScholarsViewProps {
   onClearInitialWork?: () => void;
   onJumpToVolume: (volumeId: string) => void;
   onOpenArticle: (articleId: string) => void;
-  onOpenReferences: () => void;
+  onOpenReferences: (refId?: string) => void;
 }
 
 export const ScholarsView: React.FC<ScholarsViewProps> = ({
@@ -548,7 +548,7 @@ export const ScholarsView: React.FC<ScholarsViewProps> = ({
                   </h3>
                   <button
                     type="button"
-                    onClick={onOpenReferences}
+                    onClick={() => onOpenReferences(activeScholar.primaryRefIds[0])}
                     className="text-xs text-forest hover:underline underline-offset-4 inline-flex items-center gap-1 cursor-pointer"
                   >
                     <span>{isAr ? 'فتح قاعدة المراجع' : 'Open Bibliography'}</span>

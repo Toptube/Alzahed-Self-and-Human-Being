@@ -22,6 +22,9 @@
 - فصل مفتاح تخزين `lastRead` في `readerStorage.ts` إلى `zahed_last_book_read` لمنع التصادم مع `zahed_last_read` في `App.tsx`.
 - إزالة النسخة المكررة `M02.B01.C01.S01.A04_LEGACY_BACKUP` من `articles.ts` ليبقى `SAMPLE_ARTICLES` مطابقًا لـ 52 معرفًا حقيقيًا فقط.
 - مطابقة عدادات `copyrightNormalized` في `ReferencesView.tsx` مع القيم الفعلية في النوع البرمجي.
+- تفعيل القفز المباشر عبر المجلدات داخل `ZahedBookReader` (`onChangeVolume(volumeId, articleId)`).
+- تحويل الاستشهادات المضمنة داخل `ArticleReader` إلى أزرار داخلية وتفعيل `focusRefId` للتمرير المباشر وتمييز المرجع في `ReferencesView` من كافة القارئات والبحث الشامل.
+- تصحيح قراءة الخاصية `target.referenceId` في `App.tsx`.
 - تحديث `ArticleReader.tsx`, `LandingView.tsx`, `VolumesExplorer.tsx`, `InternalBookReader.tsx`, و`MethodologyView.tsx` لإطلاق القارئ الكتابي وإظهار الأرقام الحية بصدق.
 - الإبقاء الصادق على `humanSpecialistReviewCompleted: false` في السجلات الـ 51 و`not_started` في سجلات المراجعة البشرية الـ 23.
 

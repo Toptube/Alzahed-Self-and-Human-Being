@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Search, X } from 'lucide-react';
 import { LanguageCode, SourceClass } from '../types/encyclopedia';
 import { UIStrings } from '../data/i18n';
@@ -8,6 +8,7 @@ import { SCHOLARS_BY_REF_ID } from '../data/scholars';
 interface ReferencesViewProps {
   lang: LanguageCode;
   strings: UIStrings;
+  focusRefId?: string | null;
   onJumpToVolume: (volumeId: string) => void;
   onOpenScholar?: (scholarId: string) => void;
 }
@@ -15,6 +16,7 @@ interface ReferencesViewProps {
 export const ReferencesView: React.FC<ReferencesViewProps> = ({
   lang,
   strings,
+  focusRefId,
   onJumpToVolume,
   onOpenScholar,
 }) => {
@@ -22,6 +24,18 @@ export const ReferencesView: React.FC<ReferencesViewProps> = ({
   const [selectedClass, setSelectedClass] = useState<'all' | SourceClass>('all');
   const [selectedStatus, setSelectedStatus] = useState<'all' | 'verified' | 'partially_verified' | 'needs_verification'>('all');
   const [query, setQuery] = useState('');
+
+  useEffect(() => {
+    if (!focusRefId) return;
+    setSelectedClass('all');
+    setSelectedStatus('all');
+    setQuery('');
+    const t = setTimeout(() => {
+      const el = document.getElementById(`ref-${focusRefId}`);
+      el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 60);
+    return () => clearTimeout(t);
+  }, [focusRefId]);
 
   const classes: ('all' | SourceClass)[] = ['all', 'Q', 'S', 'T', 'P', 'E', 'I'];
 
@@ -260,8 +274,16 @@ export const ReferencesView: React.FC<ReferencesViewProps> = ({
         </div>
       ) : (
         <div className="border-t border-line divide-y divide-line">
-          {filtered.map((ref) => (
-            <article key={ref.id} className="py-6 grid grid-cols-1 md:grid-cols-12 gap-4">
+          {filtered.map((ref) => {
+            const isFocused = focusRefId === ref.id;
+            return (
+            <article
+              key={ref.id}
+              id={`ref-${ref.id}`}
+              className={`py-6 grid grid-cols-1 md:grid-cols-12 gap-4 transition-colors ${
+                isFocused ? 'bg-olive-tint/50 px-3 -mx-3 rounded-md ring-1 ring-forest/30' : ''
+              }`}
+            >
               <div className="md:col-span-3 space-y-1">
                 <div className="font-id text-xs text-olive font-medium">{ref.id}</div>
                 <div className="text-xs text-ink-muted">
@@ -387,7 +409,8 @@ export const ReferencesView: React.FC<ReferencesViewProps> = ({
                 </div>
               </div>
             </article>
-          ))}
+            );
+          })}
         </div>
       )}
     </div>

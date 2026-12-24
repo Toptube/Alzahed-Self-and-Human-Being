@@ -24,6 +24,7 @@ interface ArticleReaderProps {
   onOpenScholar?: (scholarId: string) => void;
   onOpenWork?: (workId: string) => void;
   onOpenBookReader?: (volumeId: string, articleId?: string | null) => void;
+  onOpenReference?: (refId: string) => void;
 }
 
 export const ArticleReader: React.FC<ArticleReaderProps> = ({
@@ -39,6 +40,7 @@ export const ArticleReader: React.FC<ArticleReaderProps> = ({
   onOpenScholar,
   onOpenWork,
   onOpenBookReader,
+  onOpenReference,
 }) => {
   const isAr = lang === 'ar';
   const [auditOpen, setAuditOpen] = useState(false);
@@ -373,8 +375,21 @@ export const ArticleReader: React.FC<ArticleReaderProps> = ({
                 </ul>
               )}
               {sec.citationIds && sec.citationIds.length > 0 && (
-                <div className="pt-2 text-[11px] font-id text-olive">
-                  [{sec.citationIds.join(', ')}]
+                <div className="pt-2 flex flex-wrap gap-1.5">
+                  {sec.citationIds.map((rid) => {
+                    const refObj = REFERENCES_DB.find((r) => r.id === rid);
+                    return (
+                      <button
+                        key={rid}
+                        type="button"
+                        onClick={() => onOpenReference?.(rid)}
+                        title={refObj ? (isAr ? refObj.titleAr : refObj.titleEn) : rid}
+                        className="font-id text-[11px] px-2 py-0.5 rounded border border-line bg-surface hover:border-forest text-olive hover:text-forest transition-colors cursor-pointer"
+                      >
+                        {rid}
+                      </button>
+                    );
+                  })}
                 </div>
               )}
             </section>
@@ -634,7 +649,17 @@ export const ArticleReader: React.FC<ArticleReaderProps> = ({
                     : (isAr ? 'يحتاج إلى تحقق' : 'Needs verification');
               return (
                 <li key={r.id} className="flex flex-wrap items-baseline gap-2">
-                  <span className="font-id text-xs text-olive">{r.id}</span>
+                  {onOpenReference ? (
+                    <button
+                      type="button"
+                      onClick={() => onOpenReference(r.id)}
+                      className="font-id text-xs text-olive hover:text-forest hover:underline underline-offset-4 cursor-pointer"
+                    >
+                      {r.id}
+                    </button>
+                  ) : (
+                    <span className="font-id text-xs text-olive">{r.id}</span>
+                  )}
                   <span className="font-medium text-ink">
                     {isAr ? r.titleAr : r.titleEn}
                   </span>

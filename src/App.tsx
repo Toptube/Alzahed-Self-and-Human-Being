@@ -49,6 +49,7 @@ export default function App() {
   const [selectedVolumeId, setSelectedVolumeId] = useState<string | null>(null);
   const [selectedScholarId, setSelectedScholarId] = useState<string | null>(null);
   const [selectedWorkId, setSelectedWorkId] = useState<string | null>(null);
+  const [focusedRefId, setFocusedRefId] = useState<string | null>(null);
   const [activeArticleId, setActiveArticleId] = useState<string | null>(null);
   const [primaryOpen, setPrimaryOpen] = useState(false);
   const [secondaryOpen, setSecondaryOpen] = useState(false);
@@ -128,7 +129,18 @@ export default function App() {
       setSelectedScholarId(null);
       setSelectedWorkId(null);
     }
+    if (view !== 'references') {
+      setFocusedRefId(null);
+    }
     scrollTop();
+  };
+
+  const handleOpenReference = (refId?: string) => {
+    setActiveArticleId(null);
+    setBookReaderState(null);
+    setFocusedRefId(refId || null);
+    setActiveView('references');
+    if (!refId) scrollTop();
   };
 
   const handleJumpToVolume = (volumeId: string) => {
@@ -186,7 +198,7 @@ export default function App() {
     } else if (target.type === 'scholar' && target.scholarId) {
       handleOpenScholar(target.scholarId);
     } else if (target.type === 'reference') {
-      handleSelectView('references');
+      handleOpenReference(target.referenceId || target.id);
     } else if (target.type === 'volume' && target.volumeId) {
       handleJumpToVolume(target.volumeId);
     } else if (target.type === 'book' && target.volumeId) {
@@ -267,6 +279,7 @@ export default function App() {
             onOpenScholar={handleOpenScholar}
             onOpenWork={handleOpenWork}
             onOpenBookReader={(volId, artId) => handleOpenBookReader(volId, artId)}
+            onOpenReference={(refId) => handleOpenReference(refId)}
           />
         ) : activeView === 'landing' ? (
           <LandingView
@@ -305,12 +318,13 @@ export default function App() {
             onClearInitialWork={() => setSelectedWorkId(null)}
             onJumpToVolume={handleJumpToVolume}
             onOpenArticle={handleOpenArticle}
-            onOpenReferences={() => handleSelectView('references')}
+            onOpenReferences={(refId) => handleOpenReference(refId)}
           />
         ) : activeView === 'references' ? (
           <ReferencesView
             lang={lang}
             strings={strings}
+            focusRefId={focusedRefId}
             onJumpToVolume={handleJumpToVolume}
             onOpenScholar={handleOpenScholar}
           />
@@ -397,7 +411,9 @@ export default function App() {
           bookmarks={bookmarks}
           onToggleBookmark={handleToggleBookmark}
           onClose={() => setBookReaderState(null)}
-          onChangeVolume={(nextVolId) => setBookReaderState({ volumeId: nextVolId, articleId: null })}
+          onChangeVolume={(nextVolId, targetArtId) =>
+            setBookReaderState({ volumeId: nextVolId, articleId: targetArtId || null })
+          }
           onOpenScholar={(schId) => {
             setBookReaderState(null);
             handleOpenScholar(schId);
@@ -406,9 +422,8 @@ export default function App() {
             setBookReaderState(null);
             handleOpenWork(wId);
           }}
-          onOpenReference={() => {
-            setBookReaderState(null);
-            handleSelectView('references');
+          onOpenReference={(refId) => {
+            handleOpenReference(refId);
           }}
         />
       )}
