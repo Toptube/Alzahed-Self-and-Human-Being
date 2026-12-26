@@ -48,6 +48,7 @@ import {
   INTERNAL_16_STEP_CYCLE_LABELS_AR,
   INTERNAL_PUBLICATION_AUDIT_LOG,
 } from './internalPublicationLog';
+import { M04_AUTHORING_PLAN, M05_AUTHORING_PLAN } from './phase9EditorialAudit';
 
 function inferRole(volumeId: string, article: ArticleBlueprint): EntryRole {
   if (article.role) return article.role;
@@ -166,23 +167,68 @@ function buildEnrichedVolumes(): VolumeNode[] {
 
         if (isInternallyPublished && sampleEntry) {
           const pubDate = sampleEntry.internalPublishedAt || sampleEntry.lastRevisedAt || '2026-12-23';
+          const isPhase19 = book.id === 'M05.B02';
+          const isPhase18 = book.id === 'M05.B01';
+          const isPhase17 = book.id === 'M04.B05';
+          const isPhase16 = book.id === 'M04.B04';
+          const isPhase15 = book.id === 'M04.B03';
+          const isPhase14 = book.id === 'M04.B02';
+          const isPhase13 = book.id === 'M04.B01';
+          const isPhase12 = book.id === 'M03.B04' || book.id === 'M03.B05';
+          const isPhase11 = book.id === 'M03.B02' || book.id === 'M03.B03';
           const isPhase10 = book.id === 'M03.B01';
-          const isPhase8 = !isPhase10 && pubDate >= '2026-12-24';
+          const isPhase8 = !isPhase19 && !isPhase18 && !isPhase17 && !isPhase16 && !isPhase15 && !isPhase14 && !isPhase13 && !isPhase12 && !isPhase11 && !isPhase10 && pubDate >= '2026-12-24';
           statusHistory = [
             ...statusHistory,
             {
               status: 'published' as const,
               date: pubDate,
-              noteAr: isPhase10
-                ? 'المرحلة العاشرة: نشر تحريري داخلي بعد إتمام دورة الـ 16 خطوة والمراجعة الداخلية الثانية. المراجعة البشرية المتخصصة لم تبدأ بعد.'
-                : isPhase8
-                  ? 'المرحلة الثامنة: نشر تحريري داخلي بعد إتمام دورة الـ 16 خطوة والمراجعة الداخلية الثانية. المراجعة البشرية المتخصصة لم تبدأ بعد.'
-                  : 'المرحلة السادسة: نشر تحريري داخلي بعد إتمام دورة الـ 16 خطوة والمراجعة الداخلية الثانية. المراجعة البشرية المتخصصة لم تبدأ بعد.',
-              noteEn: isPhase10
-                ? 'Phase 10: internal editorial publication after 16-step cycle and 2nd internal review. Human specialist review has not started yet.'
-                : isPhase8
-                  ? 'Phase 8: internal editorial publication after 16-step cycle and 2nd internal review. Human specialist review has not started yet.'
-                  : 'Phase 6: internal editorial publication after 16-step cycle and 2nd internal review. Human specialist review has not started yet.',
+              noteAr: isPhase19
+                ? 'المرحلة التاسعة عشرة: نشر تحريري داخلي بعد إتمام دورة الـ 16 خطوة والمراجعة الداخلية الثانية، استكمالًا للكتاب الثاني من المجلد الخامس فقط (اضطرابات القلق والمزاج). المراجعة البشرية المتخصصة لم تبدأ بعد.'
+                : isPhase18
+                  ? 'المرحلة الثامنة عشرة: نشر تحريري داخلي بعد إتمام دورة الـ 16 خطوة والمراجعة الداخلية الثانية، افتتاحًا للمجلد الخامس (الكتاب الأول فقط: أسس الصحة النفسية). المراجعة البشرية المتخصصة لم تبدأ بعد.'
+                  : isPhase17
+                    ? 'المرحلة السابعة عشرة: نشر تحريري داخلي بعد إتمام دورة الـ 16 خطوة والمراجعة الداخلية الثانية، استكمالًا للكتاب الخامس والأخير من المجلد الرابع (التربية وبناء الإنسان) وإغلاق المجلد الرابع كاملًا داخليًا. المراجعة البشرية المتخصصة لم تبدأ بعد.'
+                    : isPhase16
+                      ? 'المرحلة السادسة عشرة: نشر تحريري داخلي بعد إتمام دورة الـ 16 خطوة والمراجعة الداخلية الثانية، استكمالًا للكتاب الرابع من المجلد الرابع (علم النفس التعليمي). المراجعة البشرية المتخصصة لم تبدأ بعد.'
+                      : isPhase15
+                        ? 'المرحلة الخامسة عشرة: نشر تحريري داخلي بعد إتمام دورة الـ 16 خطوة والمراجعة الداخلية الثانية، استكمالًا للكتاب الثالث من المجلد الرابع (المراهقة والشباب). المراجعة البشرية المتخصصة لم تبدأ بعد.'
+                        : isPhase14
+                          ? 'المرحلة الرابعة عشرة: نشر تحريري داخلي بعد إتمام دورة الـ 16 خطوة والمراجعة الداخلية الثانية، استكمالًا للكتاب الثاني من المجلد الرابع (نفسية الطفل). المراجعة البشرية المتخصصة لم تبدأ بعد.'
+                          : isPhase13
+                            ? 'المرحلة الثالثة عشرة: نشر تحريري داخلي بعد إتمام دورة الـ 16 خطوة والمراجعة الداخلية الثانية، افتتاحًا للمجلد الرابع (الكتاب الأول فقط). المراجعة البشرية المتخصصة لم تبدأ بعد.'
+                            : isPhase12
+                              ? 'المرحلة الثانية عشرة: نشر تحريري داخلي بعد إتمام دورة الـ 16 خطوة والمراجعة الداخلية الثانية واستكمال المجلد الثالث كاملًا. المراجعة البشرية المتخصصة لم تبدأ بعد.'
+                              : isPhase11
+                                ? 'المرحلة الحادية عشرة: نشر تحريري داخلي بعد إتمام دورة الـ 16 خطوة والمراجعة الداخلية الثانية. المراجعة البشرية المتخصصة لم تبدأ بعد.'
+                                : isPhase10
+                                  ? 'المرحلة العاشرة: نشر تحريري داخلي بعد إتمام دورة الـ 16 خطوة والمراجعة الداخلية الثانية. المراجعة البشرية المتخصصة لم تبدأ بعد.'
+                                  : isPhase8
+                                    ? 'المرحلة الثامنة: نشر تحريري داخلي بعد إتمام دورة الـ 16 خطوة والمراجعة الداخلية الثانية. المراجعة البشرية المتخصصة لم تبدأ بعد.'
+                                    : 'المرحلة السادسة: نشر تحريري داخلي بعد إتمام دورة الـ 16 خطوة والمراجعة الداخلية الثانية. المراجعة البشرية المتخصصة لم تبدأ بعد.',
+              noteEn: isPhase19
+                ? 'Phase 19: internal editorial publication after 16-step cycle and 2nd internal review, completing Volume 5 Book 2 only (Anxiety & Mood Disorders). Human specialist review has not started yet.'
+                : isPhase18
+                  ? 'Phase 18: internal editorial publication after 16-step cycle and 2nd internal review, opening Volume 5 (Book 1 only: Foundations of Mental Health). Human specialist review has not started yet.'
+                  : isPhase17
+                    ? 'Phase 17: internal editorial publication after 16-step cycle and 2nd internal review, completing Volume 4 Book 5 (Character Education) and closing Volume 4 internally. Human specialist review has not started yet.'
+                  : isPhase16
+                    ? 'Phase 16: internal editorial publication after 16-step cycle and 2nd internal review, completing Volume 4 Book 4 (Educational Psychology). Human specialist review has not started yet.'
+                    : isPhase15
+                      ? 'Phase 15: internal editorial publication after 16-step cycle and 2nd internal review, completing Volume 4 Book 3 (Adolescence & Youth). Human specialist review has not started yet.'
+                      : isPhase14
+                        ? 'Phase 14: internal editorial publication after 16-step cycle and 2nd internal review, completing Volume 4 Book 2 (Child Psychology). Human specialist review has not started yet.'
+                        : isPhase13
+                          ? 'Phase 13: internal editorial publication after 16-step cycle and 2nd internal review, opening Volume 4 (Book 1 only). Human specialist review has not started yet.'
+                          : isPhase12
+                            ? 'Phase 12: internal editorial publication after 16-step cycle and 2nd internal review, completing Volume 3. Human specialist review has not started yet.'
+                            : isPhase11
+                              ? 'Phase 11: internal editorial publication after 16-step cycle and 2nd internal review. Human specialist review has not started yet.'
+                              : isPhase10
+                                ? 'Phase 10: internal editorial publication after 16-step cycle and 2nd internal review. Human specialist review has not started yet.'
+                                : isPhase8
+                                  ? 'Phase 8: internal editorial publication after 16-step cycle and 2nd internal review. Human specialist review has not started yet.'
+                                  : 'Phase 6: internal editorial publication after 16-step cycle and 2nd internal review. Human specialist review has not started yet.',
             },
           ];
         }
@@ -477,7 +523,7 @@ export const ENCYCLOPEDIA_STATS: EncyclopediaStats = computeEncyclopediaStats();
 export function exportTaxonomySchemaJson(): string {
   return JSON.stringify(
     {
-      schemaVersion: '10.0.0',
+      schemaVersion: '19.0.0',
       project: 'ZAHED – Human & Psychology Encyclopedia in Islam',
       parentProject: 'Zahed Comprehensive Islamic Encyclopedia',
       exportedAt: new Date().toISOString(),
@@ -497,6 +543,8 @@ export function exportTaxonomySchemaJson(): string {
       m01SourceMap: M01_SOURCE_MAP_ENTRIES,
       m01B01AuthoringPlan: M01_B01_AUTHORING_PLAN,
       m01B01ReviewLog: M01_B01_REVIEW_LOG,
+      m04AuthoringPlan: M04_AUTHORING_PLAN,
+      m05AuthoringPlan: M05_AUTHORING_PLAN,
       internal16StepCycle: INTERNAL_16_STEP_CYCLE_LABELS_AR,
       internalPublicationLog: INTERNAL_PUBLICATION_AUDIT_LOG,
       scholars: SCHOLARS_DB,

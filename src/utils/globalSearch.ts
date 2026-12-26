@@ -273,6 +273,16 @@ export function searchGlobalContent(
     const stripRedundantAcronymParens = (raw: string) =>
       raw.replace(/\s*\((?:TIIP|DSM-5-TR|DSM-5|ICD-11|APA|WHO|IASP|OCD|CBT)(?:[,\s—–-][^)]*)?\)?/gi, '');
 
+    const stripInternalIds = (raw: string) =>
+      raw
+        .replace(/\s*\([QSTPEI](?:\s*[/،,]\s*[QSTPEI])*\)/g, ' ')
+        .replace(/\b(?:M\d{2}(?:\.[A-Z]\d{2})*|REF-[A-Z]+-\d{3}|WRK-\d{3}|SCH-\d{3})\b/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+
+    const cleanTextAr = stripInternalIds(stripRedundantAcronymParens(d.textAr));
+    const cleanTextEn = stripInternalIds(d.textEn);
+
     results.push({
       key: d.key,
       type: d.type,
@@ -280,12 +290,10 @@ export function searchGlobalContent(
       titleEn: d.titleEn,
       containerLabelAr: cleanDisplayTitleAr(d.containerLabelAr),
       containerLabelEn: d.containerLabelEn,
-      snippetAr: sanitizeProseForReader(makeSnippet(stripRedundantAcronymParens(d.textAr), tokens[0]), 'ar')
-        .replace(/\b(M\d{2}(?:\.[A-Z]\d{2})*|REF-[A-Z]+-\d{3}|WRK-\d{3}|SCH-\d{3})\b/g, '')
+      snippetAr: sanitizeProseForReader(makeSnippet(cleanTextAr, tokens[0]), 'ar')
         .replace(/\s+/g, ' ')
         .trim(),
-      snippetEn: sanitizeProseForReader(makeSnippet(d.textEn, tokens[0]), 'en')
-        .replace(/\b(M\d{2}(?:\.[A-Z]\d{2})*|REF-[A-Z]+-\d{3}|WRK-\d{3}|SCH-\d{3})\b/g, '')
+      snippetEn: sanitizeProseForReader(makeSnippet(cleanTextEn, tokens[0]), 'en')
         .replace(/\s+/g, ' ')
         .trim(),
       score,

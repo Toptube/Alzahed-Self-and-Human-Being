@@ -24,6 +24,8 @@ import {
 } from '../data/ethicalCompass';
 import {
   M03_AUTHORING_PLAN,
+  M04_AUTHORING_PLAN,
+  M05_AUTHORING_PLAN,
   WRITING_CONSTITUTION,
 } from '../data/phase9EditorialAudit';
 import {
@@ -279,13 +281,13 @@ export const MethodologyView: React.FC<MethodologyViewProps> = ({
           </p>
           <h2 className="font-editorial text-3xl font-bold text-forest mb-3">
             {isAr
-              ? 'خطة فحص وتأليف المجلد الثالث (قيد التخطيط فقط)'
-              : 'Volume 3 Examination & Authoring Plan (Planned Only)'}
+              ? 'حالة المجلد الثالث وخطة التأليف'
+              : 'Volume 3 Status & Authoring Plan'}
           </h2>
           <p className="text-sm text-ink-muted max-w-3xl leading-relaxed">
             {isAr
-              ? `فُحصت خريطة المجلد الثالث كاملةً (${formatNumber(M03_AUTHORING_PLAN.booksCount, lang)} كتب و${formatNumber(M03_AUTHORING_PLAN.totalEntries, lang)} موضوعًا) ووُضعت ضوابط تأليفها وتداخلاتها دون نشر مسبق أو كتابة متعجلة.`
-              : `The full outline of Volume 3 (${M03_AUTHORING_PLAN.booksCount} books and ${M03_AUTHORING_PLAN.totalEntries} topics) has been audited and planned without premature bulk publishing.`}
+              ? `اكتمل تأليف جميع كتب المجلد الثالث الخمسة (${formatNumber(M03_AUTHORING_PLAN.booksCount, lang)} كتب و${formatNumber(M03_AUTHORING_PLAN.totalEntries, lang)} موضوعًا) ونُشرت تحريريًا داخليًا، مع بقاء المراجعة البشرية المتخصصة قيد الانتظار.`
+              : `All five books of Volume 3 (${M03_AUTHORING_PLAN.booksCount} books and ${M03_AUTHORING_PLAN.totalEntries} topics) are authored and internally published, while independent human specialist reviews remain not started.`}
           </p>
         </div>
 
@@ -305,6 +307,15 @@ export const MethodologyView: React.FC<MethodologyViewProps> = ({
               <h3 className="font-editorial text-lg font-bold text-forest">
                 {isAr ? bk.titleAr : bk.titleEn}
               </h3>
+              <p className="text-[11px] font-medium text-forest/90">
+                {bk.readinessStatus === 'internally_published'
+                  ? isAr
+                    ? 'الحالة: منشور داخليًا (المراجعة البشرية لم تبدأ بعد)'
+                    : 'Status: Internally published (human review not started)'
+                  : isAr
+                    ? 'الحالة: مخطط فقط — لم يبدأ تأليفه'
+                    : 'Status: Planned only — not yet authored'}
+              </p>
               <p className="text-xs text-ink-muted leading-relaxed">
                 {sanitizeProseForReader(isAr ? bk.overlapsAr : bk.overlapsEn, lang)}
               </p>
@@ -316,6 +327,110 @@ export const MethodologyView: React.FC<MethodologyViewProps> = ({
               </div>
             </article>
           ))}
+        </div>
+
+        <div className="pt-6 border-t border-line/60 space-y-5">
+          <div>
+            <h3 className="font-editorial text-2xl font-bold text-forest mb-2">
+              {isAr
+                ? 'حالة المجلد الرابع: علم النفس التربوي والنمو الإنساني'
+                : 'Volume 4 Status: Developmental & Educational Psychology'}
+            </h3>
+            <p className="text-sm text-ink-muted max-w-3xl leading-relaxed">
+              {isAr
+                ? `اكتمل تأليف جميع كتب المجلد الرابع الخمسة (${formatNumber(M04_AUTHORING_PLAN.booksCount, lang)} كتب و${formatNumber(M04_AUTHORING_PLAN.totalEntries, lang)} موضوعًا — النمو الإنساني ${formatNumber(10, lang)} ونفسية الطفل ${formatNumber(11, lang)} والمراهقة والشباب ${formatNumber(10, lang)} وعلم النفس التعليمي ${formatNumber(9, lang)} والتربية وبناء الإنسان ${formatNumber(11, lang)} — بواقع ${formatNumber(0, lang)} موضوع مخطط متبقٍ) ونُشرت تحريريًا داخليًا، مع بقاء المراجعة البشرية المتخصصة قيد الانتظار.`
+                : `All five books of Volume 4 (${M04_AUTHORING_PLAN.booksCount} books and ${M04_AUTHORING_PLAN.totalEntries} topics — Human Development 10, Child Psychology 11, Adolescence & Youth 10, Educational Psychology 9, and Character Education 11 — with 0 planned topics remaining) are authored and internally published, while independent human specialist reviews remain not started.`}
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {M04_AUTHORING_PLAN.books.map((bk) => (
+              <article key={bk.bookId} className="p-5 rounded-md bg-paper border border-line space-y-2.5">
+                <div className="flex items-center justify-between text-xs text-olive">
+                  <span>
+                    {isAr
+                      ? `الأولوية ${formatNumber(bk.priorityOrder, lang)}`
+                      : `Priority ${bk.priorityOrder}`}
+                  </span>
+                  <span className="tabular-nums">
+                    {formatNumber(bk.entryCount, lang)} {isAr ? 'موضوعًا' : 'topics'}
+                  </span>
+                </div>
+                <h4 className="font-editorial text-lg font-bold text-forest">
+                  {isAr ? bk.titleAr : bk.titleEn}
+                </h4>
+                <p className="text-[11px] font-medium text-forest/90">
+                  {bk.readinessStatus === 'internally_published'
+                    ? isAr
+                      ? 'الحالة: منشور داخليًا (المراجعة البشرية لم تبدأ بعد)'
+                      : 'Status: Internally published (human review not started)'
+                    : isAr
+                      ? 'الحالة: مخطط فقط — لم يبدأ تأليفه'
+                      : 'Status: Planned only — not yet authored'}
+                </p>
+                <p className="text-xs text-ink-muted leading-relaxed">
+                  {sanitizeProseForReader(isAr ? bk.overlapsAr : bk.overlapsEn, lang)}
+                </p>
+                <div className="pt-2 border-t border-line/70 text-[11px] text-ink-subtle leading-relaxed">
+                  <span className="font-medium text-ink">
+                    {isAr ? 'المستهدف التحريري: ' : 'Target depth: '}
+                  </span>
+                  {isAr ? bk.recommendedTierDistributionAr : bk.recommendedTierDistributionEn}
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+
+        <div className="pt-6 border-t border-line/60 space-y-5">
+          <div>
+            <h3 className="font-editorial text-2xl font-bold text-forest mb-2">
+              {isAr
+                ? 'حالة المجلد الخامس: الصحة النفسية والاضطرابات النفسية'
+                : 'Volume 5 Status: Mental Health & Psychological Disorders'}
+            </h3>
+            <p className="text-sm text-ink-muted max-w-3xl leading-relaxed">
+              {isAr
+                ? `يضم المجلد الخامس (${formatNumber(M05_AUTHORING_PLAN.booksCount, lang)} كتب و${formatNumber(M05_AUTHORING_PLAN.totalEntries, lang)} موضوعًا) كتابين منشورين تحريريًا داخليًا حتى الآن (أسس الصحة النفسية واضطرابات القلق والمزاج — ${formatNumber(15, lang)} موضوعًا)، بينما تبقى الكتب الأربعة الأخرى (${formatNumber(28, lang)} موضوعًا) مخططة فقط دون بدء تأليف، وتبقى المراجعة البشرية المتخصصة قيد الانتظار.`
+                : `Volume 5 (${M05_AUTHORING_PLAN.booksCount} books and ${M05_AUTHORING_PLAN.totalEntries} topics) currently includes two internally published books (Foundations of Mental Health and Anxiety & Mood Disorders — 15 topics); the remaining four books (28 topics) remain planned only, and independent human specialist reviews have not started yet.`}
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {M05_AUTHORING_PLAN.books.map((bk) => (
+              <article key={bk.bookId} className="p-5 rounded-md bg-paper border border-line space-y-2.5">
+                <div className="flex items-center justify-between text-xs text-olive">
+                  <span>
+                    {isAr
+                      ? `الأولوية ${formatNumber(bk.priorityOrder, lang)}`
+                      : `Priority ${bk.priorityOrder}`}
+                  </span>
+                  <span className="tabular-nums">
+                    {formatNumber(bk.entryCount, lang)} {isAr ? 'موضوعًا' : 'topics'}
+                  </span>
+                </div>
+                <h4 className="font-editorial text-lg font-bold text-forest">
+                  {isAr ? bk.titleAr : bk.titleEn}
+                </h4>
+                <p className="text-[11px] font-medium text-forest/90">
+                  {bk.readinessStatus === 'internally_published'
+                    ? isAr
+                      ? 'الحالة: منشور داخليًا (المراجعة البشرية لم تبدأ بعد)'
+                      : 'Status: Internally published (human review not started)'
+                    : isAr
+                      ? 'الحالة: مخطط فقط — لم يبدأ تأليفه'
+                      : 'Status: Planned only — not yet authored'}
+                </p>
+                <p className="text-xs text-ink-muted leading-relaxed">
+                  {sanitizeProseForReader(isAr ? bk.overlapsAr : bk.overlapsEn, lang)}
+                </p>
+                <div className="pt-2 border-t border-line/70 text-[11px] text-ink-subtle leading-relaxed">
+                  <span className="font-medium text-ink">
+                    {isAr ? 'المستهدف التحريري: ' : 'Target depth: '}
+                  </span>
+                  {isAr ? bk.recommendedTierDistributionAr : bk.recommendedTierDistributionEn}
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 

@@ -10,6 +10,17 @@ import { AUTHORED_M02_B03 } from './authoredM02B03';
 import { AUTHORED_M02_B04 } from './authoredM02B04';
 import { AUTHORED_M02_B05 } from './authoredM02B05';
 import { AUTHORED_M03_B01 } from './authoredM03B01';
+import { AUTHORED_M03_B02 } from './authoredM03B02';
+import { AUTHORED_M03_B03 } from './authoredM03B03';
+import { AUTHORED_M03_B04 } from './authoredM03B04';
+import { AUTHORED_M03_B05 } from './authoredM03B05';
+import { AUTHORED_M04_B01 } from './authoredM04B01';
+import { AUTHORED_M04_B02 } from './authoredM04B02';
+import { AUTHORED_M04_B03 } from './authoredM04B03';
+import { AUTHORED_M04_B04 } from './authoredM04B04';
+import { AUTHORED_M04_B05 } from './authoredM04B05';
+import { AUTHORED_M05_B01 } from './authoredM05B01';
+import { AUTHORED_M05_B02 } from './authoredM05B02';
 import { INTERNAL_AUDIT_BY_ARTICLE_ID } from './internalPublicationLog';
 
 const BASE_ARTICLES: Record<string, FullArticleContent> = {
@@ -278,6 +289,17 @@ const BASE_ARTICLES: Record<string, FullArticleContent> = {
     refIds: ['REF-Q-001', 'REF-S-001', 'REF-T-003', 'REF-T-004', 'REF-I-001'],
   },
   ...AUTHORED_M03_B01,
+  ...AUTHORED_M03_B02,
+  ...AUTHORED_M03_B03,
+  ...AUTHORED_M03_B04,
+  ...AUTHORED_M03_B05,
+  ...AUTHORED_M04_B01,
+  ...AUTHORED_M04_B02,
+  ...AUTHORED_M04_B03,
+  ...AUTHORED_M04_B04,
+  ...AUTHORED_M04_B05,
+  ...AUTHORED_M05_B01,
+  ...AUTHORED_M05_B02,
 };
 
 // Apply documented Phase 6 internal publication metadata solely to entries
