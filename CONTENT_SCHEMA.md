@@ -1,6 +1,6 @@
 # مخطط البيانات والعقود البرمجية (`CONTENT_SCHEMA.md`)
 
-**إصدار المخطط الحالي:** `26.0.0` (المصدر البرمجي: `src/types/encyclopedia.ts`).
+**إصدار المخطط الحالي:** `27.0.0` (المصدر البرمجي: `src/types/encyclopedia.ts`).
 
 ## 1. التسلسل الهرمي الموسوعي
 
@@ -14,7 +14,7 @@ VolumeNode (M01..M10)
 ```
 
 - يتم توليد شجرة `chapters` و`sections` و`parts` ديناميكيًا داخل `buildEnrichedVolumes()` في `src/data/volumes.ts` انطلاقًا من الملفات الأصلية + `taxonomyExpansion.ts` + `phase7Expansion.ts`، مع الحفاظ على `volumesPart1.ts` و`volumesPart2.ts` دون تعديل.
-- إذا وُجدت مقالة مقابلة للمعرف داخل `SAMPLE_ARTICLES` (`src/data/articles.ts` وملفات `authoredM01B01..B05.ts` و`authoredM02B01..B05.ts` و`authoredM03B01..B05.ts` و`authoredM04B01..B05.ts` و`authoredM05B01..B06.ts` و`authoredM06B01.ts`)، تُرقّى تلقائيًا إلى حالتها الفعلية (`published` داخليًا أو `draft`) مع `hasFullSample: true` وحفظ سجل الحالة الأصلي داخل `statusHistory`.
+- إذا وُجدت مقالة مقابلة للمعرف داخل `SAMPLE_ARTICLES` (`src/data/articles.ts` وملفات `authoredM01B01..B05.ts` و`authoredM02B01..B05.ts` و`authoredM03B01..B05.ts` و`authoredM04B01..B05.ts` و`authoredM05B01..B06.ts` و`authoredM06B01..B02.ts`)، تُرقّى تلقائيًا إلى حالتها الفعلية (`published` داخليًا أو `draft`) مع `hasFullSample: true` وحفظ سجل الحالة الأصلي داخل `statusHistory`.
 
 ## 2. طبقة المقالات المؤلَّفة (`FullArticleContent`)
 

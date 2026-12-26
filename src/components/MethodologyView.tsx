@@ -443,8 +443,8 @@ export const MethodologyView: React.FC<MethodologyViewProps> = ({
             </h3>
             <p className="text-sm text-ink-muted max-w-3xl leading-relaxed">
               {isAr
-                ? `اكتمل تأليف الكتاب الأول فقط من المجلد السادس (${formatNumber(9, lang)} من ${formatNumber(M06_AUTHORING_PLAN.totalEntries, lang)} موضوعًا: فقه التداوي) ونُشر تحريريًا داخليًا في الإصدار ٢٦.٠.٠ مع بقاء المراجعة البشرية المتخصصة قيد الانتظار، بينما تبقى الكتب الثلاثة التالية (${formatNumber(25, lang)} موضوعًا) مخططة فقط دون بدء تأليفها.`
-                : `Only Book 1 of Volume 6 (9 of ${M06_AUTHORING_PLAN.totalEntries} topics: Fiqh & Ethics of Healing) is authored and internally published in v26.0.0 with independent human specialist reviews not started, while the remaining three books (25 topics) stay strictly planned.`}
+                ? `اكتمل تأليف الكتابين الأول والثاني فقط من المجلد السادس (${formatNumber(16, lang)} من ${formatNumber(M06_AUTHORING_PLAN.totalEntries, lang)} موضوعًا: فقه التداوي والمدارس العلاجية) ونُشرا تحريريًا داخليًا حتى الإصدار ٢٧.٠.٠ مع بقاء المراجعة البشرية المتخصصة قيد الانتظار، بينما يبقى الكتابان الثالث والرابع (${formatNumber(18, lang)} موضوعًا) مخططين فقط دون بدء تأليفهما.`
+                : `Books 1 and 2 of Volume 6 (16 of ${M06_AUTHORING_PLAN.totalEntries} topics: Fiqh & Ethics of Healing and Therapeutic Schools) are authored and internally published through v27.0.0 with independent human specialist reviews not started, while Books 3 and 4 (18 topics) stay strictly planned.`}
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">

@@ -522,20 +522,20 @@ export const M06_AUTHORING_PLAN: {
   volumeId: string;
   totalEntries: number;
   booksCount: number;
-  status: 'b01_completed_internally_v26';
+  status: 'b01_b02_completed_internally_v27';
   principlesAr: string[];
   books: M03BookPlan[];
 } = {
   volumeId: 'M06',
   totalEntries: 34,
   booksCount: 4,
-  status: 'b01_completed_internally_v26',
+  status: 'b01_b02_completed_internally_v27',
   principlesAr: [
     'التزام كامل بالهيكل المكتشف للمجلد السادس (4 كتب / 34 موضوعًا) دون اختلاق موضوعات أو إعادة ترقيم.',
-    'ينطلق المجلد السادس من التأصيل الشرعي والأخلاقي للتداوي وحدود الرقية ومكافحة الشعوذة وأخلاقيات المعالج وحقوق المريض في الكتاب الأول (فقه التداوي — 9/9 منشور داخليًا في الإصدار 26.0.0).',
-    'حظر استخدام سجل المظلة REF-T-006 لصالح REF-T-007 المستقل، وحظر تقديم الرقية بديلًا عن الفحص الطبي أو النفسي أو إيقاف العلاج الموصوف.',
-    'تصنيف M06.B01.A04 وA06 وC02.A02 بدرجة حساسية مرتفعة (high_sensitivity) تستوجب مراجعة شرعية وطبية ونفسية وقانونية بشرية مستقلة قبل أي نشر عام.',
-    'بقاء الكتب M06.B02 (7 موضوعات) وM06.B03 (9 موضوعات) وM06.B04 (9 موضوعات) في حالة planned دون بدء تأليفها.',
+    'اكتمل داخليًا الكتاب الأول (فقه التداوي — 9/9 في الإصدار 26.0.0) والكتاب الثاني (المدارس العلاجية — 7/7 في الإصدار 27.0.0) بإجمالي 16/34 موضوعًا منشورًا داخليًا فقط.',
+    'حظر استخدام سجل المظلة REF-T-006 لصالح السجلات المستقلة، وحظر تقديم الرقية بديلًا عن الفحص الطبي أو إعلان مدرسة علاجية واحدة «الأفضل مطلقًا».',
+    'تصنيف M06.B01.A04 وA06 وC02.A02 بدرجة حساسية مرتفعة جدًا (high_sensitivity)، وM06.B01.A05 وA07 وC02.A01 وM06.B02.A02 وA04 وA07 بدرجة حساسية مرتفعة (elevated) لحين المراجعة البشرية المستقلة.',
+    'بقاء الكتابين M06.B03 (9 موضوعات) وM06.B04 (9 موضوعات) في حالة planned دون بدء تأليفهما.',
   ],
   books: [
     {
@@ -560,13 +560,15 @@ export const M06_AUTHORING_PLAN: {
       titleEn: 'Therapeutic Schools',
       entryCount: 7,
       priorityOrder: 2,
-      overlapsAr: 'يعرض المدارس العلاجية الحديثة بأدلتها العلمية ومحدوديتها (مخطط فقط — لم يبدأ تأليفه).',
-      overlapsEn: 'Surveys major modern therapy modalities and evidence limits (planned only — not yet authored).',
-      heavyTopicsToSplitAr: ['العلاج المعرفي السلوكي', 'العلاج الدوائي النفسي وحدوده'],
-      heavyTopicsToSplitEn: ['CBT & Third-Wave Therapies', 'Psychopharmacology Boundaries'],
-      recommendedTierDistributionAr: 'مؤجل لمرحلة مستقلة قادمة',
-      recommendedTierDistributionEn: 'Deferred to a future phase',
-      readinessStatus: 'plan_ready_not_authored',
+      overlapsAr:
+        'يعرض المدارس العلاجية الحديثة بأدلتها العلمية ومحدوديتها مع فصل العلاج النفسي عن الدواء والإرشاد والدعم الأسري والروحيات والنهج التكاملي، وربط ACT بـ M02.B04.C02.S01.A01 دون تكرار (منشور داخليًا في الإصدار 27.0.0؛ المراجعة البشرية لم تبدأ بعد).',
+      overlapsEn:
+        'Reviews major modern therapy modalities and evidence limits while separating psychotherapy, medication, counseling, family support, spiritual practices, and integrative care; links ACT mutually to M02.B04.C02.S01.A01 (internally published in v27.0.0; human specialist review not started).',
+      heavyTopicsToSplitAr: ['العلاج المعرفي السلوكي ومراجعات الأدلة', 'ضوابط سلامة التعريض والعلاج الأسري'],
+      heavyTopicsToSplitEn: ['CBT & Evidence Review Criteria', 'Exposure & Family Therapy Safety Limits'],
+      recommendedTierDistributionAr: '٧ مداخل تطبيقية ومنهجية (مكتملة داخليًا)',
+      recommendedTierDistributionEn: '7 applied & methodological entries (internally complete)',
+      readinessStatus: 'internally_published',
     },
     {
       bookId: 'M06.B03',

@@ -241,14 +241,24 @@ export function searchGlobalContent(
     const fullAr = normalizeQuery(d.textAr);
     const fullEn = normalizeQuery(d.textEn);
 
+    // Explicit, non-conflating transliteration aliases so English queries like "Tawakkul"
+    // discover entries authored with English equivalents without altering article prose.
+    const SEARCH_SYNONYMS: Record<string, string[]> = {
+      tawakkul: ['توكل', 'trust & taking means', 'trust in god', 'reliance on god'],
+      ruqyah: ['رقيه', 'الرقيه'],
+      muhasabah: ['محاسبه', 'self-accountability'],
+      tibb: ['تداوي', 'طب'],
+    };
+
     let score = 0;
     let allMatched = true;
     for (const tok of tokens) {
+      const variants = [tok, ...(SEARCH_SYNONYMS[tok] || []).map(normalizeQuery)];
       let matched = false;
-      if (tAr.includes(tok) || tEn.includes(tok)) {
+      if (variants.some((v) => tAr.includes(v) || tEn.includes(v))) {
         score += 12;
         matched = true;
-      } else if (fullAr.includes(tok) || fullEn.includes(tok)) {
+      } else if (variants.some((v) => fullAr.includes(v) || fullEn.includes(v))) {
         score += 4;
         matched = true;
       }

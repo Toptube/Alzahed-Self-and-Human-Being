@@ -77,7 +77,10 @@ function classifySensitivity(articleId: string, volumeId: string): SensitivityLe
   if (
     articleId === 'M06.B01.C01.S01.A05' ||
     articleId === 'M06.B01.C01.S01.A07' ||
-    articleId === 'M06.B01.C02.S01.A01'
+    articleId === 'M06.B01.C02.S01.A01' ||
+    articleId === 'M06.B02.C01.S01.A02' || // Behavioral/exposure safety
+    articleId === 'M06.B02.C01.S01.A04' || // Family therapy domestic-abuse exclusion
+    articleId === 'M06.B02.C01.S01.A07' // Evidence review & unproven therapies
   ) {
     return 'elevated';
   }
@@ -197,12 +200,22 @@ export function buildArticleGovernanceRegistry(
 
     const revisionHistory: ArticleReviewGovernanceRecord['revisionHistory'] = [
       {
-        version: internalPassed ? (art.bookId === 'M06.B01' ? '26.0.0' : '23.0.0') : hasDraft ? '1.0.0-draft' : 'blueprint',
+        version: internalPassed
+          ? art.bookId === 'M06.B02'
+            ? '27.0.0'
+            : art.bookId === 'M06.B01'
+              ? '26.0.0'
+              : '23.0.0'
+          : hasDraft
+            ? '1.0.0-draft'
+            : 'blueprint',
         date: audit?.cycleCompletedAt || sample?.lastRevisedAt || art.createdAt || '2026-12-23',
         reasonAr: internalPassed
-          ? art.bookId === 'M06.B01'
-            ? 'إتمام دورة التأليف والمراجعة الداخلية الثانية ضمن المرحلة السادسة والعشرين (M06.B01).'
-            : 'إتمام دورة التأليف والمراجعة الداخلية الثانية ضمن المراحل 6–23.'
+          ? art.bookId === 'M06.B02'
+            ? 'إتمام دورة التأليف والمراجعة الداخلية الثانية ضمن المرحلة السابعة والعشرين (M06.B02).'
+            : art.bookId === 'M06.B01'
+              ? 'إتمام دورة التأليف والمراجعة الداخلية الثانية ضمن المرحلة السادسة والعشرين (M06.B01).'
+              : 'إتمام دورة التأليف والمراجعة الداخلية الثانية ضمن المراحل 6–23.'
           : hasDraft
             ? 'مسودة نموذجية مبكرة — لم تخضع لدورة النشر الداخلي بعد.'
             : 'بطاقة هيكلية مخططة ضمن خريطة الموسوعة.',
@@ -282,7 +295,7 @@ export function getArticleLanguageStatuses(articleId: string): ArticleLanguageSt
         translationComplete: false,
         linguisticallyReviewed: false,
         terminologyAligned: isInternalPub,
-        referencesVerified: false, // 32/44 refs remain partially_verified
+        referencesVerified: false, // 36/55 refs remain partially_verified
         availableForPublication: isInternalPub && hasAr,
         noteAr: hasAr
           ? isInternalPub
@@ -385,7 +398,7 @@ export function computeGovernanceStats(articles: ArticleBlueprint[]) {
   const ownerApproved = registry.filter((r) => r.ownerFinalDecision === 'passed').length;
 
   return {
-    governanceVersion: '26.0.0',
+    governanceVersion: '27.0.0',
     totalTrackedEntries: total,
     internalPublished,
     drafts,
