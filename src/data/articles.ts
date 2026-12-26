@@ -21,6 +21,11 @@ import { AUTHORED_M04_B04 } from './authoredM04B04';
 import { AUTHORED_M04_B05 } from './authoredM04B05';
 import { AUTHORED_M05_B01 } from './authoredM05B01';
 import { AUTHORED_M05_B02 } from './authoredM05B02';
+import { AUTHORED_M05_B03 } from './authoredM05B03';
+import { AUTHORED_M05_B04 } from './authoredM05B04';
+import { AUTHORED_M05_B05 } from './authoredM05B05';
+import { AUTHORED_M05_B06 } from './authoredM05B06';
+import { AUTHORED_M06_B01 } from './authoredM06B01';
 import { INTERNAL_AUDIT_BY_ARTICLE_ID } from './internalPublicationLog';
 
 const BASE_ARTICLES: Record<string, FullArticleContent> = {
@@ -229,29 +234,42 @@ const BASE_ARTICLES: Record<string, FullArticleContent> = {
     sections: [
       {
         key: 'intro',
-        headingAr: 'تمهيد يوضح أهمية الموضوع',
-        headingEn: 'Introduction & Significance',
+        headingAr: 'مفهوم الصدق وحدوده وموقعه في أخلاق الفارس',
+        headingEn: 'Definition, Boundaries & Place of Truthfulness in Knightly Ethics',
         bodyAr:
-          'لا تُقدّم موسوعة الزاهد الأخلاق كقائمة من النصائح النظرية أو الشعارات المنبرية، بل كنموذج عملي حيّ يصف كيف يتصرف الإنسان المسلم في سوق العمل، وداخل بيته، وعند الغضب، وفي خصومته مع من يختلف معه. هذا النموذج نسميه «أخلاق الفارس»: قوة يضبطها العدل، وقدرة ترافقها الرحمة.',
+          'يُعدّ الصدق في التصور الأخلاقي لموسوعة الزاهد ركيزة الموثوقية كلها ومفتاح «أخلاق الفارس»: قوةٌ يضبطها العدل وقدرةٌ ترافقها الرحمة. ويعني الصدق مطابقة القول للواقع، ومطابقة الظاهر للباطن، والصدق مع النفس في الاعتراف بالضعف والخطأ، والصدق في العهد والمعاملة دون تزوير أو تلاعب. ولا يُقصد به الفظاظة في الكلام أو كشف أسرار الآخرين بلا مسوّغ، بل قول الحق بمسؤولية وحكمة ورحمة تمنع الأذى وتحفظ الكرامة الإنسانية.',
         bodyEn:
-          'Zahed does not present ethics as abstract slogans, but as observable daily conduct—at work, at home, during anger, and across disagreements. We call this model "Ethics of the Knight": strength governed by justice, and capability accompanied by mercy.',
+          'Within the ethical framework of Zahed, truthfulness is the cornerstone of trustworthiness and the gateway to "Ethics of the Knight"—strength governed by justice and capability guided by mercy. It encompasses alignment of speech with reality, harmony between inner intent and outward conduct, honesty with oneself about flaws and errors, and integrity in agreements without manipulation. Truthfulness never justifies harshness or gratuitous exposure of private faults; it unites factual accuracy with responsibility, tact, and dignity.',
+        citationIds: ['REF-I-001'],
       },
       {
         key: 'prophetic',
-        headingAr: 'التأصيل الشرعي',
-        headingEn: 'Scriptural Foundation',
+        headingAr: 'التأصيل الشرعي: القرآن والسنة الصحيحة',
+        headingEn: 'Scriptural Foundation: Quran & Authentic Sunnah',
         bodyAr:
-          'يختصر النبي صلى الله عليه وسلم جوهر الرسالة الأخلاقية في قوله: «إنما بعثت لأتمم صالح الأخلاق» (مع توثيق الرواية ومصدرها في التحرير التفصيلي)، وفي التأكيد القرآني على العدل والإنصاف حتى مع المخالفين: ﴿وَلَا يَجْرِمَنَّكُمْ شَنَآنُ قَوْمٍ عَلَىٰ أَلَّا تَعْدِلُوا اعْدِلُوا هُوَ أَقْرَبُ لِلتَّقْوَىٰ﴾ (سورة المائدة: 8).',
+          'يأمر القرآن الكريم بلزوم الصدق ومصاحبة الصادقين في قوله تعالى: ﴿يَا أَيُّهَا الَّذِينَ آمَنُوا اتَّقُوا اللَّهَ وَكُونُوا مَعَ الصَّادِقِينَ﴾ (سورة التوبة: 119)، ويقرن العدالة بالإنصاف حتى مع المخالف: ﴿وَلَا يَجْرِمَنَّكُمْ شَنَآنُ قَوْمٍ عَلَىٰ أَلَّا تَعْدِلُوا اعْدِلُوا هُوَ أَقْرَبُ لِلتَّقْوَىٰ﴾ (سورة المائدة: 8). وفي السنة الصحيحة المتفق عليها عن عبد الله بن مسعود رضي الله عنه قال: قال رسول الله صلى الله عليه وسلم: «إن الصدق يهدي إلى البر، وإن البر يهدي إلى الجنة، وإن الرجل ليصدق حتى يكتب صديقًا. وإن الكذب يهدي إلى الفجور، وإن الفجور يهدي إلى النار، وإن الرجل ليكذب حتى يكتب كذابًا» (صحيح البخاري: 6094، صحيح مسلم: 2607). تنبيه توثيقي (المرحلة الخامسة والعشرون): الحديث العام «إنما بعثت لأتمم صالح الأخلاق» الذي أوردته المسودة المبكرة مخرَّج في مسند أحمد (8952) والأدب المفرد للبخاري (273) لا في صحيح البخاري، ولذلك أُزيل إسناده السابق غير الدقيق إلى REF-S-001 وبقي بانتظار المراجعة الحديثية البشرية وإدراج مصدره المستقل عند تأليف المجلد الثامن.',
         bodyEn:
-          'Prophetic guidance anchors moral character at the heart of faith, while the Quran commands unwavering fairness even toward adversaries: "Let not the hatred of a people prevent you from being just. Be just; that is nearer to righteousness" (Surah al-Maidah, 5:8).',
-        citationIds: ['REF-Q-001', 'REF-S-001'],
+          'The Quran commands truthfulness and companionship with the truthful: "O you who have believed, fear Allah and be with those who are true" (Surah al-Tawbah, 9:119), and binds fairness even across hostility: "Let not the hatred of a people prevent you from being just. Be just; that is nearer to righteousness" (Surah al-Maidah, 5:8). In the mutually agreed authentic narration of Abdullah ibn Masud, the Prophet (peace be upon him) said: "Truthfulness leads to righteousness, and righteousness leads to Paradise; a person keeps speaking the truth until recorded as truthful. Falsehood leads to wickedness, and wickedness leads to the Fire; a person keeps lying until recorded as a liar" (Sahih al-Bukhari 6094; Sahih Muslim 2607). Remediation note (Phase 25): the broader maxim "I was only sent to perfect noble/righteous character" cited in the early draft is recorded in Musnad Ahmad (8952) and al-Bukhari’s al-Adab al-Mufrad (273), not in Sahih al-Bukhari; its prior mismatch to REF-S-001 has been corrected pending formal Hadith review and standalone cataloguing during Volume VIII authoring.',
+        citationIds: ['REF-Q-001', 'REF-S-001', 'REF-S-002'],
       },
       {
-        key: 'practice',
-        headingAr: 'أركان التطبيق السلوكي',
-        headingEn: 'Core Behavioral Anchors',
-        bodyAr: 'تنتظم الصفات الثماني عشرة لأخلاق الفارس في أربع دوائر سلوكية عملية:',
-        bodyEn: 'The eighteen knightly ethics organize into four practical domains:',
+        key: 'heritage_psychology',
+        headingAr: 'المنظور التراثي والأثر النفسي والسلوكي',
+        headingEn: 'Classical Ethical Insight & Psychological Impact',
+        bodyAr:
+          'ينظر التراث الأخلاقي الإسلامي — كما يظهر في مباحث تهذيب الأخلاق عند ابن مسكويه وتأملات مداواة النفوس عند ابن حزم — إلى الصدق بوصفه ملكةً تُكتسب بالمجاهدة والعادة لا شعارًا لحظيًا، بينما يمثل الكذب وتزيين الذات بابًا للفساد الداخلي وضياع البصيرة. وعلى الصعيد النفسي والاجتماعي، يخفض الصدق المنضبط العبء المعرفي الناتج عن إخفاء الحقائق أو صناعة صورة زائفة، ويعزّز التماسك الداخلي والثقة المتبادلة داخل الأسرة ومحيط العمل والمجتمع؛ أما اعتياد المراوغة والخداع فيؤدي إلى تآكل الأمان العاطفي والعلاقات المستقرة (دون إهمال أن الحالات القهرية أو المرضية لا تُختزل في الحكم الأخلاقي وتستدعي تقييمًا مهنيًا عند اللزوم).',
+        bodyEn:
+          'Classical Islamic moral philosophy—as discussed in Ibn Miskawayh’s character refinement and Ibn Hazm’s reflections on self-examination—treats truthfulness as a cultivated disposition formed through steady practice, while deceit and pretense corrode inner clarity. Psychologically and interpersonally, consistent honesty lowers the cognitive strain of concealing reality or maintaining a false persona, fostering coherence and durable trust in family, workplace, and civic life. Conversely, habitual deception erodes emotional safety and relational stability—while keeping in mind that clinical or compulsive patterns require professional assessment rather than moral shaming alone.',
+        citationIds: ['REF-T-003', 'REF-T-004'],
+      },
+      {
+        key: 'knight_context',
+        headingAr: 'موقع الصدق ضمن منظومة أخلاق الفارس الثمانية عشر (سياق محفوظ)',
+        headingEn: 'Truthfulness Within the Eighteen Knightly Ethics (Preserved Overview)',
+        bodyAr:
+          'حفظًا لما ورد في المسودة المبكرة دون حذف أي محتوى، تنتظم الصفات الثماني عشرة لأخلاق الفارس — المقرر بسط منهجها التساعي التفصيلي في المدخل M08.B02.C02.S01.A01 عند بدء تأليف المجلد الثامن — في أربع دوائر سلوكية عملية يشكّل الصدق محورها الأول:',
+        bodyEn:
+          'To preserve every element of the earlier overview draft without data loss, the eighteen knightly ethics—whose nine-dimension study frame is scheduled under M08.B02.C02.S01.A01 during Volume VIII authoring—organize into four practical domains anchored by truthfulness:',
         bulletsAr: [
           'دائرة الصدق والموثوقية: الصدق، الأمانة، الوفاء بالعهد، مطابقة القول للفعل.',
           'دائرة القوة المنضبطة والعدل: الشجاعة المنضبطة، العدل والإنصاف، نصرة المظلوم، الوفاء بالحقوق.',
@@ -264,29 +282,70 @@ const BASE_ARTICLES: Record<string, FullArticleContent> = {
           'Mercy & Dignity: compassion, humility, protecting human dignity, kindness to those who differ.',
           'Restraint & Safety: self-control, guarding speech, respecting privacy, non-treachery, non-aggression, owning mistakes.',
         ],
+        citationIds: ['REF-I-001'],
+      },
+      {
+        key: 'practice',
+        headingAr: 'التطبيق العملي اليومي ومؤشرات التنمية المتدرجة',
+        headingEn: 'Daily Practice & Gradual Cultivation Steps',
+        bodyAr:
+          'يُترجم الصدق إلى سلوك يومي قابل للملاحظة عبر خطوات متدرجة واضحة:',
+        bodyEn:
+          'Truthfulness becomes observable daily conduct through steady, practical commitments:',
+        bulletsAr: [
+          'الصدق في الوعد والعمل: الالتزام بالموعد والمواصفات، وإبلاغ الطرف الآخر مبكرًا عند تعذّر التنفيذ.',
+          'الصدق عند الخطأ: الاعتراف الصريح بالخطأ والاعتذار وجبر الضرر بدلًا من إلقاء اللوم أو التبرير.',
+          'التحقق قبل النقل: الامتناع عن تداول الأخبار أو الاتهامات غير المؤكدة، وتصحيح الخطأ علنًا إذا وقع.',
+          'التوازن مع الرحمة والخصوصية: قول الحق بأسلوب يحفظ الكرامة ولا يفشي سرًا لا مصلحة مشروعة في إفشائه.',
+        ],
+        bulletsEn: [
+          'Honesty in work and promises: honoring deadlines and scope, and disclosing constraints early rather than concealing setbacks.',
+          'Accountability in error: admitting mistakes, apologizing plainly, and repairing harm instead of blame-shifting.',
+          'Verification before sharing: refraining from circulating unconfirmed claims and issuing clear corrections when wrong.',
+          'Truth paired with mercy and privacy: speaking honestly without cruelty or gratuitous disclosure of private matters.',
+        ],
       },
     ],
     misconceptionsAr: [
-      'ربط الشجاعة بالقسوة أو التسلط بدلًا من ضبط النفس والاعتراف بالخطأ.',
-      'قصر الأمانة والرحمة على الدائرة القريبة وحرمان المخالف منها.',
+      'الخلط بين الصدق وبين الفظاظة أو إيذاء مشاعر الناس وكشف أسرارهم بحجة «الصراحة».',
+      'ربط الشجاعة بالقسوة أو التسلط بدلًا من الصدق مع النفس وضبط الغضب والاعتراف بالخطأ.',
+      'قصر الصدق والأمانة والإنصاف على الدائرة القريبة وحرمان المخالف منها.',
     ],
     misconceptionsEn: [
-      'Mistaking harshness or dominance for courage instead of self-control and honesty.',
-      'Limiting fairness and mercy solely to one’s inner circle.',
+      'Confusing truthfulness with harshness or needless exposure of private faults under the label of "blunt honesty."',
+      'Mistaking dominance for courage instead of honest self-accountability and owning mistakes.',
+      'Restricting honesty and fairness solely to one’s inner circle.',
     ],
     faqsAr: [
       {
-        q: 'هل يُعد الاعتذار عند الخطأ ضعفًا في الشخصية؟',
-        a: 'على العكس تمامًا؛ الاعتراف بالخطأ وجبر الضرر من أوضح علامات القوة النفسية والنزاهة الأخلاقية.',
+        q: 'هل يُعد الاعتذار والاعتراف بالخطأ ضعفًا في الشخصية؟',
+        a: 'على العكس تمامًا؛ الاعتراف الصادق بالخطأ وجبر الضرر من أوضح علامات القوة النفسية والنزاهة الأخلاقية.',
+      },
+      {
+        q: 'هل يعني الصدق قول كل ما يخطر بالبال أو إفشاء الأسرار؟',
+        a: 'لا؛ الصدق تحرّي الحق وعدم الكذب، لكنه لا يوجب التحدث فيما لا يعني أو كشف أسرار الناس بلا مسوّغ شرعي أو أخلاقي معتبر.',
       },
     ],
     faqsEn: [
       {
-        q: 'Does apologizing signal weakness?',
-        a: 'The opposite: owning mistakes and repairing harm demonstrates psychological maturity and moral courage.',
+        q: 'Does apologizing and owning a mistake signal weakness?',
+        a: 'The opposite: honest acknowledgment and repairing harm reflect psychological maturity and moral courage.',
+      },
+      {
+        q: 'Does truthfulness require voicing every passing thought or exposing private secrets?',
+        a: 'No. Truthfulness forbids deception, yet it remains governed by wisdom, discretion, and respect for confidentiality.',
       },
     ],
-    refIds: ['REF-Q-001', 'REF-S-001', 'REF-T-003', 'REF-T-004', 'REF-I-001'],
+    refIds: ['REF-Q-001', 'REF-S-001', 'REF-S-002', 'REF-T-003', 'REF-T-004', 'REF-I-001'],
+    editorialNoteAr:
+      'معالجة المرحلة الخامسة والعشرين (2026-12-26): أُعيد تنظيم المسودة الوحيدة لمطابقة العنوان «الصدق» مع المتن، وتصحيح خطأ إسناد حديث «إنما بعثت لأتمم صالح الأخلاق» إلى صحيح البخاري واستبداله بالتوثيق المتفق عليه للصدق (البخاري: 6094، مسلم: 2607) مع حفظ سياق الأخلاق الثمانية عشر دون حذف أي محتوى، وربط جميع المراجع الستة في refIds باستشهادات فعلية داخل الأقسام (0 مراجع غير مستشهد بها). أُبقي المقال بصدق في حالة draft لحين بدء التأليف المنظم للمجلد الثامن (M08.B02) واستكمال التحقق الورقي من صفحات REF-T-003/004 والمراجعة الشرعية والبشرية المتخصصة.',
+    editorialNoteEn:
+      'Phase 25 remediation (2026-12-26): realigned the sole draft with its title "Truthfulness," corrected the prior citation mismatch of "I was only sent to perfect noble character" against Sahih al-Bukhari (adding the agreed narration on truthfulness: Bukhari 6094 / Muslim 2607), preserved the 18 knightly ethics overview intact without losing content, and synced all 6 refIds with in-text citations (0 uncited extras). Honestly retained as `draft` until Volume VIII (M08.B02) enters formal 16-step authoring with print pagination checks for REF-T-003/004 and human Sharia/editorial review.',
+    reviewNoteAr:
+      'لم تبدأ المراجعة البشرية المتخصصة (الشرعية أو الحديثية أو النفسية أو اللغوية) بعد؛ ولم يُرقَّ هذا المدخل إلى منشور داخلي في المرحلة الخامسة والعشرين التزامًا بالأمانة التوثيقية.',
+    reviewNoteEn:
+      'Human specialist review (Sharia, Hadith, psychological, and linguistic) has not started yet; intentionally kept as `draft` in Phase 25 rather than forced into internal publication.',
+    lastRevisedAt: '2026-12-26',
   },
   ...AUTHORED_M03_B01,
   ...AUTHORED_M03_B02,
@@ -300,6 +359,11 @@ const BASE_ARTICLES: Record<string, FullArticleContent> = {
   ...AUTHORED_M04_B05,
   ...AUTHORED_M05_B01,
   ...AUTHORED_M05_B02,
+  ...AUTHORED_M05_B03,
+  ...AUTHORED_M05_B04,
+  ...AUTHORED_M05_B05,
+  ...AUTHORED_M05_B06,
+  ...AUTHORED_M06_B01,
 };
 
 // Apply documented Phase 6 internal publication metadata solely to entries

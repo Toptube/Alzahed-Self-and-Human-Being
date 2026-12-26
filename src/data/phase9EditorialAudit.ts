@@ -389,30 +389,34 @@ export const M04_AUTHORING_PLAN: {
 };
 
 /**
- * Phase 18–19: Real extracted Volume V (M05) 6-book map & authoring plan (43 topics total).
+ * Phase 18–23: Real extracted Volume V (M05) 6-book map & authoring plan (43 topics total).
  * Prior to v18.0.0, M05_AUTHORING_PLAN did not exist as an exported plan constant; this records
  * the exact live taxonomy tree honestly: Book 1 (M05.B01, 7 topics) internally published in v18.0.0,
  * Book 2 (M05.B02, 8 topics) internally published in v19.0.0,
- * Books 3–6 (28 topics) planned only (not started). Human specialist review has NOT started.
+ * Book 3 (M05.B03, 7 topics) internally published in v20.0.0,
+ * Book 4 (M05.B04, 6 topics) internally published in v21.0.0,
+ * Book 5 (M05.B05, 6 topics) internally published in v22.0.0,
+ * Book 6 (M05.B06, 9 topics) internally published in v23.0.0, closing Volume V internally (43/43).
+ * Independent human specialist reviews have NOT started yet.
  */
 export const M05_AUTHORING_PLAN: {
   volumeId: string;
   totalEntries: number;
   booksCount: number;
-  status: 'book2_completed_internally_v19';
+  status: 'all_6_books_completed_internally_v23';
   principlesAr: string[];
   books: M03BookPlan[];
 } = {
   volumeId: 'M05',
   totalEntries: 43,
   booksCount: 6,
-  status: 'book2_completed_internally_v19',
+  status: 'all_6_books_completed_internally_v23',
   principlesAr: [
     'الفصل الصارم بين العَرَض والعلامة والمتلازمة والاضطراب والتشخيص المهني، وعدم استخدام الموسوعة للتشخيص الذاتي.',
     'منع وصم الاضطرابات النفسية بضعف الإيمان أو العيب الأخلاقي أو نسبتها تلقائيًا إلى الحسد أو السحر أو المس.',
     'توضيح أدوار الطبيب النفسي والأخصائي النفسي والمعالج المؤهل، مع تقديم الموارد الإيمانية كدعم اختياري لا بديل عن العلاج.',
     'الالتزام التام بالرسائل الآمنة لحالات الأزمات وإيذاء النفس (صفر طرق أو تفاصيل تنفيذية، توجيه فوري للطوارئ المحلية).',
-    'إنجاز الكتابين الأول والثاني فقط (١٥ موضوعًا: أسس الصحة النفسية ٧ + اضطرابات القلق والمزاج ٨) حتى الإصدار ١٩.٠.٠ مع بقاء الكتب الأربعة الأخرى (٢٨ موضوعًا) مخططة فقط.',
+    'إنجاز جميع كتب المجلد الخامس الستة (٤٣ موضوعًا: أسس الصحة النفسية ٧ + القلق والمزاج ٨ + الوسواس والصدمة ٧ + الشخصية والسلوك ٦ + النمائية والعصبية ٦ + موضوعات الصحة النفسية الخاصة ٩) داخليًا حتى الإصدار ٢٣.٠.٠ دون بدء المراجعة البشرية المتخصصة بعد.',
   ],
   books: [
     {
@@ -454,14 +458,14 @@ export const M05_AUTHORING_PLAN: {
       entryCount: 7,
       priorityOrder: 3,
       overlapsAr:
-        'يتناول الوسواس القهري والوساوس الدينية والصدمة النفسية والدعم الأسري بحواجز أمان فقهية وسريرية دقيقة (لم يبدأ).',
+        'يتناول الوسواس القهري والوساوس الدينية واضطراب ما بعد الصدمة والضغوط المزمنة والصدمات المركبة والتعافي والأخطاء الأسرية بحواجز أمان فقهية وسريرية مراعية للصدمة (منشور داخليًا في الإصدار ٢٠.٠.٠).',
       overlapsEn:
-        'Covers OCD, scrupulosity, trauma, and family accommodation/distinctions with strict clinical and ethical safeguards (not started).',
-      heavyTopicsToSplitAr: ['الوسواس القهري', 'الوساوس الدينية', 'الدعم الأسري والتمييز السريري'],
-      heavyTopicsToSplitEn: ['OCD', 'Religious Scrupulosity', 'Family Support & Clinical Distinctions'],
-      recommendedTierDistributionAr: 'مخطط فقط — لم يبدأ تأليفه حتى الإصدار ١٨.٠.٠',
-      recommendedTierDistributionEn: 'Planned only — not started as of v18.0.0',
-      readinessStatus: 'plan_ready_not_authored',
+        'Covers OCD, scrupulosity, PTSD, chronic stress, complex trauma, recovery pathways, and family accommodation/pitfalls with trauma-informed and fiqh/clinical safeguards (internally published in v20.0.0).',
+      heavyTopicsToSplitAr: ['الوسواس القهري', 'الوساوس الدينية', 'اضطراب ما بعد الصدمة', 'الصدمات المركبة', 'الدعم الأسري والتمييز السريري'],
+      heavyTopicsToSplitEn: ['OCD', 'Religious Scrupulosity', 'PTSD', 'Complex Trauma', 'Family Support & Clinical Distinctions'],
+      recommendedTierDistributionAr: '٥ أبحاث موسوعية + ٢ دراستان تحليليتان',
+      recommendedTierDistributionEn: '5 encyclopedic + 2 analytical studies',
+      readinessStatus: 'internally_published',
     },
     {
       bookId: 'M05.B04',
@@ -470,14 +474,14 @@ export const M05_AUTHORING_PLAN: {
       entryCount: 6,
       priorityOrder: 4,
       overlapsAr:
-        'يفصل الأنماط السريرية المستمرة عن الطبائع الطبيعية المدروسة في المجلد الثالث (لم يبدأ).',
+        'يفصل الأنماط السريرية المستمرة عن الطبائع الطبيعية المدروسة في المجلد الثالث، ويرسخ قاعدة فصل السلوك والمسؤولية عن التشخيص ومنع الوصم (منشور داخليًا في الإصدار ٢١.٠.٠).',
       overlapsEn:
-        'Distinguishes persistent clinical personality patterns from everyday traits covered in Volume 3 (not started).',
-      heavyTopicsToSplitAr: ['حدود التشخيص في اضطرابات الشخصية', 'منع الوصم الأخلاقي'],
-      heavyTopicsToSplitEn: ['Diagnostic Boundaries', 'Preventing Moral Stigma'],
-      recommendedTierDistributionAr: 'مخطط فقط — لم يبدأ تأليفه حتى الإصدار ١٨.٠.٠',
-      recommendedTierDistributionEn: 'Planned only — not started as of v18.0.0',
-      readinessStatus: 'plan_ready_not_authored',
+        'Distinguishes persistent clinical personality patterns from everyday traits covered in Volume 3 and enforces separation of behavior, accountability, and diagnosis without stigma (internally published in v21.0.0).',
+      heavyTopicsToSplitAr: ['مفهوم اضطرابات الشخصية', 'الأنماط وفق التصنيفات الطبية', 'العدوان', 'الاضطرابات السلوكية'],
+      heavyTopicsToSplitEn: ['Concept of Personality Disorders', 'Patterns per Medical Taxonomies', 'Aggression', 'Behavioral Disorders'],
+      recommendedTierDistributionAr: '٤ أبحاث موسوعية + ٢ دراستان تحليليتان',
+      recommendedTierDistributionEn: '4 encyclopedic + 2 analytical studies',
+      readinessStatus: 'internally_published',
     },
     {
       bookId: 'M05.B05',
@@ -486,14 +490,14 @@ export const M05_AUTHORING_PLAN: {
       entryCount: 6,
       priorityOrder: 5,
       overlapsAr:
-        'يتوسع سريريًا في طيف التوحد وفرط الحركة وتشتت الانتباه والفروق عن الاضطرابات النفسية والعصبية، امتدادًا لزاوية الدعم المدرسي في M04.B04 (لم يبدأ).',
+        'يتوسع سريريًا في طيف التوحد وفرط الحركة وتشتت الانتباه وصعوبات التعلم والاضطرابات المعرفية والشيخوخة والفروق عن الاضطرابات النفسية والعصبية، امتدادًا لزاوية الدعم المدرسي في M04.B04 (منشور داخليًا في الإصدار ٢٢.٠.٠).',
       overlapsEn:
-        'Expands clinical depth on autism, ADHD, and psychiatric vs. neurological vs. developmental boundaries building on M04.B04 educational lens (not started).',
+        'Expands clinical depth on autism, ADHD, learning disorders, cognitive/age-related disorders, and psychiatric vs. neurological vs. developmental boundaries building on M04.B04 educational lens (internally published in v22.0.0).',
       heavyTopicsToSplitAr: ['التوحد', 'فرط الحركة وتشتت الانتباه', 'الفروق بين النفسي والعصبي والنمائي'],
       heavyTopicsToSplitEn: ['Autism Spectrum', 'ADHD', 'Psychiatric vs. Neurological vs. Developmental'],
-      recommendedTierDistributionAr: 'مخطط فقط — لم يبدأ تأليفه حتى الإصدار ١٨.٠.٠',
-      recommendedTierDistributionEn: 'Planned only — not started as of v18.0.0',
-      readinessStatus: 'plan_ready_not_authored',
+      recommendedTierDistributionAr: '٤ أبحاث موسوعية + ٢ دراستان تحليليتان',
+      recommendedTierDistributionEn: '4 encyclopedic + 2 analytical studies',
+      readinessStatus: 'internally_published',
     },
     {
       bookId: 'M05.B06',
@@ -502,15 +506,97 @@ export const M05_AUTHORING_PLAN: {
       entryCount: 9,
       priorityOrder: 6,
       overlapsAr:
-        'يضم موضوعات حساسة تشمل الوقاية من إيذاء الذات والانتحار ومسؤولية المجتمع في تيسير طلب المساعدة وفق إرشادات WHO/IASP 2023 (لم يبدأ).',
+        'يتناول اضطرابات النوم والأكل والإدمان والإيذاء النفسي والوقاية من إيذاء الذات والانتحار والاحتراق النفسي والوحدة واضطرابات التكيف ومناهضة وصمة المرض النفسي ومسؤولية المجتمع وفق إرشادات الوقاية الدولية الآمنة (منشور داخليًا في الإصدار ٢٣.٠.٠، وتبقى المراجعة البشرية المتخصصة قيد الانتظار).',
       overlapsEn:
-        'Includes sensitive topics including self-harm/suicide prevention and civic access to care under WHO/IASP 2023 guidance (not started).',
-      heavyTopicsToSplitAr: ['إيذاء الذات والانتحار', 'مسؤولية المجتمع والوقاية'],
-      heavyTopicsToSplitEn: ['Self-Harm & Suicide Prevention', 'Civic Prevention & Help-Seeking Access'],
-      recommendedTierDistributionAr: 'مخطط فقط — لم يبدأ تأليفه حتى الإصدار ١٨.٠.٠',
-      recommendedTierDistributionEn: 'Planned only — not started as of v18.0.0',
+        'Covers sleep, eating, addiction, psychological abuse, self-harm/suicide prevention (WHO/IASP 2023), burnout, loneliness, adjustment disorders, and anti-stigma civic access to care (internally published in v23.0.0; human specialist review not started).',
+      heavyTopicsToSplitAr: ['اضطرابات الأكل والإدمان', 'إيذاء الذات والانتحار', 'مناهضة الوصمة ومسؤولية المجتمع والوقاية'],
+      heavyTopicsToSplitEn: ['Eating Disorders & Addiction', 'Self-Harm & Suicide Prevention', 'Anti-Stigma & Civic Prevention'],
+      recommendedTierDistributionAr: '٥ أبحاث موسوعية + ٤ دراسات تحليلية',
+      recommendedTierDistributionEn: '5 encyclopedic + 4 analytical studies',
+      readinessStatus: 'internally_published',
+    },
+  ],
+};
+
+export const M06_AUTHORING_PLAN: {
+  volumeId: string;
+  totalEntries: number;
+  booksCount: number;
+  status: 'b01_completed_internally_v26';
+  principlesAr: string[];
+  books: M03BookPlan[];
+} = {
+  volumeId: 'M06',
+  totalEntries: 34,
+  booksCount: 4,
+  status: 'b01_completed_internally_v26',
+  principlesAr: [
+    'التزام كامل بالهيكل المكتشف للمجلد السادس (4 كتب / 34 موضوعًا) دون اختلاق موضوعات أو إعادة ترقيم.',
+    'ينطلق المجلد السادس من التأصيل الشرعي والأخلاقي للتداوي وحدود الرقية ومكافحة الشعوذة وأخلاقيات المعالج وحقوق المريض في الكتاب الأول (فقه التداوي — 9/9 منشور داخليًا في الإصدار 26.0.0).',
+    'حظر استخدام سجل المظلة REF-T-006 لصالح REF-T-007 المستقل، وحظر تقديم الرقية بديلًا عن الفحص الطبي أو النفسي أو إيقاف العلاج الموصوف.',
+    'تصنيف M06.B01.A04 وA06 وC02.A02 بدرجة حساسية مرتفعة (high_sensitivity) تستوجب مراجعة شرعية وطبية ونفسية وقانونية بشرية مستقلة قبل أي نشر عام.',
+    'بقاء الكتب M06.B02 (7 موضوعات) وM06.B03 (9 موضوعات) وM06.B04 (9 موضوعات) في حالة planned دون بدء تأليفها.',
+  ],
+  books: [
+    {
+      bookId: 'M06.B01',
+      titleAr: 'فقه التداوي',
+      titleEn: 'Fiqh & Ethics of Healing',
+      entryCount: 9,
+      priorityOrder: 1,
+      overlapsAr:
+        'يُكمّل مدخل طبيعة الابتلاء في M01.B02 والمصفوفة المقارنة في M02.B04 (OVL-05) دون تكرار، ويؤصل حدود الرقية والشعوذة وأخلاقيات المعالج وحقوق المريض النفسي (منشور داخليًا في الإصدار 26.0.0؛ المراجعة البشرية لم تبدأ بعد).',
+      overlapsEn:
+        'Complements M01.B02 (nature of trial) and M02.B04 (OVL-05 comparison matrix) without duplicating them, grounding ruqyah boundaries, anti-superstition safeguards, practitioner ethics, and patient rights (internally published in v26.0.0; human specialist review not started).',
+      heavyTopicsToSplitAr: ['حدود الرقية', 'العلاج المشروع مقابل الشعوذة', 'المصفوفة الرباعية وحقوق المريض'],
+      heavyTopicsToSplitEn: ['Boundaries of Ruqyah', 'Legitimate Care vs. Superstition', 'Four-Domain Matrix & Patient Rights'],
+      recommendedTierDistributionAr: '٧ مداخل تأسيسية + ٢ مدخلان مرجعيان',
+      recommendedTierDistributionEn: '7 foundational + 2 reference entries',
+      readinessStatus: 'internally_published',
+    },
+    {
+      bookId: 'M06.B02',
+      titleAr: 'المدارس العلاجية',
+      titleEn: 'Therapeutic Schools',
+      entryCount: 7,
+      priorityOrder: 2,
+      overlapsAr: 'يعرض المدارس العلاجية الحديثة بأدلتها العلمية ومحدوديتها (مخطط فقط — لم يبدأ تأليفه).',
+      overlapsEn: 'Surveys major modern therapy modalities and evidence limits (planned only — not yet authored).',
+      heavyTopicsToSplitAr: ['العلاج المعرفي السلوكي', 'العلاج الدوائي النفسي وحدوده'],
+      heavyTopicsToSplitEn: ['CBT & Third-Wave Therapies', 'Psychopharmacology Boundaries'],
+      recommendedTierDistributionAr: 'مؤجل لمرحلة مستقلة قادمة',
+      recommendedTierDistributionEn: 'Deferred to a future phase',
+      readinessStatus: 'plan_ready_not_authored',
+    },
+    {
+      bookId: 'M06.B03',
+      titleAr: 'مسارات التعامل مع المشكلات النفسية',
+      titleEn: 'Practical Coping Pathways',
+      entryCount: 9,
+      priorityOrder: 3,
+      overlapsAr: 'مسارات تثقيفية عملية مع التحذير من الاكتفاء بالقراءة عند الشدة (مخطط فقط — لم يبدأ تأليفه).',
+      overlapsEn: 'Practical coping guidance paired with referral thresholds (planned only — not yet authored).',
+      heavyTopicsToSplitAr: ['إدارة الغضب', 'مسارات التعامل مع القلق والوسواس والحزن'],
+      heavyTopicsToSplitEn: ['Anger Regulation', 'Anxiety, OCD & Grief Pathways'],
+      recommendedTierDistributionAr: 'مؤجل لمرحلة مستقلة قادمة',
+      recommendedTierDistributionEn: 'Deferred to a future phase',
+      readinessStatus: 'plan_ready_not_authored',
+    },
+    {
+      bookId: 'M06.B04',
+      titleAr: 'التكامل بين الإيمان والعلاج',
+      titleEn: 'Integrating Faith & Clinical Care',
+      entryCount: 9,
+      priorityOrder: 4,
+      overlapsAr: 'توزيع الأدوار وحوكمة الإحالة العاجلة للرعاية الطبية (مخطط فقط — لم يبدأ تأليفه).',
+      overlapsEn: 'Role coordination and urgent referral governance (planned only — not yet authored).',
+      heavyTopicsToSplitAr: ['التكامل الآمن بين العبادة والطب', 'مؤشرات الإحالة العاجلة'],
+      heavyTopicsToSplitEn: ['Safe Faith-Medicine Integration', 'Urgent Referral Thresholds'],
+      recommendedTierDistributionAr: 'مؤجل لمرحلة مستقلة قادمة',
+      recommendedTierDistributionEn: 'Deferred to a future phase',
       readinessStatus: 'plan_ready_not_authored',
     },
   ],
 };
+
 

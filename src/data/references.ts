@@ -22,6 +22,7 @@ const REFERENCES_BASE: ReferenceEntry[] = [
     auditedAt: '2026-12-23',
     rightsNoteAr: 'نص قرآني معصوم، يُوثّق بالسورة ورقم الآية',
     rightsNoteEn: 'Cited strictly by Surah and Ayah number',
+    catalogUrl: 'https://qurancomplex.gov.sa/',
     relatedVolumeIds: ['M01', 'M02', 'M03', 'M04', 'M05', 'M06', 'M07', 'M08', 'M09', 'M10'],
   },
   {
@@ -79,6 +80,7 @@ const REFERENCES_BASE: ReferenceEntry[] = [
     auditedAt: '2026-12-23',
     rightsNoteAr: 'مصدر حديثي أصلي؛ يُوثّق بالكتاب والباب ورقم الحديث',
     rightsNoteEn: 'Primary canonical Hadith collection; cite by book, chapter, and Hadith number',
+    catalogUrl: 'https://sunnah.com/bukhari',
     relatedVolumeIds: ['M01', 'M02', 'M06', 'M07', 'M08'],
   },
   {
@@ -106,6 +108,7 @@ const REFERENCES_BASE: ReferenceEntry[] = [
     auditedAt: '2026-12-23',
     rightsNoteAr: 'مصدر حديثي أصلي؛ يُوثّق بالكتاب والباب ورقم الحديث',
     rightsNoteEn: 'Primary canonical Hadith collection; cite by book, chapter, and Hadith number',
+    catalogUrl: 'https://sunnah.com/muslim',
     relatedVolumeIds: ['M01', 'M02', 'M06', 'M07', 'M08'],
   },
   {
@@ -506,6 +509,7 @@ const REFERENCES_BASE: ReferenceEntry[] = [
     auditedAt: '2026-12-23',
     rightsNoteAr: 'محمي بحقوق النشر؛ يُستفاد من المفاهيم العامة دون اقتباس مطول',
     rightsNoteEn: 'Copyrighted; conceptual summaries only without lengthy excerpts',
+    catalogUrl: 'https://psychiatryonline.org/doi/book/10.1176/appi.books.9780890425787',
     relatedVolumeIds: ['M01', 'M05', 'M06', 'M10'],
   },
   {
@@ -530,6 +534,7 @@ const REFERENCES_BASE: ReferenceEntry[] = [
     auditedAt: '2026-12-23',
     rightsNoteAr: 'تُراعى شروط الاستشهاد الرسمية لمنظمة الصحة العالمية',
     rightsNoteEn: 'Cited according to official WHO reference standards',
+    catalogUrl: 'https://icd.who.int/',
     relatedVolumeIds: ['M01', 'M05', 'M06', 'M09', 'M10'],
   },
   {
@@ -754,6 +759,7 @@ const REFERENCES_BASE: ReferenceEntry[] = [
     auditedAt: '2026-12-23',
     rightsNoteAr: 'تُراعى شروط الاستشهاد الرسمية لمنظمة الصحة العالمية',
     rightsNoteEn: 'Cited per official WHO publication terms',
+    catalogUrl: 'https://www.who.int/news/item/12-09-2023-preventing-suicide-a-resource-for-media-professionals-update-2023',
     relatedVolumeIds: ['M05', 'M09'],
   },
   {

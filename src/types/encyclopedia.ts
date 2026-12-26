@@ -36,6 +36,8 @@ export type EditorialStatus =
 export type ReferenceVerificationStatus =
   | 'verified'
   | 'partially_verified'
+  | 'unverified'
+  | 'needs_review'
   | 'needs_verification'
   | 'invalid'
   | 'edition_pending';
@@ -742,4 +744,106 @@ export interface TextHighlight {
   color: 'amber' | 'emerald' | 'sky';
   note?: string;
   createdAt: string;
+}
+
+// --- Phase 24: Editorial, Scientific Integrity & Publication Governance ---
+
+export type GovernanceReviewState =
+  | 'not_started'
+  | 'in_progress'
+  | 'passed'
+  | 'needs_revision'
+  | 'rejected'
+  | 'not_applicable';
+
+export type GovernanceReviewDomain =
+  | 'editorial'
+  | 'source'
+  | 'psychology'
+  | 'medical'
+  | 'sharia'
+  | 'linguistic'
+  | 'social'
+  | 'owner';
+
+export type PublicationStage =
+  | 'planned'
+  | 'authored'
+  | 'editorial_review'
+  | 'source_review'
+  | 'required_expert_review'
+  | 'owner_review'
+  | 'published_internal'
+  | 'approved_public';
+
+export type SensitivityLevel = 'standard' | 'elevated' | 'high_sensitivity';
+
+export interface ArticleLanguageStatusRecord {
+  lang: LanguageCode;
+  hasOriginal: boolean;
+  hasTranslation: boolean;
+  translationComplete: boolean;
+  linguisticallyReviewed: boolean;
+  terminologyAligned: boolean;
+  referencesVerified: boolean;
+  availableForPublication: boolean;
+  noteAr: string;
+}
+
+export interface ArticleRevisionEntry {
+  version: string;
+  date: string;
+  reasonAr: string;
+  sourceBasisAr: string;
+  reviewers: string[];
+  reviewType: GovernanceReviewDomain | 'governance_enrollment';
+  changesAr: string;
+  statusBefore: EditorialStatus;
+  statusAfter: EditorialStatus;
+}
+
+export interface ArticleReviewGovernanceRecord {
+  articleId: string;
+  volumeId: string;
+  bookId: string;
+  currentStatus: EditorialStatus;
+  publicationStage: PublicationStage;
+  sensitivityLevel: SensitivityLevel;
+  mandatoryExpertReviews: GovernanceReviewDomain[];
+  reviews: Record<GovernanceReviewDomain, GovernanceReviewState>;
+  internalCyclePassed: boolean;
+  humanSpecialistReviewCompleted: boolean;
+  ownerFinalDecision: GovernanceReviewState;
+  institutionalEndorsement: 'none';
+  publicDisplayNoteAr: string;
+  revisionHistory: ArticleRevisionEntry[];
+}
+
+export interface LanguageRegistrySummary {
+  code: LanguageCode;
+  nativeName: string;
+  englishName: string;
+  dir: Direction;
+  uiTranslated: boolean;
+  articlesWithOriginal: number;
+  articlesWithCompleteTranslation: number;
+  articlesLinguisticallyReviewed: number;
+  articlesAvailableForPublication: number;
+  statusLabelAr: string;
+}
+
+export interface DraftRemediationRecord {
+  articleId: string;
+  titleAr: string;
+  volumeId: string;
+  bookId: string;
+  currentStatus: EditorialStatus;
+  decision: 'retain_as_draft_until_remediated';
+  whyRemainedDraftAr: string;
+  isIncomplete: boolean;
+  defectsAr: string[];
+  requiredActionsAr: string[];
+  wordCountAr: number;
+  wordCountEn: number;
+  uncitedExtraRefIds: string[];
 }
