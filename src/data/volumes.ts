@@ -171,6 +171,9 @@ function buildEnrichedVolumes(): VolumeNode[] {
 
         if (isInternallyPublished && sampleEntry) {
           const pubDate = sampleEntry.internalPublishedAt || sampleEntry.lastRevisedAt || '2026-12-23';
+          const isPhase31 = book.id === 'M07.B01';
+          const isPhase29 = book.id === 'M06.B04';
+          const isPhase28 = book.id === 'M06.B03';
           const isPhase27 = book.id === 'M06.B02';
           const isPhase26 = book.id === 'M06.B01';
           const isPhase23 = book.id === 'M05.B06';
@@ -187,13 +190,19 @@ function buildEnrichedVolumes(): VolumeNode[] {
           const isPhase12 = book.id === 'M03.B04' || book.id === 'M03.B05';
           const isPhase11 = book.id === 'M03.B02' || book.id === 'M03.B03';
           const isPhase10 = book.id === 'M03.B01';
-          const isPhase8 = !isPhase27 && !isPhase26 && !isPhase23 && !isPhase22 && !isPhase21 && !isPhase20 && !isPhase19 && !isPhase18 && !isPhase17 && !isPhase16 && !isPhase15 && !isPhase14 && !isPhase13 && !isPhase12 && !isPhase11 && !isPhase10 && pubDate >= '2026-12-24';
+          const isPhase8 = !isPhase31 && !isPhase29 && !isPhase28 && !isPhase27 && !isPhase26 && !isPhase23 && !isPhase22 && !isPhase21 && !isPhase20 && !isPhase19 && !isPhase18 && !isPhase17 && !isPhase16 && !isPhase15 && !isPhase14 && !isPhase13 && !isPhase12 && !isPhase11 && !isPhase10 && pubDate >= '2026-12-24';
           statusHistory = [
             ...statusHistory,
             {
               status: 'published' as const,
               date: pubDate,
-              noteAr: isPhase27
+              noteAr: isPhase31
+                ? 'المرحلة الحادية والثلاثون: نشر تحريري داخلي بعد إتمام دورة الـ 16 خطوة والمراجعة الداخلية الثانية، افتتاحًا للمجلد السابع (الكتاب الأول فقط: الرجل والمرأة — 7/7). المراجعة البشرية المتخصصة لم تبدأ بعد.'
+                : isPhase29
+                ? 'المرحلة التاسعة والعشرون: نشر تحريري داخلي بعد إتمام دورة الـ 16 خطوة والمراجعة الداخلية الثانية، استكمالًا للكتاب الرابع والأخير من المجلد السادس (التكامل بين الإيمان والعلاج — 9/9) وإغلاق المجلد السادس كاملًا داخليًا (34/34). المراجعة البشرية المتخصصة لم تبدأ بعد.'
+                : isPhase28
+                ? 'المرحلة الثامنة والعشرون: نشر تحريري داخلي بعد إتمام دورة الـ 16 خطوة والمراجعة الداخلية الثانية، استكمالًا للكتاب الثالث فقط من المجلد السادس (مسارات التعامل مع المشكلات النفسية — 9/9). المراجعة البشرية المتخصصة لم تبدأ بعد.'
+                : isPhase27
                 ? 'المرحلة السابعة والعشرون: نشر تحريري داخلي بعد إتمام دورة الـ 16 خطوة والمراجعة الداخلية الثانية، استكمالًا للكتاب الثاني فقط من المجلد السادس (المدارس العلاجية — 7/7). المراجعة البشرية المتخصصة لم تبدأ بعد.'
                 : isPhase26
                 ? 'المرحلة السادسة والعشرون: نشر تحريري داخلي بعد إتمام دورة الـ 16 خطوة والمراجعة الداخلية الثانية، افتتاحًا للمجلد السادس (الكتاب الأول فقط: فقه التداوي — 9/9). المراجعة البشرية المتخصصة لم تبدأ بعد.'
@@ -228,7 +237,13 @@ function buildEnrichedVolumes(): VolumeNode[] {
                                     : isPhase8
                                       ? 'المرحلة الثامنة: نشر تحريري داخلي بعد إتمام دورة الـ 16 خطوة والمراجعة الداخلية الثانية. المراجعة البشرية المتخصصة لم تبدأ بعد.'
                                       : 'المرحلة السادسة: نشر تحريري داخلي بعد إتمام دورة الـ 16 خطوة والمراجعة الداخلية الثانية. المراجعة البشرية المتخصصة لم تبدأ بعد.',
-              noteEn: isPhase27
+              noteEn: isPhase31
+                ? 'Phase 31: internal editorial publication after 16-step cycle and 2nd internal review, opening Volume 7 (Book 1 only: Men & Women — 7/7). Human specialist review has not started yet.'
+                : isPhase29
+                ? 'Phase 29: internal editorial publication after 16-step cycle and 2nd internal review, completing Volume 6 Book 4 (Integrating Faith & Clinical Care — 9/9) and closing Volume 6 internally (34/34). Human specialist review has not started yet.'
+                : isPhase28
+                ? 'Phase 28: internal editorial publication after 16-step cycle and 2nd internal review, completing Volume 6 Book 3 only (Practical Coping Pathways — 9/9). Human specialist review has not started yet.'
+                : isPhase27
                 ? 'Phase 27: internal editorial publication after 16-step cycle and 2nd internal review, completing Volume 6 Book 2 only (Therapeutic Schools — 7/7). Human specialist review has not started yet.'
                 : isPhase26
                 ? 'Phase 26: internal editorial publication after 16-step cycle and 2nd internal review, opening Volume 6 (Book 1 only: Fiqh & Ethics of Healing — 9/9). Human specialist review has not started yet.'
@@ -562,7 +577,7 @@ export const ARTICLE_GOVERNANCE_BY_ID = Object.fromEntries(
 export function exportTaxonomySchemaJson(): string {
   return JSON.stringify(
     {
-      schemaVersion: '27.0.0',
+      schemaVersion: '31.0.0',
       project: 'ZAHED – Human & Psychology Encyclopedia in Islam',
       parentProject: 'Zahed Comprehensive Islamic Encyclopedia',
       exportedAt: new Date().toISOString(),

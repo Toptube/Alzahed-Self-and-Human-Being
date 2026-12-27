@@ -135,6 +135,8 @@ export interface UIStrings {
     sampleArticleLabel: string;
     blueprintLabel: string;
     aiDisclaimer: string;
+    clinicalSafetyTitle: string;
+    clinicalSafetyBody: string;
     footerCopyright: string;
     footerNote: string;
     emptySearch: string;
@@ -252,6 +254,9 @@ const AR: UIStrings = {
     blueprintLabel: 'بطاقة تأسيسية للصفحة',
     aiDisclaimer:
       'تنبيه منهجي: إعداد المسودات بالذكاء الاصطناعي لا يعادل اعتمادًا من متخصص شرعي أو طبي أو نفسي، ولا تقدم الموسوعة تشخيصًا طبيًا أو بديلًا عن العلاج المتخصص.',
+    clinicalSafetyTitle: 'تنبيه سلامة ورعاية متخصصة',
+    clinicalSafetyBody:
+      'هذا المحتوى تثقيفي وتوعوي، ولا يُغني عن التقييم الطبي أو النفسي المتخصص. إذا كانت هناك مخاطر فورية على سلامتك أو سلامة الآخرين، فاطلب المساعدة العاجلة من خدمات الطوارئ أو جهة الرعاية المختصة في بلدك.',
     footerCopyright: 'موسوعة الزاهد الإسلامية الشاملة — موسوعة النفس والإنسان في الإسلام',
     footerNote: 'عمل معرفي مفتوح يُقدَّم مجانًا ابتغاء وجه الله تعالى.',
     emptySearch: 'لم يتم العثور على نتائج مطابقة لبحثك.',
@@ -369,6 +374,9 @@ const EN: UIStrings = {
     blueprintLabel: 'Article Blueprint Card',
     aiDisclaimer:
       'Methodological Notice: AI-assisted drafting does not replace review by qualified Islamic, psychological, or medical specialists. This encyclopedia never provides personal diagnosis or replaces clinical care.',
+    clinicalSafetyTitle: 'Educational & Safety Notice',
+    clinicalSafetyBody:
+      "This content is educational and does not replace professional medical or psychological assessment. If there is an immediate risk to your safety or someone else's safety, seek urgent help from local emergency services or an appropriate healthcare provider.",
     footerCopyright: 'Zahed Comprehensive Islamic Encyclopedia — Human & Psychology Encyclopedia',
     footerNote: 'An open scholarly reference offered freely for the benefit of humanity.',
     emptySearch: 'No entries matched your current search criteria.',

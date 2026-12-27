@@ -12,6 +12,7 @@ import {
   X,
   ArrowLeft,
   ArrowRight,
+  ShieldAlert,
 } from 'lucide-react';
 import { ArticleBlueprint, Direction, LanguageCode } from '../types/encyclopedia';
 import { ARTICLE_BY_ID, VOLUME_BY_ID, VOLUMES } from '../data/volumes';
@@ -47,6 +48,8 @@ import {
 } from '../utils/editorialPresenter';
 import { UnifiedNotesDrawer } from './UnifiedNotesDrawer';
 import { useBodyScrollLock } from '../utils/scrollHelpers';
+import { UI_STRINGS } from '../data/i18n';
+import { shouldShowClinicalSafetyBanner } from '../utils/safetyPolicy';
 
 interface ZahedBookReaderProps {
   volumeId: string;
@@ -60,6 +63,8 @@ interface ZahedBookReaderProps {
   onOpenScholar: (scholarId: string) => void;
   onOpenWork: (workId: string) => void;
   onOpenReference: (refId: string) => void;
+  /** Optional inline rendering flag used exclusively by automated SSR verification tests. */
+  renderInline?: boolean;
 }
 
 interface FlatBookPage {
@@ -85,6 +90,7 @@ export const ZahedBookReader: React.FC<ZahedBookReaderProps> = ({
   onOpenScholar: _onOpenScholar,
   onOpenWork,
   onOpenReference,
+  renderInline = false,
 }) => {
   const isAr = lang === 'ar';
   const volume = VOLUME_BY_ID[volumeId] || VOLUMES[0];
@@ -159,6 +165,10 @@ export const ZahedBookReader: React.FC<ZahedBookReaderProps> = ({
   const activePage = pageNumber > 0 ? flatPages[pageNumber - 1] : null;
   const activeArticle = activePage?.article || null;
   const activeFull = activeArticle ? SAMPLE_ARTICLES[activeArticle.id] : null;
+  const showClinicalSafety = activeArticle
+    ? shouldShowClinicalSafetyBanner(activeArticle.id, Boolean(activeFull))
+    : false;
+  const safetyStrings = UI_STRINGS[lang].misc;
 
   useEffect(() => {
     if (initialArticleId) {
@@ -646,6 +656,31 @@ export const ZahedBookReader: React.FC<ZahedBookReaderProps> = ({
                   )}
                 </header>
 
+                {showClinicalSafety && (
+                  <aside
+                    role="note"
+                    aria-label={safetyStrings.clinicalSafetyTitle}
+                    data-clinical-safety-banner="high_sensitivity"
+                    dir={dir}
+                    className="p-4 sm:p-5 rounded-md bg-olive-tint border border-forest/20 border-s-4 border-s-forest text-start"
+                  >
+                    <div className="flex items-start gap-3">
+                      <ShieldAlert
+                        className="w-5 h-5 text-forest shrink-0 mt-0.5"
+                        aria-hidden="true"
+                      />
+                      <div className="space-y-1 min-w-0">
+                        <p className="text-sm font-semibold text-forest leading-snug">
+                          {safetyStrings.clinicalSafetyTitle}
+                        </p>
+                        <p className="text-[0.92rem] text-ink-muted leading-[1.85]">
+                          {safetyStrings.clinicalSafetyBody}
+                        </p>
+                      </div>
+                    </div>
+                  </aside>
+                )}
+
                 {activeFull ? (
                   <div className={`space-y-7 text-ink ${fontClass}`}>
                     {activeFull.sections.map((sec) => {
@@ -904,6 +939,7 @@ export const ZahedBookReader: React.FC<ZahedBookReaderProps> = ({
     </div>
   );
 
+  if (renderInline) return readerNode;
   if (!mounted || typeof document === 'undefined') return null;
   return createPortal(readerNode, document.body);
 };

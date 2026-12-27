@@ -522,20 +522,20 @@ export const M06_AUTHORING_PLAN: {
   volumeId: string;
   totalEntries: number;
   booksCount: number;
-  status: 'b01_b02_completed_internally_v27';
+  status: 'completed_internally_v29';
   principlesAr: string[];
   books: M03BookPlan[];
 } = {
   volumeId: 'M06',
   totalEntries: 34,
   booksCount: 4,
-  status: 'b01_b02_completed_internally_v27',
+  status: 'completed_internally_v29',
   principlesAr: [
     'التزام كامل بالهيكل المكتشف للمجلد السادس (4 كتب / 34 موضوعًا) دون اختلاق موضوعات أو إعادة ترقيم.',
-    'اكتمل داخليًا الكتاب الأول (فقه التداوي — 9/9 في الإصدار 26.0.0) والكتاب الثاني (المدارس العلاجية — 7/7 في الإصدار 27.0.0) بإجمالي 16/34 موضوعًا منشورًا داخليًا فقط.',
-    'حظر استخدام سجل المظلة REF-T-006 لصالح السجلات المستقلة، وحظر تقديم الرقية بديلًا عن الفحص الطبي أو إعلان مدرسة علاجية واحدة «الأفضل مطلقًا».',
-    'تصنيف M06.B01.A04 وA06 وC02.A02 بدرجة حساسية مرتفعة جدًا (high_sensitivity)، وM06.B01.A05 وA07 وC02.A01 وM06.B02.A02 وA04 وA07 بدرجة حساسية مرتفعة (elevated) لحين المراجعة البشرية المستقلة.',
-    'بقاء الكتابين M06.B03 (9 موضوعات) وM06.B04 (9 موضوعات) في حالة planned دون بدء تأليفهما.',
+    'اكتمل المجلد السادس كاملًا داخليًا (34/34 موضوعًا منشورًا تحريريًا داخليًا فقط): B01 (9/9 في v26.0.0)، B02 (7/7 في v27.0.0)، B03 (9/9 في v28.0.0)، B04 (9/9 في v29.0.0).',
+    'حظر استخدام سجل المظلة REF-T-006 لصالح السجلات المستقلة، وحظر تقديم الرقية بديلًا عن الفحص الطبي أو وصف جرعات دوائية أو ضمان الشفاء أو مصادرة اختصاص الطبيب أو المعالج.',
+    'توزيع الأدوار الخمسة ومصفوفة الإحالة ذات المستويات الأربعة (أداة تثقيف لا تشخيص أو فرز سريري) مكتملة داخل M06.B04.',
+    'تبقى جميع المراجعات البشرية المتخصصة (0/276) والاعتماد المؤسسي (none) وقرار المالك النهائي (not_started) قيد الانتظار دون بدء المجلد السابع.',
   ],
   books: [
     {
@@ -576,13 +576,15 @@ export const M06_AUTHORING_PLAN: {
       titleEn: 'Practical Coping Pathways',
       entryCount: 9,
       priorityOrder: 3,
-      overlapsAr: 'مسارات تثقيفية عملية مع التحذير من الاكتفاء بالقراءة عند الشدة (مخطط فقط — لم يبدأ تأليفه).',
-      overlapsEn: 'Practical coping guidance paired with referral thresholds (planned only — not yet authored).',
-      heavyTopicsToSplitAr: ['إدارة الغضب', 'مسارات التعامل مع القلق والوسواس والحزن'],
-      heavyTopicsToSplitEn: ['Anger Regulation', 'Anxiety, OCD & Grief Pathways'],
-      recommendedTierDistributionAr: 'مؤجل لمرحلة مستقلة قادمة',
-      recommendedTierDistributionEn: 'Deferred to a future phase',
-      readinessStatus: 'plan_ready_not_authored',
+      overlapsAr:
+        'مسارات تثقيفية عملية للتعامل الآمن مع القلق والحزن والغضب والوسواس والخوف والصدمات والفقد والإدمان والوقاية من الانتكاس مع التحذير الصريح من الاكتفاء بالقراءة عند الشدة وضوابط السلامة السريرية (منشور داخليًا في الإصدار 28.0.0؛ المراجعة البشرية لم تبدأ بعد).',
+      overlapsEn:
+        'Practical educational pathways for anxiety, sadness, anger, OCD intrusions, fear, trauma, loss, addiction recovery, and relapse prevention paired with clinical safety limits and referral thresholds (internally published in v28.0.0; human specialist review not started).',
+      heavyTopicsToSplitAr: ['التعامل مع الصدمات والتعافي من الإدمان', 'إدارة الغضب والوسواس والخوف والوقاية من الانتكاس'],
+      heavyTopicsToSplitEn: ['Trauma & Addiction Recovery', 'Anger, OCD, Fear & Relapse Prevention'],
+      recommendedTierDistributionAr: '٩ مسارات تطبيقية آمنة (مكتملة داخليًا)',
+      recommendedTierDistributionEn: '9 safe applied pathways (internally complete)',
+      readinessStatus: 'internally_published',
     },
     {
       bookId: 'M06.B04',
@@ -590,13 +592,15 @@ export const M06_AUTHORING_PLAN: {
       titleEn: 'Integrating Faith & Clinical Care',
       entryCount: 9,
       priorityOrder: 4,
-      overlapsAr: 'توزيع الأدوار وحوكمة الإحالة العاجلة للرعاية الطبية (مخطط فقط — لم يبدأ تأليفه).',
-      overlapsEn: 'Role coordination and urgent referral governance (planned only — not yet authored).',
-      heavyTopicsToSplitAr: ['التكامل الآمن بين العبادة والطب', 'مؤشرات الإحالة العاجلة'],
-      heavyTopicsToSplitEn: ['Safe Faith-Medicine Integration', 'Urgent Referral Thresholds'],
-      recommendedTierDistributionAr: 'مؤجل لمرحلة مستقلة قادمة',
-      recommendedTierDistributionEn: 'Deferred to a future phase',
-      readinessStatus: 'plan_ready_not_authored',
+      overlapsAr:
+        'توزيع الأدوار الخمسة (الطبيب النفسي، المعالج، الأسرة، المستشار، الإمام)، وميثاق الوقاية من الاستغلال، ومصفوفة الإحالة والسلامة التثقيفية ذات المستويات الأربعة (منشور داخليًا في الإصدار 29.0.0 ومُغلِق للمجلد السادس 34/34؛ المراجعة البشرية لم تبدأ بعد).',
+      overlapsEn:
+        'Five-role coordination (psychiatrist, therapist, family, counselor, imam), anti-exploitation safeguards, and four-tier educational referral matrix (internally published in v29.0.0 closing Volume 6 at 34/34; human specialist review not started).',
+      heavyTopicsToSplitAr: ['التكامل الآمن بين العبادة والطب', 'الدواء والمتابعة ومؤشرات الإحالة العاجلة'],
+      heavyTopicsToSplitEn: ['Safe Faith-Medicine Integration', 'Medication Follow-Up & Urgent Referral Thresholds'],
+      recommendedTierDistributionAr: '٨ مداخل تطبيقية + ١ مدخل مرجعي (مكتملة داخليًا)',
+      recommendedTierDistributionEn: '8 applied + 1 reference entry (internally complete)',
+      readinessStatus: 'internally_published',
     },
   ],
 };

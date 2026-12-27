@@ -24,7 +24,8 @@ function mkB04(
   faqEn: { q: string; a: string },
   misconAr: string[],
   misconEn: string[],
-  refIds: string[]
+  refIds: string[],
+  extraScienceCitations: string[] = []
 ): FullArticleContent {
   return {
     articleId: id,
@@ -65,7 +66,12 @@ function mkB04(
         epistemicTag: 'P',
         bodyAr: scienceAr,
         bodyEn: scienceEn,
-        citationIds: refIds.filter((r) => r.startsWith('REF-P-') || r === 'REF-T-013'),
+        citationIds: Array.from(
+          new Set([
+            ...refIds.filter((r) => r.startsWith('REF-P-') || r === 'REF-T-013'),
+            ...extraScienceCitations,
+          ])
+        ),
       },
       {
         key: 'editorial',
@@ -243,7 +249,8 @@ export const AUTHORED_M01_B04: Record<string, FullArticleContent> = {
     { q: 'How does healthy self-awareness differ from anxious self-preoccupation?', a: 'Healthy awareness brings calm fairness and better service to others; anxious preoccupation traps energy in looping fear and comparison.' },
     ['تصور أن الصراحة مع النفس تعني كراهية الذات وتحقيرها.', 'ربط الوعي بالذات بالغرق في تحليل النفس وإهمال العمل النافع.'],
     ['Confusing honest reflection with self-hatred.', 'Replacing purposeful action with endless self-analysis.'],
-    ['REF-Q-001', 'REF-T-001', 'REF-T-004', 'REF-T-016', 'REF-P-004']
+    ['REF-Q-001', 'REF-T-001', 'REF-T-004', 'REF-T-016', 'REF-P-004'],
+    ['REF-T-001', 'REF-T-004', 'REF-T-016']
   ),
 
   'M01.B04.C01.S01.A09': mkB04(

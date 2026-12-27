@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { ArrowLeft, ArrowRight, Bookmark, BookOpen, ChevronDown, NotebookPen } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Bookmark, BookOpen, ChevronDown, NotebookPen, ShieldAlert } from 'lucide-react';
 import { Direction, LanguageCode } from '../types/encyclopedia';
 import { UIStrings } from '../data/i18n';
 import { ALL_ARTICLES, ARTICLE_BY_ID, BOOK_BY_ID, VOLUME_BY_ID } from '../data/volumes';
@@ -26,6 +26,7 @@ import {
 } from '../utils/editorialPresenter';
 import { UnifiedNotesDrawer } from './UnifiedNotesDrawer';
 import { useBodyScrollLock } from '../utils/scrollHelpers';
+import { shouldShowClinicalSafetyBanner } from '../utils/safetyPolicy';
 
 interface ArticleReaderProps {
   articleId: string;
@@ -118,6 +119,7 @@ export const ArticleReader: React.FC<ArticleReaderProps> = ({
   const book = BOOK_BY_ID[article.bookId];
   const fullContent = SAMPLE_ARTICLES[article.id];
   const internalAudit = INTERNAL_AUDIT_BY_ARTICLE_ID[article.id];
+  const showClinicalSafety = shouldShowClinicalSafetyBanner(article.id, Boolean(fullContent));
   const linkedWorks = (fullContent?.linkedWorkIds || [])
     .map((wid) => WORK_BY_ID[wid])
     .filter((w): w is NonNullable<typeof w> => Boolean(w));
@@ -241,6 +243,32 @@ export const ArticleReader: React.FC<ArticleReaderProps> = ({
           </p>
         )}
       </header>
+
+      {/* Calm Clinical Safety Notice — strictly for readable high_sensitivity entries */}
+      {showClinicalSafety && (
+        <aside
+          role="note"
+          aria-label={strings.misc.clinicalSafetyTitle}
+          data-clinical-safety-banner="high_sensitivity"
+          dir={dir}
+          className="mb-8 p-4 sm:p-5 rounded-md bg-olive-tint border border-forest/20 border-s-4 border-s-forest text-start"
+        >
+          <div className="flex items-start gap-3">
+            <ShieldAlert
+              className="w-5 h-5 text-forest shrink-0 mt-0.5"
+              aria-hidden="true"
+            />
+            <div className="space-y-1 min-w-0">
+              <p className="text-sm font-semibold text-forest leading-snug">
+                {strings.misc.clinicalSafetyTitle}
+              </p>
+              <p className="text-[0.92rem] text-ink-muted leading-[1.85]">
+                {strings.misc.clinicalSafetyBody}
+              </p>
+            </div>
+          </div>
+        </aside>
+      )}
 
       {/* Main Article Prose OR Clean Planned Topic Card */}
       {fullContent ? (

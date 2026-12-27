@@ -234,6 +234,23 @@ export function searchGlobalContent(
   const docs = buildIndex();
   const results: GlobalSearchResult[] = [];
 
+  // Explicit, non-conflating transliteration aliases so English queries like "Tawakkul"
+  // discover entries authored with English equivalents without altering article prose.
+  const SEARCH_SYNONYMS: Record<string, string[]> = {
+    tawakkul: ['توكل', 'trust & taking means', 'trust in god', 'reliance on god'],
+    ruqyah: ['رقيه', 'الرقيه'],
+    muhasabah: ['محاسبه', 'self-accountability'],
+    tibb: ['تداوي', 'طب نفسي', 'الطب النفسي'],
+  };
+
+  const SHORT_ASCII_RE = /^[a-z0-9]{1,3}$/;
+  const matchesVariant = (haystack: string, variant: string): boolean => {
+    if (SHORT_ASCII_RE.test(variant)) {
+      return new RegExp(`\\b${variant}\\b`).test(haystack);
+    }
+    return haystack.includes(variant);
+  };
+
   for (const d of docs) {
     if (filterType !== 'all' && d.type !== filterType) continue;
     const tAr = normalizeQuery(d.titleAr);
@@ -241,24 +258,15 @@ export function searchGlobalContent(
     const fullAr = normalizeQuery(d.textAr);
     const fullEn = normalizeQuery(d.textEn);
 
-    // Explicit, non-conflating transliteration aliases so English queries like "Tawakkul"
-    // discover entries authored with English equivalents without altering article prose.
-    const SEARCH_SYNONYMS: Record<string, string[]> = {
-      tawakkul: ['توكل', 'trust & taking means', 'trust in god', 'reliance on god'],
-      ruqyah: ['رقيه', 'الرقيه'],
-      muhasabah: ['محاسبه', 'self-accountability'],
-      tibb: ['تداوي', 'طب'],
-    };
-
     let score = 0;
     let allMatched = true;
     for (const tok of tokens) {
       const variants = [tok, ...(SEARCH_SYNONYMS[tok] || []).map(normalizeQuery)];
       let matched = false;
-      if (variants.some((v) => tAr.includes(v) || tEn.includes(v))) {
+      if (variants.some((v) => matchesVariant(tAr, v) || matchesVariant(tEn, v))) {
         score += 12;
         matched = true;
-      } else if (variants.some((v) => fullAr.includes(v) || fullEn.includes(v))) {
+      } else if (variants.some((v) => matchesVariant(fullAr, v) || matchesVariant(fullEn, v))) {
         score += 4;
         matched = true;
       }

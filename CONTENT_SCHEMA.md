@@ -1,6 +1,6 @@
 # مخطط البيانات والعقود البرمجية (`CONTENT_SCHEMA.md`)
 
-**إصدار المخطط الحالي:** `27.0.0` (المصدر البرمجي: `src/types/encyclopedia.ts`).
+**إصدار المخطط الحالي:** `31.0.0` (المصدر البرمجي: `src/types/encyclopedia.ts` · سياسة عرض الأمان: `src/utils/safetyPolicy.ts` · بوابة التحقق الآلي: `scripts/verify-encyclopedia.ts`).
 
 ## 1. التسلسل الهرمي الموسوعي
 
@@ -14,7 +14,7 @@ VolumeNode (M01..M10)
 ```
 
 - يتم توليد شجرة `chapters` و`sections` و`parts` ديناميكيًا داخل `buildEnrichedVolumes()` في `src/data/volumes.ts` انطلاقًا من الملفات الأصلية + `taxonomyExpansion.ts` + `phase7Expansion.ts`، مع الحفاظ على `volumesPart1.ts` و`volumesPart2.ts` دون تعديل.
-- إذا وُجدت مقالة مقابلة للمعرف داخل `SAMPLE_ARTICLES` (`src/data/articles.ts` وملفات `authoredM01B01..B05.ts` و`authoredM02B01..B05.ts` و`authoredM03B01..B05.ts` و`authoredM04B01..B05.ts` و`authoredM05B01..B06.ts` و`authoredM06B01..B02.ts`)، تُرقّى تلقائيًا إلى حالتها الفعلية (`published` داخليًا أو `draft`) مع `hasFullSample: true` وحفظ سجل الحالة الأصلي داخل `statusHistory`.
+- إذا وُجدت مقالة مقابلة للمعرف داخل `SAMPLE_ARTICLES` (`src/data/articles.ts` وملفات `authoredM01B01..B05.ts` و`authoredM02B01..B05.ts` و`authoredM03B01..B05.ts` و`authoredM04B01..B05.ts` و`authoredM05B01..B06.ts` و`authoredM06B01..B04.ts` و`authoredM07B01.ts`)، تُرقّى تلقائيًا إلى حالتها الفعلية (`published` داخليًا أو `draft`) مع `hasFullSample: true` وحفظ سجل الحالة الأصلي داخل `statusHistory`.
 
 ## 2. طبقة المقالات المؤلَّفة (`FullArticleContent`)
 
@@ -35,7 +35,7 @@ VolumeNode (M01..M10)
 - `effectiveSourceClass`: التصنيف المعرفي الفعلي (مثال: `REF-Q-002` يحمل `sourceClass: 'Q'` لكن `effectiveSourceClass: 'T'`).
 - `isInternalDocument`: `true` فقط لـ `REF-I-001` لاستثنائها من عداد المراجع الخارجية.
 - `isUmbrellaEntry` و`splitIntoIds`: يوثّق فصل `REF-T-006` إلى `['REF-T-007', 'REF-T-008']`.
-- `verificationStatus`: `'verified' | 'partially_verified' | 'unverified' | 'needs_review' | 'needs_verification' | 'invalid' | 'edition_pending'` *(توزيع `v24.0.0`: `12 verified` · `32 partially_verified` · `0 unverified` · `0 needs_review`)*.
+- `verificationStatus`: `'verified' | 'partially_verified' | 'unverified' | 'needs_review' | 'needs_verification' | 'invalid' | 'edition_pending'` *(توزيع `v31.0.0`: `26 verified` · `36 partially_verified` · `0 unverified` · `0 needs_review` من أصل `62` مرجعًا)*.
 - `copyrightNormalized`: `'public_domain_verified' | 'licensed' | 'permission_granted' | 'copyrighted' | 'unknown' | 'needs_verification'` (توزيع المرحلة 7: `26 / 1 / 0 / 16 / 0 / 1`).
 - حقول التحقيق المفصولة: `publisherVerified`, `editorOrInvestigator`, `editionVerified`, `yearVerified`, `volumesCount`, `numberingSystem`, `isbnOrIdentifier`.
 
