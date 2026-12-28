@@ -82,6 +82,10 @@ const HIGH_SENSITIVITY_IDS = new Set<string>([
   // Phase 34 — Children Within the Family high-sensitivity safeguards (M07.B04)
   'M07.B04.C01.S01.A02', // الأمان (حماية الطفل من الإهمال والعنف والخصوصية والانفصال)
   'M07.B04.C01.S01.A07', // العقاب (مخاطر الضرب والإذلال وضوابط الانضباط غير العنيف)
+  // Phase 35 — Family Crises high-sensitivity safeguards (M07.B05; A03 already listed above)
+  'M07.B05.C01.S01.A05', // الإهمال العاطفي (الإهمال النفسي المزمن وحماية الطفل والمسن)
+  'M07.B05.C01.S01.A07', // حماية الأطفال أثناء النزاعات (التثليث والتعرض للعنف والصدمة)
+  'M07.B05.C02.S01.A01', // الوساطة والإصلاح الأسري العادل (موانع الوساطة القاطعة في العنف والتهديد)
 ]);
 
 function classifySensitivity(articleId: string, volumeId: string): SensitivityLevel {
@@ -110,7 +114,14 @@ function classifySensitivity(articleId: string, volumeId: string): SensitivityLe
     articleId === 'M07.B02.C01.S01.A10' || // Personal boundaries (obedience misuse safeguards)
     articleId === 'M07.B02.C02.S01.A01' || // Balanced marital perspectives & unilateral burden risk
     articleId === 'M07.B03.C01.S01.A03' || // Rights of parents (obedience limits & anti-coercion safeguards)
-    articleId === 'M07.B04.C01.S01.A04' // Fairness among children (fiqh gift-equality nuance & favoritism harm)
+    articleId === 'M07.B04.C01.S01.A04' || // Fairness among children (fiqh gift-equality nuance & favoritism harm)
+    articleId === 'M07.B05.C01.S01.A01' || // Divorce (distress, legal/fiqh distinction, unsafe-exit exception)
+    articleId === 'M07.B05.C01.S01.A02' || // Bereavement in the family (prolonged grief threshold & referral)
+    articleId === 'M07.B05.C01.S01.A04' || // Chronic conflicts (escalation & abuse red flags)
+    articleId === 'M07.B05.C01.S01.A06' || // Rebuilding relationships (no forced reconciliation after harm)
+    articleId === 'M08.B01.C01.S01.A05' || // Kinship ties (anti-abuse / healthy boundary nuances)
+    articleId === 'M08.B01.C01.S01.A08' || // Forgiveness (distinguishing internal release from justice/safety)
+    articleId === 'M08.B01.C01.S01.A10' // Reconciliation (safety exclusions & no forced truce under harm)
   ) {
     return 'elevated';
   }
@@ -231,30 +242,36 @@ export function buildArticleGovernanceRegistry(
     const revisionHistory: ArticleReviewGovernanceRecord['revisionHistory'] = [
       {
         version: internalPassed
-          ? art.bookId === 'M07.B04'
-            ? '34.0.0'
-            : art.bookId === 'M07.B03'
-              ? '33.0.0'
-              : art.bookId === 'M07.B02'
-                ? '32.0.0'
-                : art.bookId === 'M07.B01'
-                  ? '31.0.0'
-                  : art.bookId === 'M06.B04'
-                    ? '29.0.0'
-                    : art.bookId === 'M06.B03'
-                      ? '28.0.0'
-                      : art.bookId === 'M06.B02'
-                        ? '27.0.0'
-                        : art.bookId === 'M06.B01'
-                          ? '26.0.0'
-                          : '23.0.0'
+          ? art.bookId === 'M08.B01'
+            ? '36.0.0'
+            : art.bookId === 'M07.B05'
+            ? '35.0.0'
+            : art.bookId === 'M07.B04'
+              ? '34.0.0'
+              : art.bookId === 'M07.B03'
+                ? '33.0.0'
+                : art.bookId === 'M07.B02'
+                  ? '32.0.0'
+                  : art.bookId === 'M07.B01'
+                    ? '31.0.0'
+                    : art.bookId === 'M06.B04'
+                      ? '29.0.0'
+                      : art.bookId === 'M06.B03'
+                        ? '28.0.0'
+                        : art.bookId === 'M06.B02'
+                          ? '27.0.0'
+                          : art.bookId === 'M06.B01'
+                            ? '26.0.0'
+                            : '23.0.0'
           : hasDraft
             ? '1.0.0-draft'
             : 'blueprint',
         date: audit?.cycleCompletedAt || sample?.lastRevisedAt || art.createdAt || '2026-12-23',
         reasonAr: internalPassed
-          ? art.bookId === 'M07.B04'
-            ? 'إتمام دورة التأليف والمراجعة الداخلية الثانية ضمن المرحلة الرابعة والثلاثين (M07.B04).'
+          ? art.bookId === 'M07.B05'
+            ? 'إتمام دورة التأليف والمراجعة الداخلية الثانية ضمن المرحلة الخامسة والثلاثين (M07.B05) وإغلاق المجلد السابع داخليًا (45/45).'
+            : art.bookId === 'M07.B04'
+              ? 'إتمام دورة التأليف والمراجعة الداخلية الثانية ضمن المرحلة الرابعة والثلاثين (M07.B04).'
             : art.bookId === 'M07.B03'
               ? 'إتمام دورة التأليف والمراجعة الداخلية الثانية ضمن المرحلة الثالثة والثلاثين (M07.B03).'
             : art.bookId === 'M07.B02'
@@ -452,7 +469,7 @@ export function computeGovernanceStats(articles: ArticleBlueprint[]) {
   const ownerApproved = registry.filter((r) => r.ownerFinalDecision === 'passed').length;
 
   return {
-    governanceVersion: '34.0.0',
+    governanceVersion: '36.0.0',
     totalTrackedEntries: total,
     internalPublished,
     drafts,

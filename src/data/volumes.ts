@@ -171,6 +171,8 @@ function buildEnrichedVolumes(): VolumeNode[] {
 
         if (isInternallyPublished && sampleEntry) {
           const pubDate = sampleEntry.internalPublishedAt || sampleEntry.lastRevisedAt || '2026-12-23';
+          const isPhase36 = book.id === 'M08.B01';
+          const isPhase35 = book.id === 'M07.B05';
           const isPhase34 = book.id === 'M07.B04';
           const isPhase33 = book.id === 'M07.B03';
           const isPhase32 = book.id === 'M07.B02';
@@ -193,13 +195,17 @@ function buildEnrichedVolumes(): VolumeNode[] {
           const isPhase12 = book.id === 'M03.B04' || book.id === 'M03.B05';
           const isPhase11 = book.id === 'M03.B02' || book.id === 'M03.B03';
           const isPhase10 = book.id === 'M03.B01';
-          const isPhase8 = !isPhase34 && !isPhase33 && !isPhase32 && !isPhase31 && !isPhase29 && !isPhase28 && !isPhase27 && !isPhase26 && !isPhase23 && !isPhase22 && !isPhase21 && !isPhase20 && !isPhase19 && !isPhase18 && !isPhase17 && !isPhase16 && !isPhase15 && !isPhase14 && !isPhase13 && !isPhase12 && !isPhase11 && !isPhase10 && pubDate >= '2026-12-24';
+          const isPhase8 = !isPhase36 && !isPhase35 && !isPhase34 && !isPhase33 && !isPhase32 && !isPhase31 && !isPhase29 && !isPhase28 && !isPhase27 && !isPhase26 && !isPhase23 && !isPhase22 && !isPhase21 && !isPhase20 && !isPhase19 && !isPhase18 && !isPhase17 && !isPhase16 && !isPhase15 && !isPhase14 && !isPhase13 && !isPhase12 && !isPhase11 && !isPhase10 && pubDate >= '2026-12-24';
           statusHistory = [
             ...statusHistory,
             {
               status: 'published' as const,
               date: pubDate,
-              noteAr: isPhase34
+              noteAr: isPhase36
+                ? 'المرحلة السادسة والثلاثون: نشر تحريري داخلي بعد إتمام دورة الـ 16 خطوة والمراجعة الداخلية الثانية، افتتاحًا للمجلد الثامن (الكتاب الأول فقط: العلاقات الإنسانية — 10/10). المراجعة البشرية المتخصصة لم تبدأ بعد.'
+                : isPhase35
+                ? 'المرحلة الخامسة والثلاثون: نشر تحريري داخلي بعد إتمام دورة الـ 16 خطوة والمراجعة الداخلية الثانية، استكمالًا للكتاب الخامس والأخير من المجلد السابع (الأزمات الأسرية — 8/8) وإغلاق المجلد السابع تأليفيًا داخليًا (45/45). المراجعة البشرية المتخصصة لم تبدأ بعد.'
+                : isPhase34
                 ? 'المرحلة الرابعة والثلاثون: نشر تحريري داخلي بعد إتمام دورة الـ 16 خطوة والمراجعة الداخلية الثانية، استكمالًا للكتاب الرابع فقط من المجلد السابع (الأطفال داخل الأسرة — 9/9). المراجعة البشرية المتخصصة لم تبدأ بعد.'
                 : isPhase33
                 ? 'المرحلة الثالثة والثلاثون: نشر تحريري داخلي بعد إتمام دورة الـ 16 خطوة والمراجعة الداخلية الثانية، استكمالًا للكتاب الثالث فقط من المجلد السابع (الأسرة والوالدان — 9/9). المراجعة البشرية المتخصصة لم تبدأ بعد.'
@@ -246,7 +252,11 @@ function buildEnrichedVolumes(): VolumeNode[] {
                                     : isPhase8
                                       ? 'المرحلة الثامنة: نشر تحريري داخلي بعد إتمام دورة الـ 16 خطوة والمراجعة الداخلية الثانية. المراجعة البشرية المتخصصة لم تبدأ بعد.'
                                       : 'المرحلة السادسة: نشر تحريري داخلي بعد إتمام دورة الـ 16 خطوة والمراجعة الداخلية الثانية. المراجعة البشرية المتخصصة لم تبدأ بعد.',
-              noteEn: isPhase34
+              noteEn: isPhase36
+                ? 'Phase 36: internal editorial publication after 16-step cycle and 2nd internal review, opening Volume 8 (Book 1 only: Human Relationships — 10/10). Human specialist review has not started yet.'
+                : isPhase35
+                ? 'Phase 35: internal editorial publication after 16-step cycle and 2nd internal review, completing Volume 7 Book 5 (Family Crises — 8/8) and closing Volume 7 internally (45/45). Human specialist review has not started yet.'
+                : isPhase34
                 ? 'Phase 34: internal editorial publication after 16-step cycle and 2nd internal review, completing Volume 7 Book 4 only (Children Within the Family — 9/9). Human specialist review has not started yet.'
                 : isPhase33
                 ? 'Phase 33: internal editorial publication after 16-step cycle and 2nd internal review, completing Volume 7 Book 3 only (Family & Parents — 9/9). Human specialist review has not started yet.'
@@ -592,7 +602,7 @@ export const ARTICLE_GOVERNANCE_BY_ID = Object.fromEntries(
 export function exportTaxonomySchemaJson(): string {
   return JSON.stringify(
     {
-      schemaVersion: '34.0.0',
+      schemaVersion: '36.0.0',
       project: 'ZAHED – Human & Psychology Encyclopedia in Islam',
       parentProject: 'Zahed Comprehensive Islamic Encyclopedia',
       exportedAt: new Date().toISOString(),
