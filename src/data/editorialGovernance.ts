@@ -73,6 +73,15 @@ const HIGH_SENSITIVITY_IDS = new Set<string>([
   'M06.B04.C01.S01.A06', // الدواء والمتابعة الطبية
   'M06.B04.C01.S01.A08', // حدود التدخل غير المتخصص والوقاية من الاستغلال
   'M06.B04.C02.S01.A01', // مؤشرات الإحالة العاجلة للرعاية الطبية والوقاية من الخطر
+  // Phase 32 — Marriage high-sensitivity safeguards (M07.B02)
+  'M07.B02.C01.S01.A09', // الثقة والغيرة (التجسس، الشك القهري، السيطرة القسرية)
+  'M07.B02.C01.S01.A11', // الانفصال والتعافي (الخروج الآمن، الفقد، الإحالة)
+  // Phase 33 — Family & Parents high-sensitivity safeguards (M07.B03)
+  'M07.B03.C01.S01.A07', // التعامل مع الخلافات (النزاع المزمن، الإساءة، الوساطة غير الآمنة، حماية الأبناء)
+  'M07.B03.C01.S01.A08', // الوالدان المسنان (التدهور المعرفي، الاحتراق، الوقاية من إهمال المسنين)
+  // Phase 34 — Children Within the Family high-sensitivity safeguards (M07.B04)
+  'M07.B04.C01.S01.A02', // الأمان (حماية الطفل من الإهمال والعنف والخصوصية والانفصال)
+  'M07.B04.C01.S01.A07', // العقاب (مخاطر الضرب والإذلال وضوابط الانضباط غير العنيف)
 ]);
 
 function classifySensitivity(articleId: string, volumeId: string): SensitivityLevel {
@@ -95,7 +104,13 @@ function classifySensitivity(articleId: string, volumeId: string): SensitivityLe
     articleId === 'M06.B04.C01.S01.A05' || // Psychiatry medical evaluation scope
     articleId === 'M06.B04.C01.S01.A07' || // Five-role referral coordination standards
     articleId === 'M07.B01.C01.S01.A05' || // Rights & responsibilities (normative/legal sensitivity)
-    articleId === 'M07.B01.C01.S01.A06' // Common myths about gender (social stereotyping sensitivity)
+    articleId === 'M07.B01.C01.S01.A06' || // Common myths about gender (social stereotyping sensitivity)
+    articleId === 'M07.B02.C01.S01.A02' || // Choosing a spouse (coercion/deception safeguards)
+    articleId === 'M07.B02.C01.S01.A08' || // Conflict resolution (unsafe mediation exclusion)
+    articleId === 'M07.B02.C01.S01.A10' || // Personal boundaries (obedience misuse safeguards)
+    articleId === 'M07.B02.C02.S01.A01' || // Balanced marital perspectives & unilateral burden risk
+    articleId === 'M07.B03.C01.S01.A03' || // Rights of parents (obedience limits & anti-coercion safeguards)
+    articleId === 'M07.B04.C01.S01.A04' // Fairness among children (fiqh gift-equality nuance & favoritism harm)
   ) {
     return 'elevated';
   }
@@ -216,33 +231,45 @@ export function buildArticleGovernanceRegistry(
     const revisionHistory: ArticleReviewGovernanceRecord['revisionHistory'] = [
       {
         version: internalPassed
-          ? art.bookId === 'M07.B01'
-            ? '31.0.0'
-            : art.bookId === 'M06.B04'
-              ? '29.0.0'
-              : art.bookId === 'M06.B03'
-                ? '28.0.0'
-                : art.bookId === 'M06.B02'
-                  ? '27.0.0'
-                  : art.bookId === 'M06.B01'
-                    ? '26.0.0'
-                    : '23.0.0'
+          ? art.bookId === 'M07.B04'
+            ? '34.0.0'
+            : art.bookId === 'M07.B03'
+              ? '33.0.0'
+              : art.bookId === 'M07.B02'
+                ? '32.0.0'
+                : art.bookId === 'M07.B01'
+                  ? '31.0.0'
+                  : art.bookId === 'M06.B04'
+                    ? '29.0.0'
+                    : art.bookId === 'M06.B03'
+                      ? '28.0.0'
+                      : art.bookId === 'M06.B02'
+                        ? '27.0.0'
+                        : art.bookId === 'M06.B01'
+                          ? '26.0.0'
+                          : '23.0.0'
           : hasDraft
             ? '1.0.0-draft'
             : 'blueprint',
         date: audit?.cycleCompletedAt || sample?.lastRevisedAt || art.createdAt || '2026-12-23',
         reasonAr: internalPassed
-          ? art.bookId === 'M07.B01'
-            ? 'إتمام دورة التأليف والمراجعة الداخلية الثانية ضمن المرحلة الحادية والثلاثين (M07.B01).'
-            : art.bookId === 'M06.B04'
-              ? 'إتمام دورة التأليف والمراجعة الداخلية الثانية ضمن المرحلة التاسعة والعشرين (M06.B04) وإغلاق المجلد السادس داخليًا.'
-              : art.bookId === 'M06.B03'
-                ? 'إتمام دورة التأليف والمراجعة الداخلية الثانية ضمن المرحلة الثامنة والعشرين (M06.B03).'
-                : art.bookId === 'M06.B02'
-                  ? 'إتمام دورة التأليف والمراجعة الداخلية الثانية ضمن المرحلة السابعة والعشرين (M06.B02).'
-                  : art.bookId === 'M06.B01'
-                    ? 'إتمام دورة التأليف والمراجعة الداخلية الثانية ضمن المرحلة السادسة والعشرين (M06.B01).'
-                    : 'إتمام دورة التأليف والمراجعة الداخلية الثانية ضمن المراحل 6–23.'
+          ? art.bookId === 'M07.B04'
+            ? 'إتمام دورة التأليف والمراجعة الداخلية الثانية ضمن المرحلة الرابعة والثلاثين (M07.B04).'
+            : art.bookId === 'M07.B03'
+              ? 'إتمام دورة التأليف والمراجعة الداخلية الثانية ضمن المرحلة الثالثة والثلاثين (M07.B03).'
+            : art.bookId === 'M07.B02'
+              ? 'إتمام دورة التأليف والمراجعة الداخلية الثانية ضمن المرحلة الثانية والثلاثين (M07.B02).'
+            : art.bookId === 'M07.B01'
+              ? 'إتمام دورة التأليف والمراجعة الداخلية الثانية ضمن المرحلة الحادية والثلاثين (M07.B01).'
+              : art.bookId === 'M06.B04'
+                ? 'إتمام دورة التأليف والمراجعة الداخلية الثانية ضمن المرحلة التاسعة والعشرين (M06.B04) وإغلاق المجلد السادس داخليًا.'
+                : art.bookId === 'M06.B03'
+                  ? 'إتمام دورة التأليف والمراجعة الداخلية الثانية ضمن المرحلة الثامنة والعشرين (M06.B03).'
+                  : art.bookId === 'M06.B02'
+                    ? 'إتمام دورة التأليف والمراجعة الداخلية الثانية ضمن المرحلة السابعة والعشرين (M06.B02).'
+                    : art.bookId === 'M06.B01'
+                      ? 'إتمام دورة التأليف والمراجعة الداخلية الثانية ضمن المرحلة السادسة والعشرين (M06.B01).'
+                      : 'إتمام دورة التأليف والمراجعة الداخلية الثانية ضمن المراحل 6–23.'
           : hasDraft
             ? 'مسودة نموذجية مبكرة — لم تخضع لدورة النشر الداخلي بعد.'
             : 'بطاقة هيكلية مخططة ضمن خريطة الموسوعة.',
@@ -322,7 +349,7 @@ export function getArticleLanguageStatuses(articleId: string): ArticleLanguageSt
         translationComplete: false,
         linguisticallyReviewed: false,
         terminologyAligned: isInternalPub,
-        referencesVerified: false, // 36/62 refs remain partially_verified
+        referencesVerified: false, // 36/64 refs remain partially_verified
         availableForPublication: isInternalPub && hasAr,
         noteAr: hasAr
           ? isInternalPub
@@ -425,7 +452,7 @@ export function computeGovernanceStats(articles: ArticleBlueprint[]) {
   const ownerApproved = registry.filter((r) => r.ownerFinalDecision === 'passed').length;
 
   return {
-    governanceVersion: '31.0.0',
+    governanceVersion: '34.0.0',
     totalTrackedEntries: total,
     internalPublished,
     drafts,

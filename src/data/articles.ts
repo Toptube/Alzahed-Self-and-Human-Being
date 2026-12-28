@@ -30,6 +30,9 @@ import { AUTHORED_M06_B02 } from './authoredM06B02';
 import { AUTHORED_M06_B03 } from './authoredM06B03';
 import { AUTHORED_M06_B04 } from './authoredM06B04';
 import { AUTHORED_M07_B01 } from './authoredM07B01';
+import { AUTHORED_M07_B02 } from './authoredM07B02';
+import { AUTHORED_M07_B03 } from './authoredM07B03';
+import { AUTHORED_M07_B04 } from './authoredM07B04';
 import { INTERNAL_AUDIT_BY_ARTICLE_ID } from './internalPublicationLog';
 
 const BASE_ARTICLES: Record<string, FullArticleContent> = {
@@ -372,6 +375,9 @@ const BASE_ARTICLES: Record<string, FullArticleContent> = {
   ...AUTHORED_M06_B03,
   ...AUTHORED_M06_B04,
   ...AUTHORED_M07_B01,
+  ...AUTHORED_M07_B02,
+  ...AUTHORED_M07_B03,
+  ...AUTHORED_M07_B04,
 };
 
 // Apply documented Phase 6 internal publication metadata solely to entries
