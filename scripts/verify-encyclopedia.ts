@@ -44,6 +44,8 @@ import {
  * It does NOT replace human Sharia, clinical, psychological, or linguistic review.
  */
 
+import { countSectionBodyWords } from '../src/data/qualityStandardV37';
+
 const BASELINE_V29_PATH = 'scripts/locked-baseline-v29.json';
 const BASELINE_V31_PATH = 'scripts/locked-baseline-v31.json';
 const BASELINE_V32_PATH = 'scripts/locked-baseline-v32.json';
@@ -51,6 +53,10 @@ const BASELINE_V33_PATH = 'scripts/locked-baseline-v33.json';
 const BASELINE_V34_PATH = 'scripts/locked-baseline-v34.json';
 const BASELINE_V35_PATH = 'scripts/locked-baseline-v35.json';
 const BASELINE_V36_PATH = 'scripts/locked-baseline-v36.json';
+const BASELINE_V37_PATH = 'scripts/locked-baseline-v37.json';
+const MIGRATION_V37_PATH = 'scripts/reauthor-migration-v37.json';
+const BASELINE_V38_PATH = 'scripts/locked-baseline-v38.json';
+const MIGRATION_V38_PATH = 'scripts/reauthor-migration-v38.json';
 
 const LOCKED_V29: LockedBaselineFile = JSON.parse(fs.readFileSync(BASELINE_V29_PATH, 'utf8'));
 const LOCKED_V31: LockedBaselineFile = JSON.parse(fs.readFileSync(BASELINE_V31_PATH, 'utf8'));
@@ -59,6 +65,10 @@ const LOCKED_V33: LockedBaselineFile = JSON.parse(fs.readFileSync(BASELINE_V33_P
 const LOCKED_V34: LockedBaselineFile = JSON.parse(fs.readFileSync(BASELINE_V34_PATH, 'utf8'));
 const LOCKED_V35: LockedBaselineFile = JSON.parse(fs.readFileSync(BASELINE_V35_PATH, 'utf8'));
 const LOCKED_V36: LockedBaselineFile = JSON.parse(fs.readFileSync(BASELINE_V36_PATH, 'utf8'));
+const LOCKED_V37: LockedBaselineFile = JSON.parse(fs.readFileSync(BASELINE_V37_PATH, 'utf8'));
+const MIGRATION_V37: { totalMigrated: number; lockedV36OverlapCount: number; entries: Array<{ articleId: string; oldSha256V36: string; newSha256V37: string }> } = JSON.parse(fs.readFileSync(MIGRATION_V37_PATH, 'utf8'));
+const LOCKED_V38: LockedBaselineFile = JSON.parse(fs.readFileSync(BASELINE_V38_PATH, 'utf8'));
+const MIGRATION_V38: { totalMigrated: number; lockedV37OverlapCount: number; entries: Array<{ articleId: string; oldSha256V37: string; newSha256V38: string }> } = JSON.parse(fs.readFileSync(MIGRATION_V38_PATH, 'utf8'));
 
 function findDuplicates(values: string[]): string[] {
   const seen = new Set<string>();
@@ -167,21 +177,23 @@ describe('A. Structural Integrity & Unique Identifiers', () => {
     assert.equal(untouchedTail.filter((a) => a.status === 'planned').length, 135);
   });
 
-  it('tracks exact Phase 36 delta above untouched v29–v35 baselines (M08.B01 only: +10 articles, +4136 AR, +3881 EN)', () => {
+  it('tracks exact Phase 38 delta above untouched v29–v37 baselines (57 Batch 2A re-authored only: +0 articles, +28332 AR, +30953 EN)', () => {
     assert.ok(
       LOCKED_V29.v29Totals &&
         LOCKED_V31.totals &&
         LOCKED_V32.totals &&
         LOCKED_V33.totals &&
         LOCKED_V34.totals &&
-        LOCKED_V35.totals
+        LOCKED_V35.totals &&
+        LOCKED_V36.totals &&
+        LOCKED_V37.totals
     );
-    assert.equal(ENCYCLOPEDIA_STATS.articles, LOCKED_V35.totals.articles);
-    assert.equal(ENCYCLOPEDIA_STATS.published, LOCKED_V35.totals.published + 10);
-    assert.equal(ENCYCLOPEDIA_STATS.drafted, LOCKED_V35.totals.drafted);
-    assert.equal(ENCYCLOPEDIA_STATS.blueprintOnly, LOCKED_V35.totals.blueprintOnly - 10);
-    assert.equal(ENCYCLOPEDIA_STATS.totalWordsAr, LOCKED_V35.totals.totalWordsAr + 4136);
-    assert.equal(ENCYCLOPEDIA_STATS.totalWordsEn, LOCKED_V35.totals.totalWordsEn + 3881);
+    assert.equal(ENCYCLOPEDIA_STATS.articles, LOCKED_V37.totals.articles);
+    assert.equal(ENCYCLOPEDIA_STATS.published, LOCKED_V37.totals.published);
+    assert.equal(ENCYCLOPEDIA_STATS.drafted, LOCKED_V37.totals.drafted);
+    assert.equal(ENCYCLOPEDIA_STATS.blueprintOnly, LOCKED_V37.totals.blueprintOnly);
+    assert.equal(ENCYCLOPEDIA_STATS.totalWordsAr, LOCKED_V37.totals.totalWordsAr + 28332);
+    assert.equal(ENCYCLOPEDIA_STATS.totalWordsEn, LOCKED_V37.totals.totalWordsEn + 30953);
     assert.equal(ENCYCLOPEDIA_STATS.published, LOCKED_V29.v29Totals.published + 55);
   });
 });
@@ -224,7 +236,7 @@ describe('B. References, Citations & Linked Works Integrity', () => {
     assert.deepEqual(broken, [], `Broken linkedWorkIds: ${broken.join(', ')}`);
   });
 
-  it('tracks remaining legacy uncited refs strictly (<= 10 after Phase 30 M01.B04.A08 repair)', () => {
+  it('tracks remaining legacy uncited refs strictly (10 -> 8 P37 -> 2 P38 after Batch 2A repaired 6 more legacy uncited links)', () => {
     const remaining: string[] = [];
     for (const [aid, sample] of Object.entries(SAMPLE_ARTICLES)) {
       const cited = new Set(sample.sections.flatMap((s) => s.citationIds || []));
@@ -232,25 +244,28 @@ describe('B. References, Citations & Linked Works Integrity', () => {
         if (!cited.has(rid)) remaining.push(`${aid}:${rid}`);
       }
     }
-    // Verify the 3 repaired inline technical links in M01.B04.C01.S01.A08 stay linked
-    const a08Science = SAMPLE_ARTICLES['M01.B04.C01.S01.A08']?.sections.find((s) => s.key === 'science');
-    assert.ok(a08Science, 'M01.B04.C01.S01.A08 science section must exist');
+    // Verify the 3 repaired links in M01.B04.C01.S01.A08 remain linked across its 4-pillar v38 sections
+    const a08Cited = new Set(SAMPLE_ARTICLES['M01.B04.C01.S01.A08']?.sections.flatMap((s) => s.citationIds || []) || []);
     for (const rid of ['REF-T-001', 'REF-T-004', 'REF-T-016']) {
-      assert.ok(a08Science.citationIds?.includes(rid), `Missing repaired link ${rid} in M01.B04.C01.S01.A08`);
+      assert.ok(a08Cited.has(rid), `Missing repaired link ${rid} in M01.B04.C01.S01.A08`);
     }
-    // Known documented open legacy items must not grow silently
-    assert.equal(remaining.length, 10, `Expected exactly 10 documented open legacy refs, found ${remaining.length}: ${remaining.join(', ')}`);
+    // Only 2 documented open legacy uncited refs remain outside Batch 1 & Batch 2A
+    assert.deepEqual(
+      remaining.sort(),
+      ['M04.B01.C01.S01.A07:REF-T-009', 'M04.B01.C01.S01.A07:REF-T-014'],
+      `Expected exactly 2 documented open legacy refs, found ${remaining.length}: ${remaining.join(', ')}`
+    );
   });
 
-  it('only adds verified peer-reviewed references (+2 P31, +2 P32, +3 P33, +4 P34, +5 P35, +5 P36) and never inflates partially_verified records', () => {
+  it('only adds verified peer-reviewed references (+2 P31, +2 P32, +3 P33, +4 P34, +5 P35, +5 P36, +16 P37, +14 P38) and never inflates partially_verified records', () => {
     const verified = REFERENCES_DB.filter((r) => r.verificationStatus === 'verified').length;
     const partial = REFERENCES_DB.filter((r) => r.verificationStatus === 'partially_verified').length;
     const catalog = REFERENCES_DB.filter((r) => Boolean(r.catalogUrl)).length;
 
-    assert.ok(LOCKED_V29.v29Totals && LOCKED_V35.totals);
-    assert.equal(REFERENCES_DB.length, LOCKED_V35.totals.references + 5);
-    assert.equal(verified, LOCKED_V35.totals.verifiedReferences + 5);
-    assert.equal(partial, LOCKED_V35.totals.partiallyVerifiedReferences);
+    assert.ok(LOCKED_V29.v29Totals && LOCKED_V36.totals);
+    assert.equal(REFERENCES_DB.length, LOCKED_V36.totals.references + 30);
+    assert.equal(verified, LOCKED_V36.totals.verifiedReferences + 30);
+    assert.equal(partial, LOCKED_V36.totals.partiallyVerifiedReferences);
     assert.equal(partial, LOCKED_V29.v29Totals.partiallyVerifiedReferences);
     assert.equal(catalog, 6);
   });
@@ -421,6 +436,96 @@ describe('D. Language Boundaries & Anti-Misrepresentation', () => {
     assert.deepEqual(hits, [], `M08.B01 purity/citation issues: ${hits.join(', ')}`);
   });
 
+  it('keeps all 34 Phase 37 Batch 1 articles >=600 pure body words in AR & EN, 4 pillars, script-pure, verified peer-cited, and leaves 0 AR <120 entries', () => {
+    const RAW_ID_RE = /\b(?:M\d{2}\.[A-Z]\d{2}(?:\.[A-Z]\d{2})*|REF-[A-Z]+-\d{3}|WRK-\d{3}|SCH-\d{3})\b/;
+    const refMap = new Map(REFERENCES_DB.map((r) => [r.id, r]));
+    assert.equal(MIGRATION_V37.totalMigrated, 34);
+    assert.equal(MIGRATION_V37.lockedV36OverlapCount, 0);
+
+    const issues: string[] = [];
+    for (const m of MIGRATION_V37.entries) {
+      const s = SAMPLE_ARTICLES[m.articleId];
+      if (!s) {
+        issues.push(`${m.articleId}:missing`);
+        continue;
+      }
+      const arNoB = countSectionBodyWords(s, 'Ar', false);
+      const enNoB = countSectionBodyWords(s, 'En', false);
+      if (arNoB < 600) issues.push(`${m.articleId}:ar-noB:${arNoB}`);
+      if (enNoB < 600) issues.push(`${m.articleId}:en-noB:${enNoB}`);
+      if (s.sections.map((x) => x.key).join(',') !== 'framing,scripture,psychology,practice') {
+        issues.push(`${m.articleId}:pillars`);
+      }
+      const hasVP = s.refIds.some((rid) => {
+        const r = refMap.get(rid);
+        return Boolean(r && r.sourceClass === 'P' && r.verificationStatus === 'verified');
+      });
+      if (!hasVP) issues.push(`${m.articleId}:no-verified-peer-ref`);
+      const cited = new Set<string>();
+      for (const sec of s.sections) {
+        const ar = [sec.headingAr, sec.bodyAr, ...(sec.bulletsAr || [])].join(' ');
+        const en = [sec.headingEn, sec.bodyEn, ...(sec.bulletsEn || [])].join(' ');
+        if (/[A-Za-z]/.test(ar)) issues.push(`${m.articleId}:${sec.key}:latin-in-ar`);
+        if (ARABIC_CHAR_RE.test(en)) issues.push(`${m.articleId}:${sec.key}:arabic-in-en`);
+        if (RAW_ID_RE.test(`${ar} ${en}`)) issues.push(`${m.articleId}:${sec.key}:raw-id`);
+        for (const c of sec.citationIds || []) cited.add(c);
+      }
+      for (const r of s.refIds) if (!cited.has(r)) issues.push(`${m.articleId}:uncited:${r}`);
+      for (const c of cited) if (!s.refIds.includes(c)) issues.push(`${m.articleId}:unlisted:${c}`);
+    }
+    assert.deepEqual(issues, [], `Batch 1 standard issues: ${issues.join(', ')}`);
+
+    // Zero published Arabic entries may remain under 120 pure body words
+    const arShort = ALL_ARTICLES.filter(
+      (a) => a.status === 'published' && countSectionBodyWords(SAMPLE_ARTICLES[a.id], 'Ar', false) < 120
+    );
+    assert.equal(arShort.length, 0, `Expected 0 published AR <120 entries, found: ${arShort.map((x) => x.id).join(', ')}`);
+  });
+
+  it('keeps all 57 Phase 38 Batch 2A articles >=600 pure body words in AR & EN, 4 sections, script-pure, verified peer-cited, and leaves 0 EN <120 entries', () => {
+    const RAW_ID_RE = /\b(?:M\d{2}\.[A-Z]\d{2}(?:\.[A-Z]\d{2})*|REF-[A-Z]+-\d{3}|WRK-\d{3}|SCH-\d{3})\b/;
+    const refMap = new Map(REFERENCES_DB.map((r) => [r.id, r]));
+    assert.equal(MIGRATION_V38.totalMigrated, 57);
+    assert.equal(MIGRATION_V38.lockedV37OverlapCount, 0);
+
+    const issues: string[] = [];
+    for (const m of MIGRATION_V38.entries) {
+      const s = SAMPLE_ARTICLES[m.articleId];
+      if (!s) {
+        issues.push(`${m.articleId}:missing`);
+        continue;
+      }
+      const arNoB = countSectionBodyWords(s, 'Ar', false);
+      const enNoB = countSectionBodyWords(s, 'En', false);
+      if (arNoB < 600) issues.push(`${m.articleId}:ar-noB:${arNoB}`);
+      if (enNoB < 600) issues.push(`${m.articleId}:en-noB:${enNoB}`);
+      if (s.sections.length !== 4) issues.push(`${m.articleId}:sections:${s.sections.length}`);
+      const hasVP = s.refIds.some((rid) => {
+        const r = refMap.get(rid);
+        return Boolean(r && r.sourceClass === 'P' && r.verificationStatus === 'verified');
+      });
+      if (!hasVP) issues.push(`${m.articleId}:no-verified-peer-ref`);
+      const cited = new Set<string>();
+      for (const sec of s.sections) {
+        const ar = [sec.headingAr, sec.bodyAr, ...(sec.bulletsAr || [])].join(' ');
+        const en = [sec.headingEn, sec.bodyEn, ...(sec.bulletsEn || [])].join(' ');
+        if (/[A-Za-z]/.test(ar)) issues.push(`${m.articleId}:${sec.key}:latin-in-ar`);
+        if (ARABIC_CHAR_RE.test(en)) issues.push(`${m.articleId}:${sec.key}:arabic-in-en`);
+        if (RAW_ID_RE.test(`${ar} ${en}`)) issues.push(`${m.articleId}:${sec.key}:raw-id`);
+        for (const c of sec.citationIds || []) cited.add(c);
+      }
+      for (const r of s.refIds) if (!cited.has(r)) issues.push(`${m.articleId}:uncited:${r}`);
+      for (const c of cited) if (!s.refIds.includes(c)) issues.push(`${m.articleId}:unlisted:${c}`);
+    }
+    assert.deepEqual(issues, [], `Batch 2A standard issues: ${issues.join(', ')}`);
+
+    // Zero published English entries may remain under 120 pure body words
+    const enShort = ALL_ARTICLES.filter(
+      (a) => a.status === 'published' && countSectionBodyWords(SAMPLE_ARTICLES[a.id], 'En', false) < 120
+    );
+    assert.equal(enShort.length, 0, `Expected 0 published EN <120 entries, found: ${enShort.map((x) => x.id).join(', ')}`);
+  });
+
   it('keeps the 7 UI-only languages strictly at 0 authored/translated articles', () => {
     const summary = computeLanguageRegistrySummary(ALL_ARTICLES);
     assert.equal(summary.length, 9);
@@ -524,6 +629,24 @@ describe('E. Global Search Ranking & Word-Boundary Safety', () => {
       ['Forgiveness', ['art:M08.B01.C01.S01.A08']],
       ['Apology', ['art:M08.B01.C01.S01.A09']],
       ['Reconciliation', ['art:M08.B01.C01.S01.A10']],
+      ['النفس الأمارة بالسوء', ['art:M02.B01.C01.S01.A01']],
+      ['النفس اللوامة', ['art:M02.B01.C01.S01.A02']],
+      ['النفس المطمئنة', ['art:M02.B01.C01.S01.A03']],
+      ['البلخي', ['art:M01.B05.C01.S01.A02']],
+      ['ابن القيم', ['art:M01.B05.C01.S01.A06']],
+      ['الحنين والاشتياق', ['art:M03.B03.C01.S01.A13']],
+      ['الوقاية النفسية', ['art:M05.B01.C01.S01.A05']],
+      ['Preventive Mental Health', ['art:M05.B01.C01.S01.A05']],
+      ['Abu Zayd al-Balkhi', ['art:M01.B05.C01.S01.A02']],
+      ['Gratitude', ['art:M02.B04.C01.S01.A07']],
+      ['Humility', ['art:M03.B05.C01.S01.A04']],
+      ['الحسد', ['art:M02.B03.C01.S01.A03']],
+      ['Envy', ['art:M02.B03.C01.S01.A03']],
+      ['الحزم', ['art:M03.B05.C01.S01.A03']],
+      ['Assertiveness', ['art:M03.B05.C01.S01.A03']],
+      ['تقبل الذات', ['art:M03.B05.C01.S01.A09']],
+      ['Self-Acceptance', ['art:M03.B05.C01.S01.A09']],
+      ['Social Comparison', ['art:M03.B05.C01.S01.A07']],
     ];
     for (const [query, expectedKeys] of checks) {
       const top3 = searchGlobalContent(query, 'all', 3).map((r) => r.key);
@@ -735,6 +858,84 @@ describe('F. Locked Content Protection (v29: 45, v31: 52, v32: 64, v33: 73, v34:
       [targetId]: { ...SAMPLE_ARTICLES[targetId], editorialNoteEn: 'Non-substantive note update' },
     };
     const cleanMetaRes = verifyLockedEntries(LOCKED_V36, metaClonedById, metaClonedSamples);
+    assert.deepEqual(cleanMetaRes.missing, []);
+    assert.deepEqual(cleanMetaRes.metaMismatches, []);
+    assert.deepEqual(cleanMetaRes.hashMismatches, []);
+  });
+
+  it('locks all 134 protected articles (100 v36 + 34 Phase 37 Batch 1) in v37 baseline, preserves exact v36 hashes, detects tamper, and ignores unrelated metadata', () => {
+    assert.equal(Object.keys(LOCKED_V37.entries).length, 134);
+    for (const [id, rec] of Object.entries(LOCKED_V36.entries)) {
+      assert.equal(LOCKED_V37.entries[id]?.sha256, rec.sha256, `v37 hash diverged from v36 for ${id}`);
+    }
+    const res = verifyLockedEntries(LOCKED_V37, ARTICLE_BY_ID, SAMPLE_ARTICLES);
+    assert.deepEqual(res.missing, []);
+    assert.deepEqual(res.metaMismatches, []);
+    assert.deepEqual(res.hashMismatches, []);
+
+    // Tamper test inside newly locked Phase 37 Batch 1 entry (single-word mutation)
+    const targetId = 'M02.B01.C01.S01.A01';
+    const tampered = {
+      ...SAMPLE_ARTICLES,
+      [targetId]: {
+        ...SAMPLE_ARTICLES[targetId],
+        sections: SAMPLE_ARTICLES[targetId].sections.map((sec, idx) =>
+          idx === 0 ? { ...sec, bodyAr: `${sec.bodyAr} تعديل` } : sec
+        ),
+      },
+    };
+    const tamperRes = verifyLockedEntries(LOCKED_V37, ARTICLE_BY_ID, tampered);
+    assert.deepEqual(tamperRes.hashMismatches, [targetId]);
+
+    // Non-false-positive check for excluded technical metadata
+    const metaClonedById = {
+      ...ARTICLE_BY_ID,
+      [targetId]: { ...ARTICLE_BY_ID[targetId], updatedAt: '2099-08-08', relatedIds: ['M01.B01.C01.S01.A01'] },
+    };
+    const metaClonedSamples = {
+      ...SAMPLE_ARTICLES,
+      [targetId]: { ...SAMPLE_ARTICLES[targetId], editorialNoteEn: 'Non-substantive note update' },
+    };
+    const cleanMetaRes = verifyLockedEntries(LOCKED_V37, metaClonedById, metaClonedSamples);
+    assert.deepEqual(cleanMetaRes.missing, []);
+    assert.deepEqual(cleanMetaRes.metaMismatches, []);
+    assert.deepEqual(cleanMetaRes.hashMismatches, []);
+  });
+
+  it('locks all 191 protected articles (134 v37 + 57 Phase 38 Batch 2A) in v38 baseline, preserves exact v37 hashes, detects tamper, and ignores unrelated metadata', () => {
+    assert.equal(Object.keys(LOCKED_V38.entries).length, 191);
+    for (const [id, rec] of Object.entries(LOCKED_V37.entries)) {
+      assert.equal(LOCKED_V38.entries[id]?.sha256, rec.sha256, `v38 hash diverged from v37 for ${id}`);
+    }
+    const res = verifyLockedEntries(LOCKED_V38, ARTICLE_BY_ID, SAMPLE_ARTICLES);
+    assert.deepEqual(res.missing, []);
+    assert.deepEqual(res.metaMismatches, []);
+    assert.deepEqual(res.hashMismatches, []);
+
+    // Tamper test inside newly locked Phase 38 Batch 2A entry (single-word mutation)
+    const targetId = 'M03.B03.C01.S01.A05';
+    const tampered = {
+      ...SAMPLE_ARTICLES,
+      [targetId]: {
+        ...SAMPLE_ARTICLES[targetId],
+        sections: SAMPLE_ARTICLES[targetId].sections.map((sec, idx) =>
+          idx === 0 ? { ...sec, bodyAr: `${sec.bodyAr} تعديل` } : sec
+        ),
+      },
+    };
+    const tamperRes = verifyLockedEntries(LOCKED_V38, ARTICLE_BY_ID, tampered);
+    assert.deepEqual(tamperRes.hashMismatches, [targetId]);
+
+    // Non-false-positive check for excluded technical metadata
+    const metaClonedById = {
+      ...ARTICLE_BY_ID,
+      [targetId]: { ...ARTICLE_BY_ID[targetId], updatedAt: '2099-09-09', relatedIds: ['M01.B01.C01.S01.A01'] },
+    };
+    const metaClonedSamples = {
+      ...SAMPLE_ARTICLES,
+      [targetId]: { ...SAMPLE_ARTICLES[targetId], editorialNoteEn: 'Non-substantive note update' },
+    };
+    const cleanMetaRes = verifyLockedEntries(LOCKED_V38, metaClonedById, metaClonedSamples);
     assert.deepEqual(cleanMetaRes.missing, []);
     assert.deepEqual(cleanMetaRes.metaMismatches, []);
     assert.deepEqual(cleanMetaRes.hashMismatches, []);

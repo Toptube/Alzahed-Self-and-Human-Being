@@ -35,6 +35,16 @@ import { AUTHORED_M07_B03 } from './authoredM07B03';
 import { AUTHORED_M07_B04 } from './authoredM07B04';
 import { AUTHORED_M07_B05 } from './authoredM07B05';
 import { AUTHORED_M08_B01 } from './authoredM08B01';
+import { REAUTHORED_V37_M01 } from './reauthoredV37M01';
+import { REAUTHORED_V37_M02A } from './reauthoredV37M02A';
+import { REAUTHORED_V37_M02B } from './reauthoredV37M02B';
+import { REAUTHORED_V37_M03_M05 } from './reauthoredV37M03M05';
+import { REAUTHORED_V38_M01 } from './reauthoredV38M01';
+import { REAUTHORED_V38_M02A } from './reauthoredV38M02A';
+import { REAUTHORED_V38_M02B } from './reauthoredV38M02B';
+import { REAUTHORED_V38_M02C } from './reauthoredV38M02C';
+import { REAUTHORED_V38_M03A } from './reauthoredV38M03A';
+import { REAUTHORED_V38_M03M04 } from './reauthoredV38M03M04';
 import { INTERNAL_AUDIT_BY_ARTICLE_ID } from './internalPublicationLog';
 
 const BASE_ARTICLES: Record<string, FullArticleContent> = {
@@ -382,6 +392,18 @@ const BASE_ARTICLES: Record<string, FullArticleContent> = {
   ...AUTHORED_M07_B04,
   ...AUTHORED_M07_B05,
   ...AUTHORED_M08_B01,
+  // Phase 37 (v37.0.0) Batch 1 re-authoring: 34 entries upgraded to >=600 body words/lang
+  ...REAUTHORED_V37_M01,
+  ...REAUTHORED_V37_M02A,
+  ...REAUTHORED_V37_M02B,
+  ...REAUTHORED_V37_M03_M05,
+  // Phase 38 (v38.0.0) Batch 2A re-authoring: 57 entries (EN bodyNoBullets < 120) upgraded to >=600 body words/lang
+  ...REAUTHORED_V38_M01,
+  ...REAUTHORED_V38_M02A,
+  ...REAUTHORED_V38_M02B,
+  ...REAUTHORED_V38_M02C,
+  ...REAUTHORED_V38_M03A,
+  ...REAUTHORED_V38_M03M04,
 };
 
 // Apply documented Phase 6 internal publication metadata solely to entries

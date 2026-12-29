@@ -1,6 +1,6 @@
 # مخطط البيانات والعقود البرمجية (`CONTENT_SCHEMA.md`)
 
-**إصدار المخطط الحالي:** `36.0.0` (المصدر البرمجي: `src/types/encyclopedia.ts` · سياسة عرض الأمان: `src/utils/safetyPolicy.ts` · بصمات الحماية: `scripts/content-hash.ts` · بوابة التحقق الآلي: `scripts/verify-encyclopedia.ts`).
+**إصدار المخطط الحالي:** `38.0.0` (المصدر البرمجي: `src/types/encyclopedia.ts` · المعيار الموحّد: `src/data/qualityStandardV37.ts` · سياسة عرض الأمان: `src/utils/safetyPolicy.ts` · بصمات الحماية: `scripts/content-hash.ts` · بوابة التحقق الآلي: `scripts/verify-encyclopedia.ts`).
 
 ## 1. التسلسل الهرمي الموسوعي
 
@@ -14,7 +14,7 @@ VolumeNode (M01..M10)
 ```
 
 - يتم توليد شجرة `chapters` و`sections` و`parts` ديناميكيًا داخل `buildEnrichedVolumes()` في `src/data/volumes.ts` انطلاقًا من الملفات الأصلية + `taxonomyExpansion.ts` + `phase7Expansion.ts`، مع الحفاظ على `volumesPart1.ts` و`volumesPart2.ts` دون تعديل.
-- إذا وُجدت مقالة مقابلة للمعرف داخل `SAMPLE_ARTICLES` (`src/data/articles.ts` وملفات `authoredM01B01..B05.ts` و`authoredM02B01..B05.ts` و`authoredM03B01..B05.ts` و`authoredM04B01..B05.ts` و`authoredM05B01..B06.ts` و`authoredM06B01..B04.ts` و`authoredM07B01..B05.ts` و`authoredM08B01.ts`)، تُرقّى تلقائيًا إلى حالتها الفعلية (`published` داخليًا أو `draft`) مع `hasFullSample: true` وحفظ سجل الحالة الأصلي داخل `statusHistory`.
+- إذا وُجدت مقالة مقابلة للمعرف داخل `SAMPLE_ARTICLES` (`src/data/articles.ts` وملفات `authoredM01..M08B01.ts`، ووحدات الدفعة الأولى `reauthoredV37M01/M02A/M02B/M03M05.ts`، ووحدات الدفعة الثانية A `reauthoredV38M01/M02A/M02B/M02C/M03A/M03M04.ts`)، تُرقّى تلقائيًا إلى حالتها الفعلية (`published` داخليًا أو `draft`) مع `hasFullSample: true` وحفظ سجل الحالة الأصلي داخل `statusHistory`.
 
 ## 2. طبقة المقالات المؤلَّفة (`FullArticleContent`)
 
@@ -35,7 +35,7 @@ VolumeNode (M01..M10)
 - `effectiveSourceClass`: التصنيف المعرفي الفعلي (مثال: `REF-Q-002` يحمل `sourceClass: 'Q'` لكن `effectiveSourceClass: 'T'`).
 - `isInternalDocument`: `true` فقط لـ `REF-I-001` لاستثنائها من عداد المراجع الخارجية.
 - `isUmbrellaEntry` و`splitIntoIds`: يوثّق فصل `REF-T-006` إلى `['REF-T-007', 'REF-T-008']`.
-- `verificationStatus`: `'verified' | 'partially_verified' | 'unverified' | 'needs_review' | 'needs_verification' | 'invalid' | 'edition_pending'` *(توزيع `v36.0.0`: `45 verified` · `36 partially_verified` · `0 unverified` · `0 needs_review` من أصل `81` مرجعًا)*.
+- `verificationStatus`: `'verified' | 'partially_verified' | 'unverified' | 'needs_review' | 'needs_verification' | 'invalid' | 'edition_pending'` *(توزيع `v38.0.0`: `75 verified` · `36 partially_verified` · `0 unverified` · `0 needs_review` من أصل `111` مرجعًا)*.
 - `copyrightNormalized`: `'public_domain_verified' | 'licensed' | 'permission_granted' | 'copyrighted' | 'unknown' | 'needs_verification'` (توزيع المرحلة 7: `26 / 1 / 0 / 16 / 0 / 1`).
 - حقول التحقيق المفصولة: `publisherVerified`, `editorOrInvestigator`, `editionVerified`, `yearVerified`, `volumesCount`, `numberingSystem`, `isbnOrIdentifier`.
 
@@ -71,8 +71,10 @@ VolumeNode (M01..M10)
 `blueprint` · `planned` · `draft` · `research` · `researching` · `editing` · `sharia_review` · `scientific_review` · `language_review` · `approved` · `published` · `needs_update`.
 - في المرحلة الخامسة والعشرين (`v25.0.0`): **`242`** مقالة في حالة `published` (نشر تحريري داخلي فقط)، و**`1`** `draft` (`M08.B02.C01.S01.A01` — أُصلحت توثيقيًا في `v25.0.0` وبقيت بصدق `draft`)، و**`224`** `planned`، و**`0`** `approved`.
 
-## 7. طبقة الحوكمة والمراجعة وسجل اللغات والإصدارات (المراحل 24–25)
-- `src/data/editorialGovernance.ts` (`governanceVersion: '25.0.0'`) + تصدير `ARTICLE_GOVERNANCE_REGISTRY` و`ARTICLE_GOVERNANCE_BY_ID` من `src/data/volumes.ts`.
-- يشمل **`467` سجلًا** (حالات المراجعة المستقلة الثماني، مستوى الحساسية، المراجعات المتخصصة الإلزامية، سجل `revisionHistory` محدّث لـ `M08.B02.C01.S01.A01`، `institutionalEndorsement: 'none'`، وحالة اللغات التسع لكل مقال).
-- يضاف الكائنان `governance` و`articleGovernanceRegistry` إلى ملف التصدير `zahed-human-psychology-taxonomy-v25.json` (`schemaVersion: '25.0.0'`).
-- روابط الفهرسة الرسمية `catalogUrl` مفعّلة ومؤكدة لـ **`6/44`** مرجعًا في `REFERENCES_DB`.
+## 7. طبقة الحوكمة ومعيار الجودة الموحّد والإصدارات (حتى `v37.0.0`)
+- `src/data/editorialGovernance.ts` (`governanceVersion: '37.0.0'`) + تصدير `ARTICLE_GOVERNANCE_REGISTRY` و`ARTICLE_GOVERNANCE_BY_ID` من `src/data/volumes.ts`.
+- `src/data/qualityStandardV37.ts` (`ZAHED_QUALITY_STANDARD_V37`: حد أدنى `600` كلمة متن خالص لكل لغة، `4` محاور علمية، ربط مباشر للمراجع داخل المتن، تصنيف فئات الأولوية الخمس).
+- يشمل **`467` سجلًا** (`331` منشور داخليًا، `1` مسودة `M08.B02.C01.S01.A01`، `135` مخطط، `0/331` مراجعة بشرية مكتملة، `institutionalEndorsement: 'none'`).
+- يُصدَّر الملف **`zahed-human-psychology-taxonomy-v37.json`** (`schemaVersion: '37.0.0'`، `31` مفتاحًا أعلى متضمنًا `qualityStandardV37`، `0` مفاتيح مفقودة مقارنة بـ `v36`).
+- خطوط الأساس المقفلة: `v29` (`45`) ← `v31` (`52`) ← `v32` (`64`) ← `v33` (`73`) ← `v34` (`82`) ← `v35` (`90`) ← `v36` (`100`) ← **`v37` (`134`)** + سجل الترحيل `scripts/reauthor-migration-v37.json`.
+- روابط الفهرسة الرسمية `catalogUrl` مفعّلة ومؤكدة لـ **`6`** مراجع في `REFERENCES_DB`.
