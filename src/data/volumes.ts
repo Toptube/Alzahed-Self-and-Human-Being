@@ -607,7 +607,7 @@ export const ARTICLE_GOVERNANCE_BY_ID = Object.fromEntries(
 export function exportTaxonomySchemaJson(): string {
   return JSON.stringify(
     {
-      schemaVersion: '41.0.0',
+      schemaVersion: '44.0.0',
       project: 'ZAHED – Human & Psychology Encyclopedia in Islam',
       parentProject: 'Zahed Comprehensive Islamic Encyclopedia',
       exportedAt: new Date().toISOString(),

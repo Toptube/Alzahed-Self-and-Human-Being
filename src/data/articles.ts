@@ -48,6 +48,8 @@ import { REAUTHORED_V38_M03M04 } from './reauthoredV38M03M04';
 import { REAUTHORED_V39_ALL } from './reauthoredV39Index';
 import { REAUTHORED_V40_ALL } from './reauthoredV40Index';
 import { REAUTHORED_V41_ALL } from './reauthoredV41Index';
+import { V43_OVERLAYS_ALL, applyV43Overlay } from './reauthoredV43Index';
+import { V44_EDITORIAL_PATCHES, applyV44EditorialPatch } from './editorialFixesV44';
 import { INTERNAL_AUDIT_BY_ARTICLE_ID } from './internalPublicationLog';
 
 const BASE_ARTICLES: Record<string, FullArticleContent> = {
@@ -418,11 +420,29 @@ const BASE_ARTICLES: Record<string, FullArticleContent> = {
   ...REAUTHORED_V41_ALL,
 };
 
+// Phase 43 (v43.0.0): apply targeted encyclopedic overlays directly on top of exact live v41/v42
+// articles so 100% of prior revisions, FAQs, misconceptions, and citations remain intact.
+const BASE_ARTICLES_V43: Record<string, FullArticleContent> = Object.fromEntries(
+  Object.entries(BASE_ARTICLES).map(([id, article]) => {
+    const overlay = V43_OVERLAYS_ALL[id];
+    return [id, overlay ? applyV43Overlay(article, overlay) : article];
+  })
+);
+
+// Phase 44 (v44.0.0): apply minimal targeted editorial, citation-precision, bullet-parity,
+// and epistemic-badge fixes discovered during deep review of the 40 v43 articles.
+const BASE_ARTICLES_V44: Record<string, FullArticleContent> = Object.fromEntries(
+  Object.entries(BASE_ARTICLES_V43).map(([id, article]) => {
+    const patch = V44_EDITORIAL_PATCHES[id];
+    return [id, patch ? applyV44EditorialPatch(article, patch) : article];
+  })
+);
+
 // Apply documented Phase 6 internal publication metadata solely to entries
 // that actually passed the 16-step internal cycle and independent 2nd internal review.
 // Human specialist reviews remain strictly NOT STARTED for every single entry.
 export const SAMPLE_ARTICLES: Record<string, FullArticleContent> = Object.fromEntries(
-  Object.entries(BASE_ARTICLES).map(([id, article]) => {
+  Object.entries(BASE_ARTICLES_V44).map(([id, article]) => {
     const audit = INTERNAL_AUDIT_BY_ARTICLE_ID[id];
     if (!audit || !audit.secondReviewPassed) {
       return [id, { ...article, publicationStatus: article.publicationStatus || 'draft' }];

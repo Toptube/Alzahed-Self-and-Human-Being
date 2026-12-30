@@ -1,0 +1,2561 @@
+{
+  "auditVersion": "46.0.0",
+  "auditDate": "2026-12-30",
+  "scope": "All 36 partially_verified references extracted live from src/data/references.ts",
+  "excludedUnusedReferences": [
+    "REF-T-006",
+    "REF-S-006",
+    "REF-S-007"
+  ],
+  "totalsBefore": {
+    "total": 133,
+    "verified": 97,
+    "partially_verified": 36,
+    "unverifiable": 0,
+    "invalid": 0
+  },
+  "totalsAfter": {
+    "total": 133,
+    "verified": 97,
+    "partially_verified": 36,
+    "unverifiable": 0,
+    "invalid": 0
+  },
+  "statusChanges": 0,
+  "metadataPrecisionFixesAppliedInReferencesTs": [
+    "REF-T-002",
+    "REF-T-013",
+    "REF-T-016",
+    "REF-T-018",
+    "REF-T-019",
+    "REF-P-014"
+  ],
+  "records": [
+    {
+      "referenceId": "REF-Q-002",
+      "previousStatus": "partially_verified",
+      "finalStatus": "partially_verified",
+      "verifiedFields": [
+        "author",
+        "title",
+        "publisher",
+        "editor",
+        "edition",
+        "year",
+        "volumesCount",
+        "effectiveSourceClass"
+      ],
+      "unverifiedFields": [
+        "per_article_volume_page_citations",
+        "direct_print_copy_inspection",
+        "human_tafsir_review"
+      ],
+      "evidenceSources": [
+        "Al-Maktaba al-Shamela (shamela.ws)",
+        "Lisanarb catalog",
+        "Muslim-Library catalog"
+      ],
+      "evidenceUrls": [
+        "https://shamela.ws",
+        "https://lisanarb.com"
+      ],
+      "verificationDate": "2026-12-30",
+      "citationUseAudit": {
+        "citationRole": "interpretive_tafsir_framework",
+        "articleCount": 16,
+        "sectionCitationHits": 21,
+        "explicitNumberMentionsInArticles": 5,
+        "printPageCitationsInArticles": 0,
+        "overstatedClaimSignals": 0,
+        "sampleContexts": [
+          "M01.B01.C01.S01.A01 [Quranic Foundation (Q) & Classical Exegesis (T)]",
+          "M01.B01.C01.S01.A04 [The Quranic Call to Observe Horizons & Selves]",
+          "M01.B02.C02.S01.A03 [Stewardship, Excellence, and Care for Creation in Scripture]"
+        ]
+      },
+      "affectedArticles": [
+        "M01.B01.C01.S01.A01",
+        "M01.B01.C01.S01.A04",
+        "M01.B02.C02.S01.A03",
+        "M01.B03.C01.S01.A01",
+        "M01.B03.C01.S01.A02",
+        "M01.B02.C01.S01.A02",
+        "M02.B01.C01.S01.A01",
+        "M02.B01.C01.S01.A02",
+        "M02.B01.C01.S01.A03",
+        "M02.B02.C01.S01.A08",
+        "M02.B02.C01.S01.A09",
+        "M02.B05.C01.S01.A05",
+        "M07.B01.C01.S01.A01",
+        "M07.B01.C01.S01.A04",
+        "M07.B01.C01.S01.A05",
+        "M07.B02.C01.S01.A04"
+      ],
+      "findings": "Dar Taybah (Riyadh) 2nd ed. (1420 AH / 1999 CE), 8 vols., ed. Sami ibn Muhammad al-Salama independently corroborated. Immutable ID REF-Q-002 retains effectiveSourceClass=T (classical Tafsir). 0 print volume/page citations inside the 16 citing articles.",
+      "remainingActions": [
+        "Attach exact volume/page references for each of the 16 citing articles against the Dar Taybah print.",
+        "Complete specialist Tafsir human review."
+      ],
+      "confidenceRationale": "Edition existence and metadata corroborated via Shamela/catalogs, but print pagination and claim-level passage checks are incomplete; keeping partially_verified is the honest scholarly classification."
+    },
+    {
+      "referenceId": "REF-S-001",
+      "previousStatus": "partially_verified",
+      "finalStatus": "partially_verified",
+      "verifiedFields": [
+        "author",
+        "title",
+        "publisher",
+        "editor",
+        "edition",
+        "year",
+        "numberingSystem",
+        "sampleHadithNumbers_1_5678_6094"
+      ],
+      "unverifiedFields": [
+        "full_150_article_per_hadith_audit",
+        "print_volume_page_citations",
+        "variant_numbering_reconciliation",
+        "human_hadith_review"
+      ],
+      "evidenceSources": [
+        "Al-Maktaba al-Shamela (shamela.ws)",
+        "Waqfeya (waqfeya.net)",
+        "Sunnah.com (hadith #5678, #6094 checked)"
+      ],
+      "evidenceUrls": [
+        "https://sunnah.com/bukhari",
+        "https://shamela.ws",
+        "https://waqfeya.net"
+      ],
+      "verificationDate": "2026-12-30",
+      "citationUseAudit": {
+        "citationRole": "primary_hadith_source",
+        "articleCount": 150,
+        "sectionCitationHits": 244,
+        "explicitNumberMentionsInArticles": 12,
+        "printPageCitationsInArticles": 0,
+        "overstatedClaimSignals": 0,
+        "sampleContexts": [
+          "M01.B01.C01.S01.A01 [Foundation in Authentic Prophetic Sunnah (S)]",
+          "M01.B01.C01.S01.A03 [Authentic Prophetic Sunnah (S): Applied Guidance & Verification]",
+          "M01.B01.C01.S01.A05 [Ethics of Verification and Evidentiary Honesty in Islam]"
+        ]
+      },
+      "affectedArticles": [
+        "M01.B01.C01.S01.A01",
+        "M01.B01.C01.S01.A03",
+        "M01.B01.C01.S01.A05",
+        "M01.B01.C01.S01.A06",
+        "M01.B01.C01.S01.A07",
+        "M01.B01.C01.S01.A02",
+        "M01.B02.C01.S01.A01",
+        "M01.B02.C01.S01.A03",
+        "M01.B02.C01.S01.A04",
+        "M01.B02.C01.S01.A05",
+        "M01.B02.C01.S01.A06",
+        "M01.B02.C01.S01.A07",
+        "M01.B02.C02.S01.A01",
+        "M01.B02.C02.S01.A02",
+        "M01.B02.C02.S01.A03",
+        "M01.B02.C02.S01.A04",
+        "M01.B02.C02.S01.A05",
+        "M01.B03.C01.S01.A03",
+        "M01.B03.C01.S01.A06",
+        "M01.B03.C01.S01.A07",
+        "M01.B03.C02.S01.A01",
+        "M01.B02.C01.S01.A02",
+        "M01.B05.C01.S01.A02",
+        "M01.B05.C01.S01.A03",
+        "M01.B05.C01.S01.A05",
+        "M01.B05.C01.S01.A06",
+        "M02.B01.C01.S01.A01",
+        "M02.B01.C01.S01.A03",
+        "M02.B01.C01.S01.A06",
+        "M02.B02.C01.S01.A05",
+        "M02.B02.C01.S01.A07",
+        "M02.B02.C01.S01.A10",
+        "M02.B03.C01.S01.A06",
+        "M02.B03.C01.S01.A07",
+        "M02.B03.C02.S01.A01",
+        "M02.B04.C01.S01.A01",
+        "M02.B04.C01.S01.A02",
+        "M02.B04.C01.S01.A06",
+        "M02.B04.C01.S01.A09",
+        "M02.B04.C01.S01.A10",
+        "M02.B04.C01.S01.A12",
+        "M02.B04.C01.S01.A13",
+        "M02.B05.C01.S01.A01",
+        "M02.B05.C01.S01.A02",
+        "M02.B05.C01.S01.A03",
+        "M02.B05.C01.S01.A04",
+        "M02.B05.C01.S01.A05",
+        "M02.B05.C01.S01.A07",
+        "M02.B05.C01.S01.A08",
+        "M08.B02.C01.S01.A01",
+        "M03.B01.C01.S01.A02",
+        "M03.B01.C01.S01.A03",
+        "M03.B01.C01.S01.A06",
+        "M03.B02.C01.S01.A08",
+        "M03.B03.C01.S01.A01",
+        "M03.B03.C01.S01.A02",
+        "M03.B03.C01.S01.A03",
+        "M03.B03.C01.S01.A04",
+        "M03.B03.C01.S01.A06",
+        "M03.B03.C01.S01.A08",
+        "M03.B03.C01.S01.A12",
+        "M03.B03.C01.S01.A13",
+        "M03.B04.C01.S01.A01",
+        "M03.B04.C01.S01.A02",
+        "M03.B04.C01.S01.A04",
+        "M03.B04.C01.S01.A05",
+        "M03.B04.C01.S01.A09",
+        "M03.B04.C02.S01.A01",
+        "M03.B05.C01.S01.A03",
+        "M03.B05.C01.S01.A10",
+        "M04.B01.C01.S01.A02",
+        "M04.B01.C01.S01.A03",
+        "M04.B01.C01.S01.A04",
+        "M04.B01.C01.S01.A05",
+        "M04.B01.C01.S01.A06",
+        "M04.B01.C01.S01.A09",
+        "M04.B01.C02.S01.A01",
+        "M04.B02.C01.S01.A01",
+        "M04.B02.C01.S01.A02",
+        "M04.B02.C01.S01.A03",
+        "M04.B02.C01.S01.A04",
+        "M04.B02.C01.S01.A05",
+        "M04.B02.C01.S01.A07",
+        "M04.B02.C01.S01.A08",
+        "M04.B02.C01.S01.A10",
+        "M04.B02.C01.S01.A11",
+        "M04.B03.C01.S01.A03",
+        "M04.B03.C01.S01.A04",
+        "M04.B03.C01.S01.A10",
+        "M04.B05.C01.S01.A01",
+        "M04.B05.C01.S01.A07",
+        "M04.B05.C01.S01.A08",
+        "M04.B05.C01.S01.A09",
+        "M04.B05.C02.S01.A01",
+        "M05.B01.C01.S01.A01",
+        "M05.B01.C01.S01.A02",
+        "M05.B01.C01.S01.A04",
+        "M05.B01.C01.S01.A05",
+        "M05.B01.C01.S01.A06",
+        "M05.B01.C01.S01.A07",
+        "M05.B02.C01.S01.A01",
+        "M05.B02.C01.S01.A04",
+        "M05.B02.C01.S01.A05",
+        "M05.B02.C01.S01.A07",
+        "M05.B02.C02.S01.A01",
+        "M05.B03.C01.S01.A02",
+        "M05.B03.C01.S01.A04",
+        "M05.B03.C02.S01.A01",
+        "M05.B04.C01.S01.A04",
+        "M05.B05.C01.S01.A05",
+        "M05.B06.C01.S01.A01",
+        "M05.B06.C01.S01.A04",
+        "M05.B06.C01.S01.A05",
+        "M05.B06.C01.S01.A07",
+        "M06.B01.C01.S01.A01",
+        "M06.B01.C01.S01.A02",
+        "M06.B01.C01.S01.A03",
+        "M06.B01.C01.S01.A04",
+        "M06.B01.C01.S01.A05",
+        "M06.B01.C01.S01.A06",
+        "M06.B01.C01.S01.A07",
+        "M06.B01.C02.S01.A02",
+        "M06.B03.C01.S01.A03",
+        "M06.B03.C01.S01.A07",
+        "M06.B04.C01.S01.A02",
+        "M06.B04.C01.S01.A03",
+        "M07.B01.C01.S01.A04",
+        "M07.B01.C01.S01.A05",
+        "M07.B02.C01.S01.A02",
+        "M07.B02.C02.S01.A01",
+        "M07.B03.C01.S01.A02",
+        "M07.B03.C01.S01.A03",
+        "M07.B03.C01.S01.A04",
+        "M07.B03.C01.S01.A05",
+        "M07.B03.C01.S01.A06",
+        "M07.B03.C01.S01.A08",
+        "M07.B03.C01.S01.A09",
+        "M07.B04.C01.S01.A01",
+        "M07.B04.C01.S01.A03",
+        "M07.B04.C01.S01.A04",
+        "M07.B04.C01.S01.A09",
+        "M07.B05.C01.S01.A02",
+        "M07.B05.C01.S01.A03",
+        "M07.B05.C01.S01.A05",
+        "M07.B05.C02.S01.A01",
+        "M08.B01.C01.S01.A02",
+        "M08.B01.C01.S01.A03",
+        "M08.B01.C01.S01.A04",
+        "M08.B01.C01.S01.A05",
+        "M08.B01.C01.S01.A09"
+      ],
+      "findings": "Dar Tawq al-Najah (Beirut, 1422 AH, 9 vols., ed. Muhammad Zuhayr ibn Nasir al-Nasir, based on Sultaniyya/Bulaq 1311 AH) corroborated. Sample explicit Hadith numbers cited in articles (#5678 no disease without cure; #6094 truthfulness) verified on Sunnah.com. However, 150 articles cite REF-S-001 with 0 print page refs.",
+      "remainingActions": [
+        "Audit every individual Hadith reference across all 150 citing articles with book/chapter/number/edition reconciliation.",
+        "Complete specialist Hadith scholar review."
+      ],
+      "confidenceRationale": "Edition metadata and sampled explicit narrations (#5678, #6094) match authoritative sources, but 150 citing articles lack complete per-narration print verification."
+    },
+    {
+      "referenceId": "REF-S-002",
+      "previousStatus": "partially_verified",
+      "finalStatus": "partially_verified",
+      "verifiedFields": [
+        "author",
+        "title",
+        "publisher",
+        "editor",
+        "year",
+        "volumesCount",
+        "numberingSystem",
+        "sampleHadithNumbers_1907_2363_2607_2699"
+      ],
+      "unverifiedFields": [
+        "full_76_article_per_hadith_audit",
+        "print_volume_page_citations",
+        "sub_letter_variant_checks",
+        "human_hadith_review"
+      ],
+      "evidenceSources": [
+        "Al-Maktaba al-Shamela (shamela.ws)",
+        "Turath.io",
+        "Internet Archive (archive.org)",
+        "Sunnah.com (hadith #1907a, #2363, #2607c, #2699a checked)"
+      ],
+      "evidenceUrls": [
+        "https://sunnah.com/muslim",
+        "https://shamela.ws",
+        "https://turath.io"
+      ],
+      "verificationDate": "2026-12-30",
+      "citationUseAudit": {
+        "citationRole": "primary_hadith_source",
+        "articleCount": 76,
+        "sectionCitationHits": 114,
+        "explicitNumberMentionsInArticles": 12,
+        "printPageCitationsInArticles": 0,
+        "overstatedClaimSignals": 0,
+        "sampleContexts": [
+          "M01.B01.C01.S01.A01 [Foundation in Authentic Prophetic Sunnah (S)]",
+          "M01.B01.C01.S01.A03 [Authentic Prophetic Sunnah (S): Applied Guidance & Verification]",
+          "M01.B01.C01.S01.A04 [Prophetic Distinction Between Revelation & Empirical Craft]"
+        ]
+      },
+      "affectedArticles": [
+        "M01.B01.C01.S01.A01",
+        "M01.B01.C01.S01.A03",
+        "M01.B01.C01.S01.A04",
+        "M01.B01.C01.S01.A07",
+        "M01.B01.C01.S01.A02",
+        "M01.B02.C01.S01.A01",
+        "M01.B02.C01.S01.A06",
+        "M01.B02.C02.S01.A05",
+        "M01.B03.C01.S01.A03",
+        "M01.B03.C01.S01.A06",
+        "M01.B03.C01.S01.A07",
+        "M01.B02.C01.S01.A02",
+        "M01.B05.C01.S01.A03",
+        "M01.B05.C01.S01.A04",
+        "M01.B05.C01.S01.A05",
+        "M01.B05.C01.S01.A06",
+        "M02.B01.C01.S01.A05",
+        "M02.B02.C01.S01.A04",
+        "M02.B02.C01.S01.A05",
+        "M02.B02.C01.S01.A07",
+        "M02.B03.C01.S01.A01",
+        "M02.B03.C01.S01.A06",
+        "M02.B03.C01.S01.A07",
+        "M02.B04.C01.S01.A01",
+        "M02.B04.C01.S01.A02",
+        "M02.B04.C01.S01.A10",
+        "M02.B04.C01.S01.A11",
+        "M02.B04.C01.S01.A12",
+        "M02.B04.C01.S01.A13",
+        "M02.B05.C01.S01.A06",
+        "M02.B05.C01.S01.A08",
+        "M08.B02.C01.S01.A01",
+        "M03.B02.C01.S01.A01",
+        "M03.B04.C01.S01.A01",
+        "M03.B04.C01.S01.A09",
+        "M03.B05.C01.S01.A01",
+        "M03.B05.C01.S01.A04",
+        "M04.B01.C01.S01.A02",
+        "M04.B01.C01.S01.A06",
+        "M04.B01.C01.S01.A09",
+        "M04.B02.C01.S01.A01",
+        "M04.B02.C01.S01.A07",
+        "M04.B02.C01.S01.A11",
+        "M04.B05.C01.S01.A07",
+        "M04.B05.C02.S01.A01",
+        "M06.B01.C01.S01.A01",
+        "M06.B01.C01.S01.A02",
+        "M06.B01.C01.S01.A03",
+        "M06.B01.C01.S01.A04",
+        "M06.B01.C01.S01.A05",
+        "M06.B01.C01.S01.A06",
+        "M06.B03.C01.S01.A03",
+        "M06.B04.C01.S01.A02",
+        "M07.B01.C01.S01.A04",
+        "M07.B01.C01.S01.A05",
+        "M07.B02.C01.S01.A02",
+        "M07.B02.C01.S01.A04",
+        "M07.B02.C02.S01.A01",
+        "M07.B03.C01.S01.A02",
+        "M07.B03.C01.S01.A03",
+        "M07.B03.C01.S01.A04",
+        "M07.B03.C01.S01.A05",
+        "M07.B03.C01.S01.A06",
+        "M07.B03.C01.S01.A08",
+        "M07.B03.C01.S01.A09",
+        "M07.B04.C01.S01.A01",
+        "M07.B04.C01.S01.A03",
+        "M07.B04.C01.S01.A04",
+        "M07.B04.C01.S01.A07",
+        "M07.B04.C01.S01.A09",
+        "M07.B05.C01.S01.A02",
+        "M07.B05.C01.S01.A03",
+        "M07.B05.C01.S01.A05",
+        "M07.B05.C02.S01.A01",
+        "M08.B01.C01.S01.A03",
+        "M08.B01.C01.S01.A04"
+      ],
+      "findings": "Muhammad Fuad Abd al-Baqi edition (Isa al-Babi al-Halabi, Cairo, 1374 AH / 1955 CE, 5 vols. incl. index) corroborated. Sampled explicit citations (#1907 intention, #2363 worldly expertise, #2607 truthfulness, #2699 seeking knowledge/helping others) match Sunnah.com. 76 articles cite REF-S-002 with 0 print page refs.",
+      "remainingActions": [
+        "Add sub-letter numbering (e.g., 1907a, 2607c) and book/chapter refs across all 76 articles.",
+        "Complete specialist Hadith review."
+      ],
+      "confidenceRationale": "Core edition and four explicit Hadith numbers verified, yet comprehensive per-article print audit remains open."
+    },
+    {
+      "referenceId": "REF-S-003",
+      "previousStatus": "partially_verified",
+      "finalStatus": "partially_verified",
+      "verifiedFields": [
+        "author",
+        "title",
+        "publisher",
+        "editor",
+        "year",
+        "volumesCount",
+        "numberingSystem"
+      ],
+      "unverifiedFields": [
+        "volume_page_citations_in_8_articles",
+        "distinction_check_vs_prophetic_matn",
+        "human_hadith_review"
+      ],
+      "evidenceSources": [
+        "Al-Maktaba al-Shamela (shamela.ws)",
+        "Waqfeya (waqfeya.net)",
+        "efatwa.ir"
+      ],
+      "evidenceUrls": [
+        "https://shamela.ws",
+        "https://waqfeya.net"
+      ],
+      "verificationDate": "2026-12-30",
+      "citationUseAudit": {
+        "citationRole": "hadith_commentary_framework",
+        "articleCount": 8,
+        "sectionCitationHits": 10,
+        "explicitNumberMentionsInArticles": 4,
+        "printPageCitationsInArticles": 0,
+        "overstatedClaimSignals": 0,
+        "sampleContexts": [
+          "M01.B01.C01.S01.A03 [Authentic Prophetic Sunnah (S): Applied Guidance & Verification]",
+          "M02.B02.C01.S01.A07 [Scriptural Foundation: True Strength as Self-Mastery Under Provocation]",
+          "M06.B01.C01.S01.A01 [Prophetic Recognition of Both Physical and Emotional Suffering]"
+        ]
+      },
+      "affectedArticles": [
+        "M01.B01.C01.S01.A03",
+        "M02.B02.C01.S01.A07",
+        "M06.B01.C01.S01.A01",
+        "M06.B01.C01.S01.A02",
+        "M06.B01.C01.S01.A03",
+        "M06.B01.C01.S01.A04",
+        "M06.B01.C01.S01.A05",
+        "M06.B01.C01.S01.A06"
+      ],
+      "findings": "Dar al-Ma‘rifah (Beirut) offset of al-Salafiyyah (Cairo, c. 1379 AH), supervised by Muhibb al-Din al-Khatib, numbered by Muhammad Fuad Abd al-Baqi, 13 core vols. (+ Hady al-Sari intro if 14), corroborated. 0 print volume/page citations across 8 citing articles.",
+      "remainingActions": [
+        "Record exact volume/page references in all 8 citing articles and ensure commentary is distinguished from Prophetic matn."
+      ],
+      "confidenceRationale": "Standard edition metadata confirmed, but exact print pagination per claim is absent."
+    },
+    {
+      "referenceId": "REF-T-001",
+      "previousStatus": "partially_verified",
+      "finalStatus": "partially_verified",
+      "verifiedFields": [
+        "author",
+        "title",
+        "known_editions_dar_al_maaref_and_dkI"
+      ],
+      "unverifiedFields": [
+        "single_locked_edition_and_year",
+        "print_pagination",
+        "embedded_narration_grading"
+      ],
+      "evidenceSources": [
+        "ablibrary.net",
+        "eshia.ir",
+        "mohammadkhair.com"
+      ],
+      "evidenceUrls": [
+        "https://ablibrary.net"
+      ],
+      "verificationDate": "2026-12-30",
+      "citationUseAudit": {
+        "citationRole": "classical_heritage_framework",
+        "articleCount": 28,
+        "sectionCitationHits": 34,
+        "explicitNumberMentionsInArticles": 7,
+        "printPageCitationsInArticles": 0,
+        "overstatedClaimSignals": 0,
+        "sampleContexts": [
+          "M01.B01.C01.S01.A01 [Classical Scholars & Islamic Heritage (T)]",
+          "M01.B01.C01.S01.A06 [Normative and Ontological Anchors in the Islamic Vision]",
+          "M01.B01.C01.S01.A02 [3rd–4th Centuries AH: Introspection, Moral Medicine & Prevention (T)]"
+        ]
+      },
+      "affectedArticles": [
+        "M01.B01.C01.S01.A01",
+        "M01.B01.C01.S01.A06",
+        "M01.B01.C01.S01.A02",
+        "M01.B02.C01.S01.A03",
+        "M01.B02.C02.S01.A01",
+        "M01.B04.C01.S01.A08",
+        "M01.B05.C01.S01.A01",
+        "M02.B02.C01.S01.A06",
+        "M02.B03.C01.S01.A02",
+        "M02.B03.C01.S01.A06",
+        "M02.B04.C01.S01.A02",
+        "M02.B04.C01.S01.A03",
+        "M02.B04.C01.S01.A04",
+        "M02.B04.C01.S01.A13",
+        "M02.B05.C01.S01.A08",
+        "M03.B02.C01.S01.A03",
+        "M03.B02.C01.S01.A07",
+        "M03.B02.C01.S01.A09",
+        "M03.B03.C01.S01.A07",
+        "M03.B04.C01.S01.A01",
+        "M03.B04.C01.S01.A02",
+        "M03.B04.C01.S01.A04",
+        "M03.B05.C01.S01.A02",
+        "M03.B05.C01.S01.A05",
+        "M03.B05.C01.S01.A10",
+        "M04.B04.C01.S01.A04",
+        "M04.B05.C01.S01.A04",
+        "M06.B02.C01.S01.A01"
+      ],
+      "findings": "Author (al-Harith al-Muhasibi, d. 243 AH), title, and both major prints (Dar al-Ma‘arif Cairo intro/ed. Abd al-Halim Mahmoud; Dar al-Kutub al-Ilmiyya Beirut ed. Abd al-Qadir Ahmad Ata) corroborated. Single print year/edition and pagination remain unlocked across 28 citing articles.",
+      "remainingActions": [
+        "Lock one canonical edition + print year and add pagination for all 28 citing articles."
+      ],
+      "confidenceRationale": "Work and major editions confirmed, yet no single edition year or page citation is locked."
+    },
+    {
+      "referenceId": "REF-T-002",
+      "previousStatus": "partially_verified",
+      "finalStatus": "partially_verified",
+      "verifiedFields": [
+        "author",
+        "title",
+        "both_critical_editions",
+        "editors",
+        "corrected_year_range_2003_2004"
+      ],
+      "unverifiedFields": [
+        "single_locked_edition_choice",
+        "print_pagination_in_37_articles"
+      ],
+      "evidenceSources": [
+        "alreq.com",
+        "ablibrary.net",
+        "researchgate.net",
+        "moswarat.com"
+      ],
+      "evidenceUrls": [
+        "https://alreq.com",
+        "https://ablibrary.net"
+      ],
+      "verificationDate": "2026-12-30",
+      "citationUseAudit": {
+        "citationRole": "classical_heritage_framework",
+        "articleCount": 37,
+        "sectionCitationHits": 55,
+        "explicitNumberMentionsInArticles": 7,
+        "printPageCitationsInArticles": 0,
+        "overstatedClaimSignals": 0,
+        "sampleContexts": [
+          "M01.B01.C01.S01.A01 [Classical Scholars & Islamic Heritage (T)]",
+          "M01.B01.C01.S01.A02 [3rd–4th Centuries AH: Introspection, Moral Medicine & Prevention (T)]",
+          "M01.B02.C01.S01.A04 [Choice, Accountability, and Capacity in Scripture]"
+        ]
+      },
+      "affectedArticles": [
+        "M01.B01.C01.S01.A01",
+        "M01.B01.C01.S01.A02",
+        "M01.B02.C01.S01.A04",
+        "M01.B02.C02.S01.A01",
+        "M01.B05.C01.S01.A02",
+        "M02.B02.C01.S01.A07",
+        "M02.B02.C01.S01.A09",
+        "M02.B03.C01.S01.A04",
+        "M02.B04.C02.S01.A01",
+        "M03.B03.C01.S01.A03",
+        "M05.B01.C01.S01.A01",
+        "M05.B01.C01.S01.A02",
+        "M05.B01.C01.S01.A04",
+        "M05.B01.C01.S01.A05",
+        "M05.B01.C01.S01.A07",
+        "M05.B02.C01.S01.A01",
+        "M05.B02.C01.S01.A02",
+        "M05.B02.C01.S01.A04",
+        "M05.B02.C01.S01.A05",
+        "M05.B02.C02.S01.A01",
+        "M05.B03.C01.S01.A01",
+        "M05.B03.C01.S01.A02",
+        "M05.B03.C01.S01.A04",
+        "M05.B03.C01.S01.A06",
+        "M05.B03.C02.S01.A01",
+        "M05.B05.C02.S01.A01",
+        "M05.B06.C01.S01.A03",
+        "M05.B06.C01.S01.A04",
+        "M05.B06.C01.S01.A06",
+        "M05.B06.C02.S01.A01",
+        "M06.B01.C01.S01.A01",
+        "M06.B01.C01.S01.A03",
+        "M06.B01.C02.S01.A01",
+        "M06.B02.C01.S01.A01",
+        "M06.B03.C01.S01.A01",
+        "M06.B03.C01.S01.A04",
+        "M06.B04.C01.S01.A05"
+      ],
+      "findings": "Both editions corroborated: King Faisal Center (Badri & Ashwi, 1424 AH; catalogs vary between 2003 and 2004 CE — note refined in references.ts) and Institute of Arabic Manuscripts / WHO EMRO (Mahmoud al-Masri, 2005 CE / 1426 AH). 0 print page refs across 37 citing articles.",
+      "remainingActions": [
+        "Lock one preferred edition for citation consistency and attach chapter/page references across 37 articles."
+      ],
+      "confidenceRationale": "Edition metadata refined and corroborated; print pagination across 37 articles remains open."
+    },
+    {
+      "referenceId": "REF-T-003",
+      "previousStatus": "partially_verified",
+      "finalStatus": "partially_verified",
+      "verifiedFields": [
+        "author",
+        "title",
+        "publisher",
+        "editor",
+        "year_1966"
+      ],
+      "unverifiedFields": [
+        "print_pagination_in_26_articles",
+        "direct_copy_inspection"
+      ],
+      "evidenceSources": [
+        "Bibliothèque Nationale de Tunisie catalog",
+        "Georgetown Domains",
+        "nawadermzed.com"
+      ],
+      "evidenceUrls": [
+        "https://bibliotheque.nat.tn"
+      ],
+      "verificationDate": "2026-12-30",
+      "citationUseAudit": {
+        "citationRole": "classical_heritage_framework",
+        "articleCount": 26,
+        "sectionCitationHits": 47,
+        "explicitNumberMentionsInArticles": 7,
+        "printPageCitationsInArticles": 0,
+        "overstatedClaimSignals": 0,
+        "sampleContexts": [
+          "M01.B01.C01.S01.A01 [Classical Scholars & Islamic Heritage (T)]",
+          "M01.B01.C01.S01.A02 [5th Century AH: Virtue Ethics, Faculties of Perception & Reflection (T)]",
+          "M01.B02.C01.S01.A01 [Classical Islamic Reading of Composite Human Nature]"
+        ]
+      },
+      "affectedArticles": [
+        "M01.B01.C01.S01.A01",
+        "M01.B01.C01.S01.A02",
+        "M01.B02.C01.S01.A01",
+        "M01.B02.C02.S01.A05",
+        "M01.B03.C01.S01.A04",
+        "M01.B05.C01.S01.A05",
+        "M02.B04.C01.S01.A05",
+        "M08.B02.C01.S01.A01",
+        "M03.B01.C01.S01.A01",
+        "M03.B01.C01.S01.A06",
+        "M03.B03.C01.S01.A03",
+        "M03.B03.C01.S01.A14",
+        "M03.B05.C01.S01.A04",
+        "M04.B02.C01.S01.A09",
+        "M04.B03.C01.S01.A04",
+        "M04.B03.C01.S01.A06",
+        "M04.B03.C01.S01.A07",
+        "M04.B05.C01.S01.A01",
+        "M04.B05.C01.S01.A03",
+        "M04.B05.C01.S01.A05",
+        "M04.B05.C01.S01.A07",
+        "M05.B04.C01.S01.A01",
+        "M05.B04.C01.S01.A05",
+        "M07.B04.C01.S01.A08",
+        "M08.B01.C01.S01.A02",
+        "M08.B01.C01.S01.A03"
+      ],
+      "findings": "AUB 1966 critical edition by Constantine Zurayk corroborated. 0 print page citations across 26 citing articles.",
+      "remainingActions": [
+        "Add maqala/page references from the 1966 AUB print across 26 articles."
+      ],
+      "confidenceRationale": "Critical edition metadata confirmed; page-level verification pending."
+    },
+    {
+      "referenceId": "REF-T-004",
+      "previousStatus": "partially_verified",
+      "finalStatus": "partially_verified",
+      "verifiedFields": [
+        "author",
+        "title",
+        "dar_ibn_hazm_eva_riad_edition",
+        "reviewer_al_turkmani"
+      ],
+      "unverifiedFields": [
+        "single_locked_print_year",
+        "print_pagination_in_27_articles"
+      ],
+      "evidenceSources": [
+        "Al-Maktaba al-Shamela (shamela.ws)",
+        "daribnhazm.com",
+        "aruc.org",
+        "ibnaljawzi.com"
+      ],
+      "evidenceUrls": [
+        "https://shamela.ws",
+        "https://daribnhazm.com"
+      ],
+      "verificationDate": "2026-12-30",
+      "citationUseAudit": {
+        "citationRole": "classical_heritage_framework",
+        "articleCount": 27,
+        "sectionCitationHits": 46,
+        "explicitNumberMentionsInArticles": 7,
+        "printPageCitationsInArticles": 0,
+        "overstatedClaimSignals": 0,
+        "sampleContexts": [
+          "M01.B01.C01.S01.A01 [Classical Scholars & Islamic Heritage (T)]",
+          "M01.B01.C01.S01.A02 [5th Century AH: Virtue Ethics, Faculties of Perception & Reflection (T)]",
+          "M01.B04.C01.S01.A08 [Scriptural Foundation: Inner Clarity and Fair Self-Accountability]"
+        ]
+      },
+      "affectedArticles": [
+        "M01.B01.C01.S01.A01",
+        "M01.B01.C01.S01.A02",
+        "M01.B04.C01.S01.A08",
+        "M01.B05.C01.S01.A04",
+        "M02.B03.C01.S01.A01",
+        "M02.B03.C01.S01.A03",
+        "M02.B03.C01.S01.A04",
+        "M02.B03.C01.S01.A05",
+        "M08.B02.C01.S01.A01",
+        "M03.B02.C01.S01.A07",
+        "M03.B03.C01.S01.A10",
+        "M03.B05.C01.S01.A01",
+        "M03.B05.C01.S01.A02",
+        "M03.B05.C01.S01.A03",
+        "M04.B02.C01.S01.A08",
+        "M04.B03.C01.S01.A04",
+        "M04.B03.C01.S01.A05",
+        "M04.B03.C01.S01.A06",
+        "M04.B03.C01.S01.A08",
+        "M04.B04.C01.S01.A09",
+        "M04.B05.C01.S01.A02",
+        "M04.B05.C01.S01.A08",
+        "M05.B01.C01.S01.A03",
+        "M05.B06.C01.S01.A07",
+        "M08.B01.C01.S01.A02",
+        "M08.B01.C01.S01.A07",
+        "M08.B01.C01.S01.A09"
+      ],
+      "findings": "Dar Ibn Hazm edition (ed. Eva Riad, rev./intro Abd al-Haqq al-Turkmani) and Dar Ibn al-Jawzi edition corroborated. Single print year and paragraph/page refs remain unlocked across 27 articles.",
+      "remainingActions": [
+        "Lock a single edition/year and attach section/page numbers across 27 articles."
+      ],
+      "confidenceRationale": "Editions verified, but single print year and pagination are still pending."
+    },
+    {
+      "referenceId": "REF-T-005",
+      "previousStatus": "partially_verified",
+      "finalStatus": "partially_verified",
+      "verifiedFields": [
+        "author",
+        "title",
+        "publisher",
+        "editorial_committee",
+        "volumes_10"
+      ],
+      "unverifiedFields": [
+        "confirm_1432_2011_first_print_on_official_colophon",
+        "mandatory_hadith_grading_for_embedded_narrations",
+        "print_pagination_in_33_articles"
+      ],
+      "evidenceSources": [
+        "Dar al-Minhaj official product page (alminhaj.com)",
+        "asfar.io"
+      ],
+      "evidenceUrls": [
+        "https://alminhaj.com"
+      ],
+      "verificationDate": "2026-12-30",
+      "citationUseAudit": {
+        "citationRole": "classical_heritage_framework",
+        "articleCount": 33,
+        "sectionCitationHits": 42,
+        "explicitNumberMentionsInArticles": 7,
+        "printPageCitationsInArticles": 0,
+        "overstatedClaimSignals": 0,
+        "sampleContexts": [
+          "M01.B01.C01.S01.A01 [Classical Scholars & Islamic Heritage (T)]",
+          "M01.B01.C01.S01.A06 [Normative and Ontological Anchors in the Islamic Vision]",
+          "M01.B01.C01.S01.A02 [6th–8th Centuries AH: Heart Psychology, Desire & Spiritual Ailments (T)]"
+        ]
+      },
+      "affectedArticles": [
+        "M01.B01.C01.S01.A01",
+        "M01.B01.C01.S01.A06",
+        "M01.B01.C01.S01.A02",
+        "M01.B02.C01.S01.A01",
+        "M01.B03.C01.S01.A01",
+        "M01.B03.C01.S01.A03",
+        "M01.B05.C01.S01.A03",
+        "M02.B02.C01.S01.A01",
+        "M02.B02.C01.S01.A02",
+        "M02.B02.C01.S01.A05",
+        "M02.B03.C01.S01.A01",
+        "M02.B03.C01.S01.A02",
+        "M02.B03.C01.S01.A07",
+        "M02.B03.C01.S01.A12",
+        "M02.B04.C01.S01.A01",
+        "M02.B04.C01.S01.A04",
+        "M02.B04.C01.S01.A09",
+        "M03.B01.C01.S01.A01",
+        "M03.B01.C01.S01.A05",
+        "M03.B01.C01.S01.A06",
+        "M03.B01.C01.S01.A07",
+        "M03.B03.C01.S01.A06",
+        "M03.B03.C01.S01.A14",
+        "M03.B04.C01.S01.A01",
+        "M03.B05.C01.S01.A08",
+        "M03.B05.C01.S01.A10",
+        "M04.B01.C01.S01.A03",
+        "M04.B02.C01.S01.A01",
+        "M04.B02.C01.S01.A05",
+        "M04.B02.C01.S01.A06",
+        "M04.B02.C01.S01.A07",
+        "M04.B05.C01.S01.A03",
+        "M04.B05.C01.S01.A07"
+      ],
+      "findings": "Dar al-Minhaj (Jeddah), 10 vols., edited by Dar al-Minhaj Academic Committee corroborated directly on publisher page. Remember mandatory independent Hadith grading for every narration cited from Ihya (al-Iraqi/specialist review). 0 print page refs across 33 articles.",
+      "remainingActions": [
+        "Record vol./page refs across 33 articles and verify independent Hadith grading for any cited narration."
+      ],
+      "confidenceRationale": "Publisher edition confirmed, yet print pagination and mandatory embedded Hadith grading remain open."
+    },
+    {
+      "referenceId": "REF-T-006",
+      "previousStatus": "partially_verified",
+      "finalStatus": "partially_verified",
+      "verifiedFields": [
+        "excluded_per_phase46_instructions"
+      ],
+      "unverifiedFields": [
+        "legacy_umbrella_record_split_into_REF_T_007_and_REF_T_008"
+      ],
+      "evidenceSources": [
+        "Internal DB preserved umbrella record (not audited/edited per Phase 46 instruction)"
+      ],
+      "evidenceUrls": [],
+      "verificationDate": "2026-12-30",
+      "citationUseAudit": {
+        "citationRole": "unused_excluded",
+        "articleCount": 0,
+        "sectionCitationHits": 0,
+        "explicitNumberMentionsInArticles": 0,
+        "printPageCitationsInArticles": 0,
+        "overstatedClaimSignals": 0,
+        "sampleContexts": []
+      },
+      "affectedArticles": [],
+      "findings": "Legacy unused umbrella record (0 article citations), already split into REF-T-007 and REF-T-008. Excluded from editing and active audit per Phase 46 instructions.",
+      "remainingActions": [
+        "Preserve immutable ID; direct all future citations strictly to REF-T-007 or REF-T-008."
+      ],
+      "confidenceRationale": "Explicitly excluded from active audit and untouched; status remains partially_verified."
+    },
+    {
+      "referenceId": "REF-T-007",
+      "previousStatus": "partially_verified",
+      "finalStatus": "partially_verified",
+      "verifiedFields": [
+        "author",
+        "title_with_fi_masayid_correction",
+        "publisher",
+        "editors",
+        "year_1432",
+        "volumes_2"
+      ],
+      "unverifiedFields": [
+        "print_pagination_in_15_articles",
+        "embedded_hadith_grading"
+      ],
+      "evidenceSources": [
+        "Al-Maktaba al-Shamela (shamela.ws)",
+        "Lisanarb catalog",
+        "thahabi.org"
+      ],
+      "evidenceUrls": [
+        "https://shamela.ws",
+        "https://lisanarb.com"
+      ],
+      "verificationDate": "2026-12-30",
+      "citationUseAudit": {
+        "citationRole": "classical_heritage_framework",
+        "articleCount": 15,
+        "sectionCitationHits": 22,
+        "explicitNumberMentionsInArticles": 7,
+        "printPageCitationsInArticles": 0,
+        "overstatedClaimSignals": 0,
+        "sampleContexts": [
+          "M01.B01.C01.S01.A01 [Classical Scholars & Islamic Heritage (T)]",
+          "M01.B01.C01.S01.A02 [6th–8th Centuries AH: Heart Psychology, Desire & Spiritual Ailments (T)]",
+          "M01.B03.C01.S01.A02 [Three Quranic Descriptions of the Nafs as Dynamic States]"
+        ]
+      },
+      "affectedArticles": [
+        "M01.B01.C01.S01.A01",
+        "M01.B01.C01.S01.A02",
+        "M01.B03.C01.S01.A02",
+        "M01.B04.C01.S01.A09",
+        "M01.B05.C01.S01.A06",
+        "M02.B01.C01.S01.A04",
+        "M02.B03.C01.S01.A10",
+        "M02.B03.C01.S01.A11",
+        "M03.B02.C01.S01.A06",
+        "M03.B05.C01.S01.A05",
+        "M05.B03.C01.S01.A02",
+        "M06.B01.C01.S01.A04",
+        "M06.B01.C01.S01.A05",
+        "M06.B01.C01.S01.A06",
+        "M06.B04.C01.S01.A08"
+      ],
+      "findings": "Dar Alam al-Fawa‘id / IIFA (1st ed. 1432 AH, 2 vols., series #25, ed. Muhammad Uzayr Shams, Hadith sourcing Mustafa ibn Sa‘id Itim) corroborated, including correct preposition \"في مصايد\". 0 print page refs across 15 articles.",
+      "remainingActions": [
+        "Add vol./page citations across 15 articles and verify embedded narration gradings."
+      ],
+      "confidenceRationale": "Critical edition metadata fully verified; pagination and embedded narration gradings remain pending."
+    },
+    {
+      "referenceId": "REF-T-008",
+      "previousStatus": "partially_verified",
+      "finalStatus": "partially_verified",
+      "verifiedFields": [
+        "author",
+        "title",
+        "publisher",
+        "editor",
+        "edition_3rd",
+        "year_1416_1996",
+        "volumes_3"
+      ],
+      "unverifiedFields": [
+        "print_pagination_in_50_articles",
+        "embedded_hadith_grading"
+      ],
+      "evidenceSources": [
+        "Omani Educational Portal library catalog (css.edu.om)"
+      ],
+      "evidenceUrls": [
+        "https://css.edu.om"
+      ],
+      "verificationDate": "2026-12-30",
+      "citationUseAudit": {
+        "citationRole": "classical_heritage_framework",
+        "articleCount": 50,
+        "sectionCitationHits": 60,
+        "explicitNumberMentionsInArticles": 7,
+        "printPageCitationsInArticles": 0,
+        "overstatedClaimSignals": 0,
+        "sampleContexts": [
+          "M01.B01.C01.S01.A01 [Classical Scholars & Islamic Heritage (T)]",
+          "M01.B01.C01.S01.A02 [6th–8th Centuries AH: Heart Psychology, Desire & Spiritual Ailments (T)]",
+          "M01.B02.C01.S01.A04 [Choice, Accountability, and Capacity in Scripture]"
+        ]
+      },
+      "affectedArticles": [
+        "M01.B01.C01.S01.A01",
+        "M01.B01.C01.S01.A02",
+        "M01.B02.C01.S01.A04",
+        "M01.B02.C01.S01.A07",
+        "M01.B02.C02.S01.A04",
+        "M01.B03.C01.S01.A02",
+        "M01.B04.C01.S01.A09",
+        "M01.B05.C01.S01.A06",
+        "M02.B01.C01.S01.A02",
+        "M02.B01.C01.S01.A04",
+        "M02.B01.C01.S01.A05",
+        "M02.B02.C01.S01.A08",
+        "M02.B03.C01.S01.A02",
+        "M02.B03.C01.S01.A06",
+        "M02.B03.C01.S01.A12",
+        "M02.B04.C01.S01.A01",
+        "M02.B04.C01.S01.A02",
+        "M02.B04.C01.S01.A03",
+        "M02.B04.C01.S01.A05",
+        "M02.B04.C01.S01.A06",
+        "M02.B04.C01.S01.A07",
+        "M02.B04.C01.S01.A08",
+        "M02.B04.C01.S01.A09",
+        "M02.B04.C01.S01.A10",
+        "M02.B04.C01.S01.A11",
+        "M02.B04.C01.S01.A13",
+        "M02.B04.C02.S01.A01",
+        "M02.B05.C01.S01.A03",
+        "M02.B05.C01.S01.A08",
+        "M03.B02.C01.S01.A01",
+        "M03.B02.C01.S01.A03",
+        "M03.B02.C01.S01.A04",
+        "M03.B03.C01.S01.A01",
+        "M03.B03.C01.S01.A05",
+        "M03.B03.C01.S01.A06",
+        "M03.B03.C01.S01.A07",
+        "M03.B03.C01.S01.A11",
+        "M03.B03.C01.S01.A14",
+        "M03.B04.C01.S01.A01",
+        "M03.B04.C01.S01.A02",
+        "M03.B04.C02.S01.A01",
+        "M03.B05.C01.S01.A04",
+        "M03.B05.C01.S01.A09",
+        "M04.B01.C01.S01.A05",
+        "M04.B01.C01.S01.A06",
+        "M04.B01.C01.S01.A08",
+        "M04.B02.C01.S01.A03",
+        "M04.B05.C01.S01.A07",
+        "M05.B01.C01.S01.A04",
+        "M05.B04.C01.S01.A06"
+      ],
+      "findings": "Dar al-Kitab al-Arabi (Beirut), 3rd ed., 1416 AH / 1996 CE, 3 vols., ed. Muhammad al-Mu‘tasim Billah al-Baghdadi corroborated. 0 print page refs across 50 citing articles.",
+      "remainingActions": [
+        "Attach vol./page references across 50 articles and verify embedded narrations independently."
+      ],
+      "confidenceRationale": "Edition metadata verified; direct copy pagination across 50 articles remains open."
+    },
+    {
+      "referenceId": "REF-T-009",
+      "previousStatus": "partially_verified",
+      "finalStatus": "partially_verified",
+      "verifiedFields": [
+        "author",
+        "title",
+        "publisher",
+        "editor",
+        "edition_1st",
+        "year_1417_1997",
+        "volumes_6_plus_index"
+      ],
+      "unverifiedFields": [
+        "print_pagination_in_58_articles",
+        "direct_copy_inspection"
+      ],
+      "evidenceSources": [
+        "Al-Maktaba al-Shamela (shamela.ws)",
+        "Waqfeya (waqfeya.com)",
+        "mashhoor.net",
+        "alreq.com"
+      ],
+      "evidenceUrls": [
+        "https://shamela.ws",
+        "https://waqfeya.com",
+        "https://mashhoor.net"
+      ],
+      "verificationDate": "2026-12-30",
+      "citationUseAudit": {
+        "citationRole": "usul_al_fiqh_framework",
+        "articleCount": 58,
+        "sectionCitationHits": 146,
+        "explicitNumberMentionsInArticles": 5,
+        "printPageCitationsInArticles": 0,
+        "overstatedClaimSignals": 0,
+        "sampleContexts": [
+          "M01.B01.C01.S01.A03 [Legal Epistemology, Tafsir & Classical Heritage (T)]",
+          "M01.B01.C01.S01.A04 [Classical Epistemology: No True Contradiction Between Definitives]",
+          "M01.B02.C01.S01.A03 [Scriptural Recognition of Bodily, Relational, and Spiritual Needs]"
+        ]
+      },
+      "affectedArticles": [
+        "M01.B01.C01.S01.A03",
+        "M01.B01.C01.S01.A04",
+        "M01.B02.C01.S01.A03",
+        "M01.B02.C01.S01.A05",
+        "M01.B02.C02.S01.A02",
+        "M01.B03.C02.S01.A01",
+        "M01.B05.C01.S01.A09",
+        "M02.B02.C01.S01.A01",
+        "M02.B03.C01.S01.A08",
+        "M02.B03.C02.S01.A01",
+        "M02.B04.C01.S01.A12",
+        "M03.B01.C01.S01.A05",
+        "M03.B01.C01.S01.A08",
+        "M03.B02.C01.S01.A02",
+        "M03.B02.C01.S01.A08",
+        "M03.B04.C01.S01.A01",
+        "M03.B05.C01.S01.A10",
+        "M04.B01.C01.S01.A01",
+        "M04.B01.C01.S01.A02",
+        "M04.B01.C01.S01.A04",
+        "M04.B01.C01.S01.A07",
+        "M04.B02.C01.S01.A10",
+        "M04.B03.C01.S01.A07",
+        "M04.B04.C01.S01.A06",
+        "M06.B01.C01.S01.A02",
+        "M06.B01.C01.S01.A03",
+        "M06.B01.C01.S01.A04",
+        "M06.B01.C01.S01.A06",
+        "M06.B01.C01.S01.A07",
+        "M06.B01.C02.S01.A01",
+        "M06.B01.C02.S01.A02",
+        "M06.B02.C01.S01.A05",
+        "M06.B04.C01.S01.A06",
+        "M06.B04.C01.S01.A08",
+        "M07.B01.C01.S01.A05",
+        "M07.B02.C01.S01.A01",
+        "M07.B02.C01.S01.A02",
+        "M07.B02.C01.S01.A08",
+        "M07.B02.C01.S01.A09",
+        "M07.B02.C01.S01.A10",
+        "M07.B02.C01.S01.A11",
+        "M07.B03.C01.S01.A01",
+        "M07.B03.C01.S01.A02",
+        "M07.B03.C01.S01.A03",
+        "M07.B03.C01.S01.A07",
+        "M07.B03.C01.S01.A08",
+        "M07.B04.C01.S01.A02",
+        "M07.B04.C01.S01.A04",
+        "M07.B04.C01.S01.A07",
+        "M07.B05.C01.S01.A01",
+        "M07.B05.C01.S01.A03",
+        "M07.B05.C01.S01.A06",
+        "M07.B05.C02.S01.A01",
+        "M08.B01.C01.S01.A04",
+        "M08.B01.C01.S01.A05",
+        "M08.B01.C01.S01.A06",
+        "M08.B01.C01.S01.A08",
+        "M08.B01.C01.S01.A10"
+      ],
+      "findings": "Dar Ibn Affan (Saudi Arabia), 1st ed. 1417 AH / 1997 CE, ed. Mashhur ibn Hasan Al Salman (intro Bakr Abu Zayd), 6 core vols. (+ index vol. = 7) corroborated. 0 print page refs across 58 citing articles.",
+      "remainingActions": [
+        "Attach vol./page refs across 58 articles against the 1997 Dar Ibn Affan print."
+      ],
+      "confidenceRationale": "Edition verified across authoritative Arabic catalogs; page-level verification pending."
+    },
+    {
+      "referenceId": "REF-T-010",
+      "previousStatus": "partially_verified",
+      "finalStatus": "partially_verified",
+      "verifiedFields": [
+        "author",
+        "title",
+        "publisher",
+        "editor",
+        "year_1412_1992"
+      ],
+      "unverifiedFields": [
+        "print_pagination_in_19_articles",
+        "lexical_entry_page_refs"
+      ],
+      "evidenceSources": [
+        "Al-Maktaba al-Shamela (shamela.ws)",
+        "masaha.org",
+        "Arabic Wikipedia"
+      ],
+      "evidenceUrls": [
+        "https://shamela.ws"
+      ],
+      "verificationDate": "2026-12-30",
+      "citationUseAudit": {
+        "citationRole": "arabic_lexicon",
+        "articleCount": 19,
+        "sectionCitationHits": 22,
+        "explicitNumberMentionsInArticles": 4,
+        "printPageCitationsInArticles": 0,
+        "overstatedClaimSignals": 0,
+        "sampleContexts": [
+          "M01.B01.C01.S01.A01 [Definition, Scope & Boundaries]",
+          "M01.B02.C01.S01.A01 [Classical Islamic Reading of Composite Human Nature]",
+          "M01.B02.C02.S01.A03 [Stewardship, Excellence, and Care for Creation in Scripture]"
+        ]
+      },
+      "affectedArticles": [
+        "M01.B01.C01.S01.A01",
+        "M01.B02.C01.S01.A01",
+        "M01.B02.C02.S01.A03",
+        "M01.B02.C02.S01.A04",
+        "M01.B03.C01.S01.A01",
+        "M01.B03.C01.S01.A02",
+        "M01.B03.C01.S01.A03",
+        "M01.B03.C01.S01.A04",
+        "M01.B03.C01.S01.A05",
+        "M01.B03.C01.S01.A06",
+        "M01.B02.C01.S01.A02",
+        "M01.B04.C01.S01.A03",
+        "M02.B01.C01.S01.A06",
+        "M02.B02.C01.S01.A02",
+        "M02.B03.C01.S01.A05",
+        "M02.B03.C01.S01.A08",
+        "M02.B03.C01.S01.A09",
+        "M03.B03.C01.S01.A08",
+        "M03.B04.C01.S01.A01"
+      ],
+      "findings": "Dar al-Qalam (Damascus) / al-Dar al-Shamiyya (Beirut), 1st ed. 1412 AH / 1992 CE, ed. Safwan Adnan al-Dawudi corroborated. 0 print page refs across 19 citing articles.",
+      "remainingActions": [
+        "Record lexical root entry + page number for each of the 19 citing articles."
+      ],
+      "confidenceRationale": "Critical edition metadata verified; entry-level page citations pending."
+    },
+    {
+      "referenceId": "REF-T-011",
+      "previousStatus": "partially_verified",
+      "finalStatus": "partially_verified",
+      "verifiedFields": [
+        "author",
+        "title",
+        "publisher",
+        "edition_3rd",
+        "year_1414_1994",
+        "volumes_15",
+        "numberingSystem"
+      ],
+      "unverifiedFields": [
+        "root_vol_page_citations_in_9_articles"
+      ],
+      "evidenceSources": [
+        "Al-Maktaba al-Shamela (shamela.ws)",
+        "islam-db.com"
+      ],
+      "evidenceUrls": [
+        "https://shamela.ws"
+      ],
+      "verificationDate": "2026-12-30",
+      "citationUseAudit": {
+        "citationRole": "arabic_lexicon",
+        "articleCount": 9,
+        "sectionCitationHits": 10,
+        "explicitNumberMentionsInArticles": 0,
+        "printPageCitationsInArticles": 0,
+        "overstatedClaimSignals": 0,
+        "sampleContexts": [
+          "M01.B03.C01.S01.A01 [Ruh in the Quran and Classical Scholarly Distinctions]",
+          "M01.B03.C01.S01.A02 [Three Quranic Descriptions of the Nafs as Dynamic States]",
+          "M01.B03.C01.S01.A03 [States of the Heart in the Quran and Agreed Sunnah]"
+        ]
+      },
+      "affectedArticles": [
+        "M01.B03.C01.S01.A01",
+        "M01.B03.C01.S01.A02",
+        "M01.B03.C01.S01.A03",
+        "M01.B03.C01.S01.A04",
+        "M01.B03.C01.S01.A05",
+        "M02.B02.C01.S01.A02",
+        "M02.B03.C01.S01.A05",
+        "M02.B03.C01.S01.A09",
+        "M03.B03.C01.S01.A13"
+      ],
+      "findings": "Dar Sader (Beirut), 3rd ed. 1414 AH / 1994 CE, 15 vols. corroborated. 0 volume/page citations across 9 citing articles.",
+      "remainingActions": [
+        "Record exact Arabic root + vol./page in all 9 citing articles."
+      ],
+      "confidenceRationale": "Standard edition confirmed; root/page citations pending."
+    },
+    {
+      "referenceId": "REF-T-012",
+      "previousStatus": "partially_verified",
+      "finalStatus": "partially_verified",
+      "verifiedFields": [
+        "author",
+        "title",
+        "kraus_1939_edition",
+        "abd_1978_edition"
+      ],
+      "unverifiedFields": [
+        "single_locked_edition_choice",
+        "print_pagination_in_3_articles",
+        "philosophical_contextual_review"
+      ],
+      "evidenceSources": [
+        "Bibliothèque Nationale de Tunisie catalog",
+        "Lisanarb catalog",
+        "ablibrary.net",
+        "qaf.ai"
+      ],
+      "evidenceUrls": [
+        "https://bibliotheque.nat.tn",
+        "https://lisanarb.com"
+      ],
+      "verificationDate": "2026-12-30",
+      "citationUseAudit": {
+        "citationRole": "classical_heritage_historical_context",
+        "articleCount": 3,
+        "sectionCitationHits": 4,
+        "explicitNumberMentionsInArticles": 4,
+        "printPageCitationsInArticles": 0,
+        "overstatedClaimSignals": 0,
+        "sampleContexts": [
+          "M01.B01.C01.S01.A02 [3rd–4th Centuries AH: Introspection, Moral Medicine & Prevention (T)]",
+          "M01.B05.C01.S01.A07 [Classical Foundation: Optics, Ethics, Social Order, and Moral Care]",
+          "M05.B04.C01.S01.A04 [Restraining Anger in Ethical Heritage and the Three Pillars]"
+        ]
+      },
+      "affectedArticles": [
+        "M01.B01.C01.S01.A02",
+        "M01.B05.C01.S01.A07",
+        "M05.B04.C01.S01.A04"
+      ],
+      "findings": "Both editions corroborated: Paul Kraus (Cairo, 1939, Rasa‘il Falsafiyya, Egyptian Univ. Faculty of Arts) and Dr. Abd al-Latif al-Abd (Cairo, Maktabat al-Nahda al-Misriyya, 1978). 0 print page refs across 3 citing articles.",
+      "remainingActions": [
+        "Lock one preferred edition and attach chapter/page references in all 3 citing articles."
+      ],
+      "confidenceRationale": "Both editions verified; single edition lock and pagination remain open."
+    },
+    {
+      "referenceId": "REF-T-013",
+      "previousStatus": "partially_verified",
+      "finalStatus": "partially_verified",
+      "verifiedFields": [
+        "author",
+        "title",
+        "publisher_gebo_refined",
+        "editors",
+        "al_nafs_volume_1975_note"
+      ],
+      "unverifiedFields": [
+        "direct_colophon_check_1959_vs_1975",
+        "print_pagination_in_5_articles"
+      ],
+      "evidenceSources": [
+        "SUDOC (sudoc.fr)",
+        "Institut du Monde Arabe catalog (imarabe.org)",
+        "An-Najah Univ. catalog"
+      ],
+      "evidenceUrls": [
+        "https://www.sudoc.fr",
+        "https://www.imarabe.org"
+      ],
+      "verificationDate": "2026-12-30",
+      "citationUseAudit": {
+        "citationRole": "classical_heritage_historical_context",
+        "articleCount": 5,
+        "sectionCitationHits": 6,
+        "explicitNumberMentionsInArticles": 3,
+        "printPageCitationsInArticles": 0,
+        "overstatedClaimSignals": 0,
+        "sampleContexts": [
+          "M01.B01.C01.S01.A02 [5th Century AH: Virtue Ethics, Faculties of Perception & Reflection (T)]",
+          "M01.B02.C02.S01.A01 [Rights of the Body and Classical Integrative Insight]",
+          "M01.B04.C01.S01.A02 [Scriptural Foundation: Trusting the Senses While Verifying Claims]"
+        ]
+      },
+      "affectedArticles": [
+        "M01.B01.C01.S01.A02",
+        "M01.B02.C02.S01.A01",
+        "M01.B04.C01.S01.A02",
+        "M01.B05.C01.S01.A07",
+        "M05.B05.C01.S01.A04"
+      ],
+      "findings": "Refined in src/data/references.ts: catalog records place Kitab al-Nafs (al-Shifa, al-Tabi‘iyyat 6, rev. Ibrahim Madkour, ed. Georges Anawati & Said Zayed) in the 1975 General Egyptian Book Organization (GEBO) Cairo print (while other al-Shifa volumes appeared starting in the late 1950s). 0 print page refs across 5 articles.",
+      "remainingActions": [
+        "Confirm physical/PDF colophon for 1975 print and add maqala/fasl/page refs in all 5 citing articles."
+      ],
+      "confidenceRationale": "Catalog metadata refined and verified via SUDOC/IMARABE; copy inspection and pagination pending."
+    },
+    {
+      "referenceId": "REF-T-014",
+      "previousStatus": "partially_verified",
+      "finalStatus": "partially_verified",
+      "verifiedFields": [
+        "author",
+        "title",
+        "publisher",
+        "editor",
+        "edition_1st",
+        "year_2005",
+        "volumes_5"
+      ],
+      "unverifiedFields": [
+        "print_pagination_in_35_articles",
+        "recension_distinction_vols1_3_vs_4_5"
+      ],
+      "evidenceSources": [
+        "Internet Archive (archive.org)",
+        "Lisanarb catalog",
+        "al-maktaba.org"
+      ],
+      "evidenceUrls": [
+        "https://archive.org",
+        "https://lisanarb.com"
+      ],
+      "verificationDate": "2026-12-30",
+      "citationUseAudit": {
+        "citationRole": "classical_heritage_framework",
+        "articleCount": 35,
+        "sectionCitationHits": 54,
+        "explicitNumberMentionsInArticles": 3,
+        "printPageCitationsInArticles": 0,
+        "overstatedClaimSignals": 0,
+        "sampleContexts": [
+          "M01.B01.C01.S01.A02 [The Social & Educational Turn: Ibn Khaldun’s Muqaddimah (T)]",
+          "M01.B02.C01.S01.A01 [Classical Islamic Reading of Composite Human Nature]",
+          "M01.B02.C02.S01.A05 [Upbringing, Companionship, and Social Context in Scripture and Heritage]"
+        ]
+      },
+      "affectedArticles": [
+        "M01.B01.C01.S01.A02",
+        "M01.B02.C01.S01.A01",
+        "M01.B02.C02.S01.A05",
+        "M01.B03.C01.S01.A04",
+        "M01.B05.C01.S01.A07",
+        "M02.B02.C01.S01.A01",
+        "M02.B02.C01.S01.A04",
+        "M02.B02.C01.S01.A05",
+        "M02.B03.C02.S01.A01",
+        "M02.B05.C01.S01.A07",
+        "M03.B01.C01.S01.A01",
+        "M03.B01.C01.S01.A02",
+        "M03.B01.C01.S01.A03",
+        "M03.B01.C01.S01.A08",
+        "M03.B02.C01.S01.A02",
+        "M03.B04.C01.S01.A03",
+        "M03.B05.C01.S01.A07",
+        "M03.B05.C01.S01.A08",
+        "M04.B01.C01.S01.A03",
+        "M04.B01.C01.S01.A07",
+        "M04.B02.C01.S01.A06",
+        "M04.B03.C01.S01.A02",
+        "M04.B03.C01.S01.A03",
+        "M04.B03.C01.S01.A10",
+        "M04.B04.C01.S01.A01",
+        "M04.B04.C01.S01.A02",
+        "M04.B04.C01.S01.A05",
+        "M04.B05.C01.S01.A01",
+        "M04.B05.C01.S01.A09",
+        "M04.B05.C02.S01.A01",
+        "M04.B05.C02.S01.A02",
+        "M07.B01.C01.S01.A02",
+        "M07.B01.C01.S01.A06",
+        "M07.B02.C01.S01.A02",
+        "M08.B01.C01.S01.A01"
+      ],
+      "findings": "Bayt al-Funun wa al-Ulum wa al-Adab (Casablanca, 1st ed. 2005, 5 vols., ed. Abdesselam Cheddadi) corroborated — vols. 1–3 represent the later recension and vols. 4–5 the earlier recension. 0 print page refs across 35 citing articles.",
+      "remainingActions": [
+        "Record vol./page refs (specifying recension) across 35 citing articles."
+      ],
+      "confidenceRationale": "Critical edition metadata verified; pagination and recension citations pending."
+    },
+    {
+      "referenceId": "REF-P-003",
+      "previousStatus": "partially_verified",
+      "finalStatus": "partially_verified",
+      "verifiedFields": [
+        "author",
+        "title",
+        "publisher_iup",
+        "year_1976",
+        "isbn_0823609901",
+        "oclc_2330993"
+      ],
+      "unverifiedFields": [
+        "chapter_page_citations_in_57_articles",
+        "direct_print_copy_inspection",
+        "recent_cbt_meta_analysis_cross_check"
+      ],
+      "evidenceSources": [
+        "Open Library (openlibrary.org)",
+        "Internet Archive (archive.org)"
+      ],
+      "evidenceUrls": [
+        "https://openlibrary.org",
+        "https://archive.org"
+      ],
+      "verificationDate": "2026-12-30",
+      "citationUseAudit": {
+        "citationRole": "theoretical_clinical_framework",
+        "articleCount": 57,
+        "sectionCitationHits": 104,
+        "explicitNumberMentionsInArticles": 4,
+        "printPageCitationsInArticles": 0,
+        "overstatedClaimSignals": 0,
+        "sampleContexts": [
+          "M01.B01.C01.S01.A01 [Modern Psychological & Scientific Review (P)]",
+          "M01.B04.C01.S01.A05 [Psychological and Scientific Analysis: Heuristics, Biases, and Structured Inquiry]",
+          "M01.B05.C01.S01.A08 [Historical and Scientific Analysis: From Early Schools to Evidence-Based Care]"
+        ]
+      },
+      "affectedArticles": [
+        "M01.B01.C01.S01.A01",
+        "M01.B04.C01.S01.A05",
+        "M01.B05.C01.S01.A08",
+        "M02.B01.C01.S01.A02",
+        "M02.B02.C01.S01.A07",
+        "M02.B02.C01.S01.A08",
+        "M02.B02.C01.S01.A09",
+        "M02.B03.C01.S01.A03",
+        "M02.B03.C01.S01.A04",
+        "M02.B03.C01.S01.A05",
+        "M02.B03.C01.S01.A06",
+        "M02.B03.C01.S01.A07",
+        "M02.B03.C01.S01.A08",
+        "M02.B03.C01.S01.A09",
+        "M02.B03.C01.S01.A11",
+        "M02.B04.C01.S01.A02",
+        "M02.B04.C01.S01.A03",
+        "M02.B04.C01.S01.A04",
+        "M02.B04.C01.S01.A06",
+        "M02.B04.C01.S01.A08",
+        "M02.B04.C01.S01.A09",
+        "M02.B04.C01.S01.A10",
+        "M02.B04.C01.S01.A13",
+        "M03.B01.C01.S01.A04",
+        "M03.B02.C01.S01.A01",
+        "M03.B02.C01.S01.A04",
+        "M03.B02.C01.S01.A05",
+        "M03.B02.C01.S01.A06",
+        "M03.B02.C01.S01.A07",
+        "M03.B02.C01.S01.A09",
+        "M03.B03.C01.S01.A02",
+        "M03.B03.C01.S01.A07",
+        "M03.B03.C01.S01.A08",
+        "M03.B03.C01.S01.A14",
+        "M03.B04.C01.S01.A02",
+        "M03.B05.C01.S01.A03",
+        "M03.B05.C01.S01.A06",
+        "M03.B05.C01.S01.A09",
+        "M04.B02.C01.S01.A04",
+        "M05.B01.C01.S01.A03",
+        "M05.B01.C01.S01.A04",
+        "M05.B02.C01.S01.A01",
+        "M05.B02.C01.S01.A02",
+        "M05.B02.C01.S01.A03",
+        "M05.B02.C01.S01.A04",
+        "M05.B02.C01.S01.A05",
+        "M05.B03.C01.S01.A01",
+        "M05.B03.C01.S01.A02",
+        "M05.B03.C01.S01.A06",
+        "M05.B03.C02.S01.A01",
+        "M05.B04.C01.S01.A01",
+        "M05.B04.C01.S01.A06",
+        "M05.B06.C01.S01.A02",
+        "M05.B06.C01.S01.A05",
+        "M05.B06.C01.S01.A06",
+        "M05.B06.C01.S01.A08",
+        "M06.B02.C01.S01.A01"
+      ],
+      "findings": "International Universities Press (New York), 1976, ISBN-10 0823609901, OCLC 2330993 corroborated (later Plume/Meridian paperbacks ISBN 9780452009288 also exist). 0 print page citations across 57 citing articles.",
+      "remainingActions": [
+        "Add chapter/page refs where specific Beck constructs are quoted across 57 articles; pair with contemporary CBT clinical guidelines where clinical claims appear."
+      ],
+      "confidenceRationale": "Catalog record verified, yet 57 articles cite the book at whole-work level with zero page-level inspection."
+    },
+    {
+      "referenceId": "REF-E-001",
+      "previousStatus": "partially_verified",
+      "finalStatus": "partially_verified",
+      "verifiedFields": [
+        "author",
+        "title",
+        "trilogy_volumes_1_2_3",
+        "years_1969_1973_1980",
+        "publishers_hogarth_basic_books",
+        "isbns"
+      ],
+      "unverifiedFields": [
+        "per_volume_attribution_in_57_articles",
+        "print_pagination",
+        "newer_empirical_attachment_critiques"
+      ],
+      "evidenceSources": [
+        "Internet Archive (archive.org)",
+        "University of Edinburgh library catalog",
+        "PEP-Web"
+      ],
+      "evidenceUrls": [
+        "https://archive.org",
+        "https://www.ed.ac.uk"
+      ],
+      "verificationDate": "2026-12-30",
+      "citationUseAudit": {
+        "citationRole": "theoretical_developmental_framework",
+        "articleCount": 57,
+        "sectionCitationHits": 176,
+        "explicitNumberMentionsInArticles": 0,
+        "printPageCitationsInArticles": 0,
+        "overstatedClaimSignals": 0,
+        "sampleContexts": [
+          "M01.B05.C01.S01.A08 [Ethical and Methodological Lens: Receiving Beneficial Knowledge With Discernment]",
+          "M02.B03.C01.S01.A08 [Scriptural Foundation: The Middle Path Between Waste and Miserliness]",
+          "M03.B01.C01.S01.A03 [Reparative Relationships and Growth Beyond Early Hardship]"
+        ]
+      },
+      "affectedArticles": [
+        "M01.B05.C01.S01.A08",
+        "M02.B03.C01.S01.A08",
+        "M03.B01.C01.S01.A03",
+        "M03.B03.C01.S01.A01",
+        "M03.B03.C01.S01.A06",
+        "M03.B03.C01.S01.A10",
+        "M03.B03.C01.S01.A14",
+        "M03.B05.C01.S01.A06",
+        "M04.B01.C01.S01.A01",
+        "M04.B01.C01.S01.A02",
+        "M04.B01.C01.S01.A03",
+        "M04.B02.C01.S01.A01",
+        "M04.B02.C01.S01.A02",
+        "M04.B02.C01.S01.A03",
+        "M04.B02.C01.S01.A04",
+        "M04.B02.C01.S01.A05",
+        "M04.B02.C01.S01.A10",
+        "M04.B03.C01.S01.A05",
+        "M04.B04.C01.S01.A08",
+        "M04.B05.C01.S01.A04",
+        "M04.B05.C01.S01.A09",
+        "M04.B05.C02.S01.A01",
+        "M05.B01.C01.S01.A02",
+        "M05.B01.C01.S01.A03",
+        "M05.B01.C01.S01.A04",
+        "M05.B01.C01.S01.A06",
+        "M05.B01.C01.S01.A07",
+        "M05.B02.C01.S01.A02",
+        "M05.B02.C01.S01.A05",
+        "M05.B02.C01.S01.A07",
+        "M05.B02.C02.S01.A01",
+        "M05.B03.C01.S01.A03",
+        "M05.B03.C01.S01.A05",
+        "M05.B03.C01.S01.A06",
+        "M05.B03.C02.S01.A01",
+        "M05.B04.C01.S01.A05",
+        "M05.B04.C01.S01.A06",
+        "M05.B05.C01.S01.A01",
+        "M05.B05.C01.S01.A03",
+        "M05.B05.C01.S01.A05",
+        "M05.B06.C01.S01.A01",
+        "M05.B06.C01.S01.A03",
+        "M05.B06.C01.S01.A04",
+        "M05.B06.C01.S01.A06",
+        "M05.B06.C01.S01.A07",
+        "M05.B06.C01.S01.A08",
+        "M06.B02.C01.S01.A04",
+        "M07.B01.C01.S01.A01",
+        "M07.B02.C01.S01.A05",
+        "M07.B02.C01.S01.A09",
+        "M07.B03.C01.S01.A01",
+        "M07.B03.C01.S01.A04",
+        "M07.B04.C01.S01.A01",
+        "M07.B04.C01.S01.A03",
+        "M07.B04.C01.S01.A05",
+        "M07.B05.C01.S01.A05",
+        "M07.B05.C01.S01.A07"
+      ],
+      "findings": "Trilogy confirmed: Vol. 1 Attachment (1969, IPL #79, Hogarth / Basic Books ISBN 9780465005437), Vol. 2 Separation: Anxiety and Anger (1973, Basic Books ISBN 9780465079373), Vol. 3 Loss: Sadness and Depression (1980, Basic Books ISBN 9780465042387). 0 volume/page citations across 57 citing articles.",
+      "remainingActions": [
+        "Disaggregate citations by volume (1, 2, or 3) and add page refs across 57 articles."
+      ],
+      "confidenceRationale": "Trilogy bibliographic record verified, but 57 articles cite the whole trilogy without specifying volume or page."
+    },
+    {
+      "referenceId": "REF-T-015",
+      "previousStatus": "partially_verified",
+      "finalStatus": "partially_verified",
+      "verifiedFields": [
+        "author",
+        "title",
+        "publisher_dar_al_kutub_al_haditha",
+        "editor",
+        "reviewer_muhammad_al_ghazali",
+        "year_1381_1962"
+      ],
+      "unverifiedFields": [
+        "print_pagination_in_8_articles",
+        "embedded_narration_grading"
+      ],
+      "evidenceSources": [
+        "SUDOC (sudoc.fr)",
+        "IMARABE catalog (imarabe.org)",
+        "Al-Maktaba al-Shamela (shamela.ws)"
+      ],
+      "evidenceUrls": [
+        "https://www.sudoc.fr",
+        "https://www.imarabe.org",
+        "https://shamela.ws"
+      ],
+      "verificationDate": "2026-12-30",
+      "citationUseAudit": {
+        "citationRole": "classical_heritage_framework",
+        "articleCount": 8,
+        "sectionCitationHits": 9,
+        "explicitNumberMentionsInArticles": 3,
+        "printPageCitationsInArticles": 0,
+        "overstatedClaimSignals": 0,
+        "sampleContexts": [
+          "M01.B01.C01.S01.A02 [6th–8th Centuries AH: Heart Psychology, Desire & Spiritual Ailments (T)]",
+          "M01.B05.C01.S01.A07 [Classical Foundation: Optics, Ethics, Social Order, and Moral Care]",
+          "M02.B02.C01.S01.A02 [Scriptural Foundation: Honoring Innate Desire Within Wise Limits]"
+        ]
+      },
+      "affectedArticles": [
+        "M01.B01.C01.S01.A02",
+        "M01.B05.C01.S01.A07",
+        "M02.B02.C01.S01.A02",
+        "M02.B02.C01.S01.A03",
+        "M02.B03.C01.S01.A09",
+        "M03.B01.C01.S01.A06",
+        "M05.B04.C01.S01.A03",
+        "M05.B06.C01.S01.A03"
+      ],
+      "findings": "Dar al-Kutub al-Haditha (Cairo, 1381 AH / 1962 CE, ed. Mustafa Abd al-Wahid, rev. Muhammad al-Ghazali) corroborated. 0 print page refs across 8 citing articles.",
+      "remainingActions": [
+        "Add chapter/page citations across 8 articles and verify embedded Hadith narrations."
+      ],
+      "confidenceRationale": "Edition verified via SUDOC/IMARABE/Shamela; pagination and narration grading pending."
+    },
+    {
+      "referenceId": "REF-T-016",
+      "previousStatus": "partially_verified",
+      "finalStatus": "partially_verified",
+      "verifiedFields": [
+        "author",
+        "title",
+        "publisher",
+        "corrected_editor_spelling_al_samahi",
+        "print_years_2004_2012"
+      ],
+      "unverifiedFields": [
+        "single_locked_print_year",
+        "print_pagination_in_15_articles"
+      ],
+      "evidenceSources": [
+        "Al-Maktaba al-Shamela (shamela.ws)",
+        "Waqfeya (waqfeya.net)",
+        "Lisanarb catalog",
+        "efatwa.ir"
+      ],
+      "evidenceUrls": [
+        "https://shamela.ws",
+        "https://waqfeya.net",
+        "https://lisanarb.com"
+      ],
+      "verificationDate": "2026-12-30",
+      "citationUseAudit": {
+        "citationRole": "classical_heritage_framework",
+        "articleCount": 15,
+        "sectionCitationHits": 16,
+        "explicitNumberMentionsInArticles": 3,
+        "printPageCitationsInArticles": 0,
+        "overstatedClaimSignals": 0,
+        "sampleContexts": [
+          "M01.B01.C01.S01.A02 [6th–8th Centuries AH: Heart Psychology, Desire & Spiritual Ailments (T)]",
+          "M01.B04.C01.S01.A08 [Scriptural Foundation: Inner Clarity and Fair Self-Accountability]",
+          "M01.B05.C01.S01.A07 [Classical Foundation: Optics, Ethics, Social Order, and Moral Care]"
+        ]
+      },
+      "affectedArticles": [
+        "M01.B01.C01.S01.A02",
+        "M01.B04.C01.S01.A08",
+        "M01.B05.C01.S01.A07",
+        "M02.B03.C01.S01.A10",
+        "M03.B01.C01.S01.A04",
+        "M03.B02.C01.S01.A04",
+        "M03.B02.C01.S01.A09",
+        "M03.B03.C01.S01.A05",
+        "M03.B03.C01.S01.A09",
+        "M03.B03.C01.S01.A10",
+        "M03.B05.C01.S01.A09",
+        "M04.B02.C01.S01.A08",
+        "M04.B04.C01.S01.A09",
+        "M04.B05.C01.S01.A08",
+        "M05.B01.C01.S01.A04"
+      ],
+      "findings": "REAL EDITOR SPELLING FIX APPLIED in src/data/references.ts: \"حسن المساحي سويدان\" corrected to verified authoritative spelling \"حسن السماحي سويدان\" (Hasan al-Samahi Suwaydan), Dar al-Qalam (Damascus), 1st ed. 1425 AH / 2004 CE (3rd ed. 1433 AH / 2012 CE). 0 print page refs across 15 articles.",
+      "remainingActions": [
+        "Lock one printing (e.g., 2004 vs. 2012) and attach section/page refs across 15 articles."
+      ],
+      "confidenceRationale": "Publisher, editor spelling, and printing years verified; single print lock and pagination pending."
+    },
+    {
+      "referenceId": "REF-T-017",
+      "previousStatus": "partially_verified",
+      "finalStatus": "partially_verified",
+      "verifiedFields": [
+        "author",
+        "title",
+        "compiler",
+        "publisher",
+        "year_1416_1995",
+        "volumes_37"
+      ],
+      "unverifiedFields": [
+        "exact_volume_page_citations_in_3_articles",
+        "human_sharia_review"
+      ],
+      "evidenceSources": [
+        "Al-Maktaba al-Shamela (shamela.ws)",
+        "Waqfeya (waqfeya.net)",
+        "National Library of Israel catalog (nli.org.il)"
+      ],
+      "evidenceUrls": [
+        "https://shamela.ws",
+        "https://waqfeya.net"
+      ],
+      "verificationDate": "2026-12-30",
+      "citationUseAudit": {
+        "citationRole": "classical_heritage_framework",
+        "articleCount": 3,
+        "sectionCitationHits": 3,
+        "explicitNumberMentionsInArticles": 3,
+        "printPageCitationsInArticles": 0,
+        "overstatedClaimSignals": 0,
+        "sampleContexts": [
+          "M01.B01.C01.S01.A02 [6th–8th Centuries AH: Heart Psychology, Desire & Spiritual Ailments (T)]",
+          "M03.B02.C01.S01.A03 [Verification, Justice, and Fair Hearing in Islamic Ethics]",
+          "M03.B04.C01.S01.A02 [Why Subjective Insight Never Overrides Objective Evidence]"
+        ]
+      },
+      "affectedArticles": [
+        "M01.B01.C01.S01.A02",
+        "M03.B02.C01.S01.A03",
+        "M03.B04.C01.S01.A02"
+      ],
+      "findings": "King Fahd Glorious Quran Printing Complex (Madinah, 1416 AH / 1995 CE, 37 vols., compiled by Abd al-Rahman ibn Qasim & son Muhammad) corroborated. 0 print vol./page citations across 3 citing articles.",
+      "remainingActions": [
+        "Add exact volume and page references for all 3 citing articles."
+      ],
+      "confidenceRationale": "Edition metadata verified; specific vol./page references pending."
+    },
+    {
+      "referenceId": "REF-T-018",
+      "previousStatus": "partially_verified",
+      "finalStatus": "partially_verified",
+      "verifiedFields": [
+        "author",
+        "title",
+        "inclusion_in_majmu_al_fatawa_vol10_pp91_137"
+      ],
+      "unverifiedFields": [
+        "standalone_print_edition_lock",
+        "exact_page_citations_in_5_articles"
+      ],
+      "evidenceSources": [
+        "midad.com",
+        "qaf.ai",
+        "turath.io",
+        "ablibrary.net"
+      ],
+      "evidenceUrls": [
+        "https://midad.com",
+        "https://turath.io"
+      ],
+      "verificationDate": "2026-12-30",
+      "citationUseAudit": {
+        "citationRole": "classical_heritage_framework",
+        "articleCount": 5,
+        "sectionCitationHits": 6,
+        "explicitNumberMentionsInArticles": 3,
+        "printPageCitationsInArticles": 0,
+        "overstatedClaimSignals": 0,
+        "sampleContexts": [
+          "M01.B01.C01.S01.A02 [6th–8th Centuries AH: Heart Psychology, Desire & Spiritual Ailments (T)]",
+          "M01.B03.C01.S01.A03 [States of the Heart in the Quran and Agreed Sunnah]",
+          "M01.B05.C01.S01.A07 [Classical Foundation: Optics, Ethics, Social Order, and Moral Care]"
+        ]
+      },
+      "affectedArticles": [
+        "M01.B01.C01.S01.A02",
+        "M01.B03.C01.S01.A03",
+        "M01.B05.C01.S01.A07",
+        "M02.B03.C01.S01.A03",
+        "M03.B03.C01.S01.A07"
+      ],
+      "findings": "Refined in src/data/references.ts: confirmed treatise resides in Majmu al-Fatawa, vol. 10 (Book of Spiritual Conduct, approx. pp. 91–137), alongside standalone prints (e.g., al-Salafiyya). Removed unconfirmed standalone Dar Alam al-Fawa‘id claim from publisherVerified field. 0 print page refs across 5 articles.",
+      "remainingActions": [
+        "Verify exact start/end pages against King Fahd vol. 10 print and record page refs in all 5 citing articles."
+      ],
+      "confidenceRationale": "Inclusion in Majmu al-Fatawa vol. 10 corroborated; exact page-level citations and standalone print choice pending."
+    },
+    {
+      "referenceId": "REF-T-019",
+      "previousStatus": "partially_verified",
+      "finalStatus": "partially_verified",
+      "verifiedFields": [
+        "author",
+        "title",
+        "publisher",
+        "corrected_editor_al_islahi",
+        "hadith_sourcer_qalmi",
+        "year_1432_2011",
+        "volumes_2"
+      ],
+      "unverifiedFields": [
+        "print_pagination_in_4_articles",
+        "metaphysical_claims_and_narration_gradings_human_review"
+      ],
+      "evidenceSources": [
+        "Arabic Wikipedia",
+        "aljam3.com",
+        "alukah.net",
+        "archive.org"
+      ],
+      "evidenceUrls": [
+        "https://archive.org",
+        "https://www.alukah.net"
+      ],
+      "verificationDate": "2026-12-30",
+      "citationUseAudit": {
+        "citationRole": "classical_heritage_framework",
+        "articleCount": 4,
+        "sectionCitationHits": 4,
+        "explicitNumberMentionsInArticles": 3,
+        "printPageCitationsInArticles": 0,
+        "overstatedClaimSignals": 0,
+        "sampleContexts": [
+          "M01.B01.C01.S01.A02 [6th–8th Centuries AH: Heart Psychology, Desire & Spiritual Ailments (T)]",
+          "M01.B03.C01.S01.A01 [Ruh in the Quran and Classical Scholarly Distinctions]",
+          "M01.B03.C01.S01.A02 [Three Quranic Descriptions of the Nafs as Dynamic States]"
+        ]
+      },
+      "affectedArticles": [
+        "M01.B01.C01.S01.A02",
+        "M01.B03.C01.S01.A01",
+        "M01.B03.C01.S01.A02",
+        "M02.B01.C01.S01.A04"
+      ],
+      "findings": "MAJOR EDITOR CORRECTION APPLIED in src/data/references.ts: Dar Alam al-Fawa‘id (Makkah), Ibn al-Qayyim Works #26, 1st ed. 1432 AH / 2011 CE, 2 vols. — actual verified editor is Dr. Muhammad Ajmal Ayyub al-Islahi (Hadith sourcing: Kamal ibn Muhammad Qalmi), NOT solely project coordinator Muhammad Uzayr Shams. 0 print page refs across 4 citing articles.",
+      "remainingActions": [
+        "Attach vol./page citations in all 4 citing articles and complete specialist Sharia review of metaphysical claims and narrations."
+      ],
+      "confidenceRationale": "Edition metadata corrected and verified; print pagination and human Sharia review remain pending."
+    },
+    {
+      "referenceId": "REF-P-010",
+      "previousStatus": "partially_verified",
+      "finalStatus": "partially_verified",
+      "verifiedFields": [
+        "author",
+        "title_german",
+        "publisher_engelmann_leipzig",
+        "year_1874",
+        "pagination_xii_870pp"
+      ],
+      "unverifiedFields": [
+        "direct_german_text_page_ref",
+        "distinction_between_1874_book_and_1879_lab_in_M01_B01_A02"
+      ],
+      "evidenceSources": [
+        "Bayerische Staatsbibliothek (digitale-sammlungen.de)",
+        "Milestone Books"
+      ],
+      "evidenceUrls": [
+        "https://www.digitale-sammlungen.de"
+      ],
+      "verificationDate": "2026-12-30",
+      "citationUseAudit": {
+        "citationRole": "historical_context",
+        "articleCount": 2,
+        "sectionCitationHits": 3,
+        "explicitNumberMentionsInArticles": 3,
+        "printPageCitationsInArticles": 0,
+        "overstatedClaimSignals": 0,
+        "sampleContexts": [
+          "M01.B01.C01.S01.A02 [Introduction: Reading History Fairly, Not Triumphantly]",
+          "M01.B05.C01.S01.A08 [Historical and Scientific Analysis: From Early Schools to Evidence-Based Care]"
+        ]
+      },
+      "affectedArticles": [
+        "M01.B01.C01.S01.A02",
+        "M01.B05.C01.S01.A08"
+      ],
+      "findings": "First German edition (Leipzig: Wilhelm Engelmann, 1874, xii, 870 pp.) corroborated. Used historically in 2 articles (M01.B01.C01.S01.A02, M01.B05.C01.S01.A08) mentioning the 1879 Leipzig lab milestone; no direct 1874 page citation present.",
+      "remainingActions": [
+        "Add edition/page ref if quoting directly from 1874 text, or note explicitly that 1879 lab date is a secondary historical milestone."
+      ],
+      "confidenceRationale": "Original German edition metadata verified; direct copy/page match not performed."
+    },
+    {
+      "referenceId": "REF-P-012",
+      "previousStatus": "partially_verified",
+      "finalStatus": "partially_verified",
+      "verifiedFields": [
+        "author",
+        "title_german",
+        "publisher_franz_deuticke",
+        "imprint_1900_released_nov_1899"
+      ],
+      "unverifiedFields": [
+        "single_translation_or_original_lock",
+        "page_ref_in_M01_B05_C01_S01_A08"
+      ],
+      "evidenceSources": [
+        "Christie’s archival listing",
+        "Milestone Books",
+        "AbeBooks archival bibliographic notes"
+      ],
+      "evidenceUrls": [
+        "https://www.christies.com"
+      ],
+      "verificationDate": "2026-12-30",
+      "citationUseAudit": {
+        "citationRole": "historical_context",
+        "articleCount": 1,
+        "sectionCitationHits": 1,
+        "explicitNumberMentionsInArticles": 0,
+        "printPageCitationsInArticles": 0,
+        "overstatedClaimSignals": 0,
+        "sampleContexts": [
+          "M01.B05.C01.S01.A08 [Historical and Scientific Analysis: From Early Schools to Evidence-Based Care]"
+        ]
+      },
+      "affectedArticles": [
+        "M01.B05.C01.S01.A08"
+      ],
+      "findings": "First German edition (Leipzig & Vienna: Franz Deuticke, title-dated 1900, released Nov 4, 1899, initial run 600 copies) corroborated. Cited once (M01.B05.C01.S01.A08) in historical overview only.",
+      "remainingActions": [
+        "Specify exact edition (German 1900 vs. Strachey Standard Edition) if quoted directly in future revisions."
+      ],
+      "confidenceRationale": "Original publication facts verified; cited historically without edition/page citation."
+    },
+    {
+      "referenceId": "REF-P-013",
+      "previousStatus": "partially_verified",
+      "finalStatus": "partially_verified",
+      "verifiedFields": [
+        "author",
+        "original_french_title",
+        "publisher_delachaux_niestle",
+        "year_1936"
+      ],
+      "unverifiedFields": [
+        "english_translation_edition_lock_1952_cook_iup",
+        "page_refs_in_16_articles"
+      ],
+      "evidenceSources": [
+        "Fondation Jean Piaget (fondationjeanpiaget.ch)",
+        "UNESCO catalog",
+        "Bibliothèque Nationale de Tunisie"
+      ],
+      "evidenceUrls": [
+        "https://www.fondationjeanpiaget.ch",
+        "https://www.unesco.org"
+      ],
+      "verificationDate": "2026-12-30",
+      "citationUseAudit": {
+        "citationRole": "theoretical_developmental_framework",
+        "articleCount": 16,
+        "sectionCitationHits": 58,
+        "explicitNumberMentionsInArticles": 0,
+        "printPageCitationsInArticles": 0,
+        "overstatedClaimSignals": 0,
+        "sampleContexts": [
+          "M01.B04.C01.S01.A09 [Psychological and Scientific Analysis: Action-Focused Guilt Versus Toxic Shame]",
+          "M01.B05.C01.S01.A08 [Historical and Scientific Analysis: From Early Schools to Evidence-Based Care]",
+          "M04.B01.C01.S01.A02 [Attachment, Co-Regulation, and Early Cognitive Growth]"
+        ]
+      },
+      "affectedArticles": [
+        "M01.B04.C01.S01.A09",
+        "M01.B05.C01.S01.A08",
+        "M04.B01.C01.S01.A02",
+        "M04.B01.C01.S01.A03",
+        "M04.B01.C01.S01.A04",
+        "M04.B02.C01.S01.A04",
+        "M04.B02.C01.S01.A05",
+        "M04.B02.C01.S01.A06",
+        "M04.B02.C01.S01.A08",
+        "M04.B04.C01.S01.A01",
+        "M04.B04.C01.S01.A06",
+        "M04.B05.C01.S01.A04",
+        "M04.B05.C01.S01.A06",
+        "M05.B05.C01.S01.A03",
+        "M07.B04.C01.S01.A01",
+        "M07.B04.C01.S01.A09"
+      ],
+      "findings": "Original French edition (Neuchâtel/Paris: Delachaux & Niestlé, 1936) corroborated. English title used in DB (The Origins of Intelligence in Children) lacks locked translation edition/year details; 0 page refs across 16 citing articles.",
+      "remainingActions": [
+        "Record exact licensed English translation details (e.g., Cook 1952 IUP) and page refs across 16 articles."
+      ],
+      "confidenceRationale": "French original verified; English translation edition and pagination remain unlocked."
+    },
+    {
+      "referenceId": "REF-P-014",
+      "previousStatus": "partially_verified",
+      "finalStatus": "partially_verified",
+      "verifiedFields": [
+        "author",
+        "thought_and_language_1934_russian_and_1986_mit_isbn",
+        "mind_in_society_1978_harvard_isbn"
+      ],
+      "unverifiedFields": [
+        "composite_dual_work_record_requires_split",
+        "page_refs_in_17_articles"
+      ],
+      "evidenceSources": [
+        "University of Edinburgh catalog",
+        "Internet Archive (archive.org)",
+        "marxists.org bibliographic note"
+      ],
+      "evidenceUrls": [
+        "https://www.ed.ac.uk",
+        "https://archive.org"
+      ],
+      "verificationDate": "2026-12-30",
+      "citationUseAudit": {
+        "citationRole": "composite_theoretical_framework",
+        "articleCount": 17,
+        "sectionCitationHits": 61,
+        "explicitNumberMentionsInArticles": 0,
+        "printPageCitationsInArticles": 0,
+        "overstatedClaimSignals": 0,
+        "sampleContexts": [
+          "M01.B05.C01.S01.A08 [Historical and Scientific Analysis: From Early Schools to Evidence-Based Care]",
+          "M03.B04.C01.S01.A07 [Developmental and Linguistic Grounding: Shared Meaning Through Interaction]",
+          "M04.B01.C01.S01.A02 [Attachment, Co-Regulation, and Early Cognitive Growth]"
+        ]
+      },
+      "affectedArticles": [
+        "M01.B05.C01.S01.A08",
+        "M03.B04.C01.S01.A07",
+        "M04.B01.C01.S01.A02",
+        "M04.B01.C01.S01.A03",
+        "M04.B01.C01.S01.A04",
+        "M04.B02.C01.S01.A05",
+        "M04.B02.C01.S01.A06",
+        "M04.B02.C01.S01.A09",
+        "M04.B04.C01.S01.A01",
+        "M04.B04.C01.S01.A05",
+        "M04.B04.C01.S01.A06",
+        "M04.B05.C01.S01.A02",
+        "M04.B05.C01.S01.A06",
+        "M04.B05.C02.S01.A02",
+        "M05.B05.C01.S01.A03",
+        "M07.B04.C01.S01.A06",
+        "M07.B04.C01.S01.A09"
+      ],
+      "findings": "COMPOSITE RECORD CONFIRMED: Combines two distinct works — (1) Thought and Language (orig. Russian 1934; MIT Press rev. ed. 1986, ISBN 9780262220293) and (2) Mind in Society (edited compilation, Harvard Univ. Press 1978, ISBN 9780674576292). Citation audit across 17 articles shows 1 explicit Thought and Language mention and 2 ZPD mentions (from Mind in Society). Clarified in src/data/references.ts; MUST be split into two separate records in a future phase.",
+      "remainingActions": [
+        "Split REF-P-014 into two immutable bibliographic records (preserving legacy ID safely) and map each of the 17 citing articles to the specific work and pages."
+      ],
+      "confidenceRationale": "Composite entry conflates two separate books with different editors/publishers/years; keeping partially_verified is mandatory."
+    },
+    {
+      "referenceId": "REF-P-015",
+      "previousStatus": "partially_verified",
+      "finalStatus": "partially_verified",
+      "verifiedFields": [
+        "author",
+        "title",
+        "publisher_harper_1954",
+        "lccn_54010712"
+      ],
+      "unverifiedFields": [
+        "edition_choice_1954_vs_1970_vs_1987",
+        "page_refs_in_20_articles"
+      ],
+      "evidenceSources": [
+        "Open Library (openlibrary.org)",
+        "Internet Archive (archive.org)"
+      ],
+      "evidenceUrls": [
+        "https://openlibrary.org",
+        "https://archive.org"
+      ],
+      "verificationDate": "2026-12-30",
+      "citationUseAudit": {
+        "citationRole": "theoretical_framework",
+        "articleCount": 20,
+        "sectionCitationHits": 38,
+        "explicitNumberMentionsInArticles": 0,
+        "printPageCitationsInArticles": 0,
+        "overstatedClaimSignals": 0,
+        "sampleContexts": [
+          "M01.B05.C01.S01.A08 [Historical and Scientific Analysis: From Early Schools to Evidence-Based Care]",
+          "M02.B03.C01.S01.A12 [Psychological and Scientific Analysis: Materialism, Status, and Well-Being]",
+          "M02.B03.C02.S01.A01 [Psychological and Scientific Analysis: Needs Integration and Burnout Prevention]"
+        ]
+      },
+      "affectedArticles": [
+        "M01.B05.C01.S01.A08",
+        "M02.B03.C01.S01.A12",
+        "M02.B03.C02.S01.A01",
+        "M02.B04.C01.S01.A08",
+        "M03.B01.C01.S01.A06",
+        "M03.B03.C01.S01.A11",
+        "M03.B05.C01.S01.A07",
+        "M04.B01.C02.S01.A01",
+        "M04.B02.C01.S01.A01",
+        "M04.B02.C01.S01.A09",
+        "M04.B03.C01.S01.A02",
+        "M04.B03.C01.S01.A07",
+        "M04.B04.C01.S01.A04",
+        "M04.B04.C01.S01.A07",
+        "M05.B01.C01.S01.A02",
+        "M05.B01.C01.S01.A03",
+        "M05.B01.C01.S01.A04",
+        "M05.B01.C01.S01.A06",
+        "M05.B03.C01.S01.A04",
+        "M05.B05.C01.S01.A03"
+      ],
+      "findings": "First edition (New York: Harper & Brothers / Harper & Row, 1954, LCCN 54010712; later 2nd ed. ISBN 9780060442415) corroborated. 0 print page refs across 20 citing articles.",
+      "remainingActions": [
+        "Lock single edition (1st 1954 vs. later rev. editions) and attach chapter/page refs across 20 articles."
+      ],
+      "confidenceRationale": "Original bibliographic record verified; print edition pagination pending."
+    },
+    {
+      "referenceId": "REF-P-016",
+      "previousStatus": "partially_verified",
+      "finalStatus": "partially_verified",
+      "verifiedFields": [
+        "author",
+        "full_title_with_subtitle",
+        "publisher_houghton_mifflin",
+        "year_1961",
+        "isbns"
+      ],
+      "unverifiedFields": [
+        "single_printing_lock",
+        "page_refs_in_31_articles"
+      ],
+      "evidenceSources": [
+        "Open Library (openlibrary.org)",
+        "Internet Archive (archive.org)"
+      ],
+      "evidenceUrls": [
+        "https://openlibrary.org",
+        "https://archive.org"
+      ],
+      "verificationDate": "2026-12-30",
+      "citationUseAudit": {
+        "citationRole": "theoretical_clinical_framework",
+        "articleCount": 31,
+        "sectionCitationHits": 74,
+        "explicitNumberMentionsInArticles": 0,
+        "printPageCitationsInArticles": 0,
+        "overstatedClaimSignals": 0,
+        "sampleContexts": [
+          "M01.B05.C01.S01.A08 [Historical and Scientific Analysis: From Early Schools to Evidence-Based Care]",
+          "M02.B04.C01.S01.A02 [Psychological and Scientific Analysis: Intrinsic Motivation Versus Approval-Seeking]",
+          "M02.B04.C01.S01.A08 [Psychological and Scientific Analysis: Acceptance, Meaning, and Gratitude]"
+        ]
+      },
+      "affectedArticles": [
+        "M01.B05.C01.S01.A08",
+        "M02.B04.C01.S01.A02",
+        "M02.B04.C01.S01.A08",
+        "M03.B03.C01.S01.A11",
+        "M03.B03.C01.S01.A12",
+        "M03.B04.C01.S01.A07",
+        "M03.B05.C01.S01.A01",
+        "M03.B05.C01.S01.A02",
+        "M03.B05.C01.S01.A03",
+        "M03.B05.C01.S01.A08",
+        "M03.B05.C01.S01.A09",
+        "M04.B02.C01.S01.A01",
+        "M04.B02.C01.S01.A07",
+        "M04.B02.C01.S01.A08",
+        "M04.B02.C01.S01.A09",
+        "M04.B02.C01.S01.A11",
+        "M04.B03.C01.S01.A01",
+        "M04.B03.C01.S01.A02",
+        "M04.B03.C01.S01.A03",
+        "M04.B03.C01.S01.A04",
+        "M04.B03.C01.S01.A05",
+        "M04.B03.C01.S01.A10",
+        "M04.B04.C01.S01.A04",
+        "M04.B04.C01.S01.A09",
+        "M04.B05.C01.S01.A02",
+        "M04.B05.C01.S01.A06",
+        "M04.B05.C01.S01.A08",
+        "M04.B05.C01.S01.A09",
+        "M06.B01.C01.S01.A07",
+        "M06.B02.C01.S01.A03",
+        "M06.B02.C01.S01.A06"
+      ],
+      "findings": "Full title (On Becoming a Person: A Therapist’s View of Psychotherapy), Houghton Mifflin (Boston, 1961, ISBNs 0395084091 / 9780395084090, OCLC 33415612) corroborated. 0 print page refs across 31 citing articles.",
+      "remainingActions": [
+        "Add full subtitle to references record if desired and attach chapter/page refs across 31 articles."
+      ],
+      "confidenceRationale": "Catalog record verified; 31 articles cite the work broadly with zero page citations."
+    },
+    {
+      "referenceId": "REF-P-017",
+      "previousStatus": "partially_verified",
+      "finalStatus": "partially_verified",
+      "verifiedFields": [
+        "author",
+        "title",
+        "publisher_prentice_hall",
+        "year_1986",
+        "isbn_9780138156145"
+      ],
+      "unverifiedFields": [
+        "chapter_page_refs_in_46_articles",
+        "direct_print_copy_inspection"
+      ],
+      "evidenceSources": [
+        "Stanford University record (stanford.edu)",
+        "Open Library (openlibrary.org)"
+      ],
+      "evidenceUrls": [
+        "https://openlibrary.org"
+      ],
+      "verificationDate": "2026-12-30",
+      "citationUseAudit": {
+        "citationRole": "theoretical_social_cognitive_framework",
+        "articleCount": 46,
+        "sectionCitationHits": 120,
+        "explicitNumberMentionsInArticles": 1,
+        "printPageCitationsInArticles": 0,
+        "overstatedClaimSignals": 0,
+        "sampleContexts": [
+          "M01.B05.C01.S01.A08 [Historical and Scientific Analysis: From Early Schools to Evidence-Based Care]",
+          "M02.B02.C01.S01.A02 [Psychological and Scientific Analysis: Reward Systems, Cue Loops, and Self-Control]",
+          "M02.B03.C01.S01.A02 [Psychological and Scientific Analysis: Self-Serving Bias and Humility]"
+        ]
+      },
+      "affectedArticles": [
+        "M01.B05.C01.S01.A08",
+        "M02.B02.C01.S01.A02",
+        "M02.B03.C01.S01.A02",
+        "M02.B04.C01.S01.A05",
+        "M03.B01.C01.S01.A06",
+        "M03.B03.C01.S01.A03",
+        "M03.B03.C01.S01.A09",
+        "M03.B04.C01.S01.A03",
+        "M03.B05.C01.S01.A01",
+        "M03.B05.C01.S01.A07",
+        "M03.B05.C01.S01.A10",
+        "M04.B01.C01.S01.A03",
+        "M04.B01.C01.S01.A04",
+        "M04.B01.C01.S01.A05",
+        "M04.B02.C01.S01.A01",
+        "M04.B02.C01.S01.A02",
+        "M04.B02.C01.S01.A04",
+        "M04.B02.C01.S01.A05",
+        "M04.B02.C01.S01.A06",
+        "M04.B02.C01.S01.A07",
+        "M04.B02.C01.S01.A08",
+        "M04.B02.C01.S01.A09",
+        "M04.B02.C01.S01.A11",
+        "M04.B03.C01.S01.A02",
+        "M04.B03.C01.S01.A04",
+        "M04.B03.C01.S01.A06",
+        "M04.B03.C01.S01.A07",
+        "M04.B04.C01.S01.A01",
+        "M04.B04.C01.S01.A04",
+        "M04.B04.C01.S01.A05",
+        "M04.B04.C01.S01.A09",
+        "M04.B05.C01.S01.A01",
+        "M04.B05.C01.S01.A03",
+        "M04.B05.C01.S01.A05",
+        "M04.B05.C01.S01.A06",
+        "M04.B05.C02.S01.A02",
+        "M05.B02.C01.S01.A03",
+        "M05.B04.C01.S01.A03",
+        "M05.B04.C01.S01.A04",
+        "M05.B04.C01.S01.A05",
+        "M05.B05.C01.S01.A02",
+        "M05.B06.C01.S01.A03",
+        "M06.B02.C01.S01.A02",
+        "M06.B03.C01.S01.A05",
+        "M07.B04.C01.S01.A08",
+        "M08.B01.C01.S01.A03"
+      ],
+      "findings": "Prentice-Hall (Englewood Cliffs, NJ, 1986, ISBN-10 013815614X / ISBN-13 9780138156145) corroborated. 0 print page refs across 46 citing articles.",
+      "remainingActions": [
+        "Attach chapter/page citations across 46 articles where specific constructs (reciprocal determinism, self-efficacy, modeling) are invoked."
+      ],
+      "confidenceRationale": "Publisher/ISBN metadata verified via Stanford & Open Library; page-level verification across 46 articles remains pending."
+    },
+    {
+      "referenceId": "REF-S-004",
+      "previousStatus": "partially_verified",
+      "finalStatus": "partially_verified",
+      "verifiedFields": [
+        "author",
+        "title",
+        "publisher",
+        "editor",
+        "year",
+        "volumesCount",
+        "auditNoteHadith_3855"
+      ],
+      "unverifiedFields": [
+        "explicit_hadith_numbers_inside_3_citing_articles",
+        "print_volume_page_citations",
+        "dar_al_risala_individual_grading_lookup",
+        "human_hadith_review"
+      ],
+      "evidenceSources": [
+        "Waqfeya (waqfeya.net)",
+        "Sunnah.com (#3855 checked)"
+      ],
+      "evidenceUrls": [
+        "https://waqfeya.net",
+        "https://sunnah.com/abudawud:3855"
+      ],
+      "verificationDate": "2026-12-30",
+      "citationUseAudit": {
+        "citationRole": "primary_hadith_source",
+        "articleCount": 3,
+        "sectionCitationHits": 3,
+        "explicitNumberMentionsInArticles": 0,
+        "printPageCitationsInArticles": 0,
+        "overstatedClaimSignals": 0,
+        "sampleContexts": [
+          "M02.B05.C01.S01.A01 [Quran & Sunnah Perspective: Prayer’s Moral Fruit and Humble Presence]",
+          "M06.B03.C01.S01.A03 [Practical Prophetic Guidance on Restraint and Physical De-Escalation]",
+          "M07.B01.C01.S01.A04 [Mutual Honor and Kind Companionship in Revelation]"
+        ]
+      },
+      "affectedArticles": [
+        "M02.B05.C01.S01.A01",
+        "M06.B03.C01.S01.A03",
+        "M07.B01.C01.S01.A04"
+      ],
+      "findings": "Dar al-Risala al-Alamiyya (1st ed. 1430 AH / 2009 CE, 7 vols., ed. Shu‘ayb al-Arnaut & Muhammad Kamil Qarah Ballili) corroborated. Referenced #3855 (medical treatment / old age exception) matches Sunnah.com. However, the 3 citing articles contain 0 explicit Abu Dawud Hadith numbers or print pages.",
+      "remainingActions": [
+        "Insert explicit Hadith numbers and print volume/page citations in the 3 citing articles and verify al-Arnaut grading per narration."
+      ],
+      "confidenceRationale": "Edition and #3855 match reliable sources, but citing articles do not yet pinpoint Hadith numbers/pages."
+    },
+    {
+      "referenceId": "REF-S-005",
+      "previousStatus": "partially_verified",
+      "finalStatus": "partially_verified",
+      "verifiedFields": [
+        "author",
+        "title",
+        "publisher",
+        "editor",
+        "year",
+        "volumesCount",
+        "auditNoteHadiths_2038_2517"
+      ],
+      "unverifiedFields": [
+        "explicit_hadith_numbers_inside_6_citing_articles",
+        "print_volume_page_citations",
+        "tirmidhi_grading_comparison",
+        "human_hadith_review"
+      ],
+      "evidenceSources": [
+        "Al-Maktaba al-Shamela (shamela.ws)",
+        "Waqfeya (waqfeya.net)",
+        "Sunnah.com (#2038, #2517 checked)"
+      ],
+      "evidenceUrls": [
+        "https://shamela.ws",
+        "https://waqfeya.net",
+        "https://sunnah.com/tirmidhi:2517",
+        "https://sunnah.com/tirmidhi:2038"
+      ],
+      "verificationDate": "2026-12-30",
+      "citationUseAudit": {
+        "citationRole": "primary_hadith_source",
+        "articleCount": 6,
+        "sectionCitationHits": 10,
+        "explicitNumberMentionsInArticles": 0,
+        "printPageCitationsInArticles": 0,
+        "overstatedClaimSignals": 0,
+        "sampleContexts": [
+          "M02.B04.C01.S01.A07 [Quran & Sunnah Perspective: Gratitude of Heart, Tongue, and Action]",
+          "M02.B05.C01.S01.A04 [Quran & Sunnah Perspective: Divine Nearness and Patient Honesty]",
+          "M03.B04.C01.S01.A01 [Firasah in Quranic Context and Verified Hadith Boundaries]"
+        ]
+      },
+      "affectedArticles": [
+        "M02.B04.C01.S01.A07",
+        "M02.B05.C01.S01.A04",
+        "M03.B04.C01.S01.A01",
+        "M07.B01.C01.S01.A04",
+        "M07.B02.C01.S01.A02",
+        "M07.B02.C01.S01.A04"
+      ],
+      "findings": "Dar al-Gharb al-Islami (Beirut, 1st ed. 1996 CE, 6 vols., ed. Bashshar Awwad Ma‘ruf) corroborated. Referenced #2038 (medical treatment, Sahih) and #2517 (tie camel and trust Allah, Hasan) match Sunnah.com. However, the 6 citing articles contain 0 explicit Tirmidhi Hadith numbers or print pages.",
+      "remainingActions": [
+        "Insert explicit Hadith numbers, print volume/page refs, and dual grading notes across the 6 citing articles."
+      ],
+      "confidenceRationale": "Edition and auditNote narrations match authoritative sources; article-level numbering/pagination remains incomplete."
+    },
+    {
+      "referenceId": "REF-S-006",
+      "previousStatus": "partially_verified",
+      "finalStatus": "partially_verified",
+      "verifiedFields": [
+        "excluded_per_phase46_instructions"
+      ],
+      "unverifiedFields": [
+        "unused_record_outside_active_audit_scope"
+      ],
+      "evidenceSources": [
+        "Internal DB preserved record (not audited/edited per Phase 46 instruction)"
+      ],
+      "evidenceUrls": [],
+      "verificationDate": "2026-12-30",
+      "citationUseAudit": {
+        "citationRole": "unused_excluded",
+        "articleCount": 0,
+        "sectionCitationHits": 0,
+        "explicitNumberMentionsInArticles": 0,
+        "printPageCitationsInArticles": 0,
+        "overstatedClaimSignals": 0,
+        "sampleContexts": []
+      },
+      "affectedArticles": [],
+      "findings": "Unused preserved record (0 article citations). Excluded from editing and active audit per explicit Phase 46 instructions.",
+      "remainingActions": [
+        "Decide in a future phase whether to cite with verified Arnaut vol/page/number or retain as catalog record."
+      ],
+      "confidenceRationale": "Explicitly excluded from active audit and untouched; status remains partially_verified."
+    },
+    {
+      "referenceId": "REF-S-007",
+      "previousStatus": "partially_verified",
+      "finalStatus": "partially_verified",
+      "verifiedFields": [
+        "excluded_per_phase46_instructions"
+      ],
+      "unverifiedFields": [
+        "unused_record_outside_active_audit_scope"
+      ],
+      "evidenceSources": [
+        "Internal DB preserved record (not audited/edited per Phase 46 instruction)"
+      ],
+      "evidenceUrls": [],
+      "verificationDate": "2026-12-30",
+      "citationUseAudit": {
+        "citationRole": "unused_excluded",
+        "articleCount": 0,
+        "sectionCitationHits": 0,
+        "explicitNumberMentionsInArticles": 0,
+        "printPageCitationsInArticles": 0,
+        "overstatedClaimSignals": 0,
+        "sampleContexts": []
+      },
+      "affectedArticles": [],
+      "findings": "Unused preserved record (0 article citations). Excluded from editing and active audit per explicit Phase 46 instructions.",
+      "remainingActions": [
+        "Decide in a future phase whether to cite with verified numbering/grading or retain as catalog record."
+      ],
+      "confidenceRationale": "Explicitly excluded from active audit and untouched; status remains partially_verified."
+    }
+  ]
+}

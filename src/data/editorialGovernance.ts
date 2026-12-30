@@ -488,7 +488,7 @@ export function computeGovernanceStats(articles: ArticleBlueprint[]) {
   const ownerApproved = registry.filter((r) => r.ownerFinalDecision === 'passed').length;
 
   return {
-    governanceVersion: '41.0.0',
+    governanceVersion: '44.0.0',
     totalTrackedEntries: total,
     internalPublished,
     drafts,

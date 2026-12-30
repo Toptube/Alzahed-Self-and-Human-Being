@@ -63,6 +63,10 @@ const BASELINE_V40_PATH = 'scripts/locked-baseline-v40.json';
 const MIGRATION_V40_PATH = 'scripts/reauthor-migration-v40.json';
 const BASELINE_V41_PATH = 'scripts/locked-baseline-v41.json';
 const MIGRATION_V41_PATH = 'scripts/reauthor-migration-v41.json';
+const BASELINE_V43_PATH = 'scripts/locked-baseline-v43.json';
+const MIGRATION_V43_PATH = 'scripts/reauthor-migration-v43.json';
+const BASELINE_V44_PATH = 'scripts/locked-baseline-v44.json';
+const REVIEW_V44_PATH = 'scripts/editorial-review-v44.json';
 const AUTHORIZED_V39_DRAFT_MIGRATION = 'M08.B02.C01.S01.A01';
 
 const LOCKED_V29: LockedBaselineFile = JSON.parse(fs.readFileSync(BASELINE_V29_PATH, 'utf8'));
@@ -105,8 +109,53 @@ const MIGRATION_V41: {
     encyclopedicType: string;
   }>;
 } = JSON.parse(fs.readFileSync(MIGRATION_V41_PATH, 'utf8'));
+const LOCKED_V43: LockedBaselineFile = JSON.parse(fs.readFileSync(BASELINE_V43_PATH, 'utf8'));
+const MIGRATION_V43: {
+  totalMigrated: number;
+  lockedV41TargetCount: number;
+  lockedV41TargetIds: string[];
+  unlockedV41TargetCount: number;
+  untouchedPublishedCount: number;
+  untouchedPlannedCount: number;
+  bulletFixes: string[];
+  referenceFixes: string[];
+  enOnlyPreservedArIds: string[];
+  entries: Array<{
+    articleId: string;
+    wasLockedInV41: boolean;
+    oldSha256V42: string;
+    newSha256V43: string;
+    addedRefIds: string[];
+    bulletFix: boolean;
+    arabicPreservedVerbatim: boolean;
+    faqsAndMisconceptionsPreserved: boolean;
+    qualityStatus: string;
+  }>;
+} = JSON.parse(fs.readFileSync(MIGRATION_V43_PATH, 'utf8'));
+const LOCKED_V44: LockedBaselineFile = JSON.parse(fs.readFileSync(BASELINE_V44_PATH, 'utf8'));
+const REVIEW_V44: {
+  totalReviewed: number;
+  canonicalContentChangedCount: number;
+  canonicalContentChangedIds: string[];
+  badgeOnlyChangedCount: number;
+  unchangedCount: number;
+  untouchedNonTargetPublishedCount: number;
+  untouchedPlannedCount: number;
+  records: Array<{ articleId: string; oldSha256V43: string; newSha256V44: string; canonicalHashChanged: boolean }>;
+} = JSON.parse(fs.readFileSync(REVIEW_V44_PATH, 'utf8'));
 const AUTHORIZED_V41_MIGRATION_SET = new Set(MIGRATION_V41.entries.map((e) => e.articleId));
-const filterAuthorizedV41 = (ids: string[]) => ids.filter((id) => !AUTHORIZED_V41_MIGRATION_SET.has(id));
+const AUTHORIZED_V43_V41_LOCKED_SET = new Set(MIGRATION_V43.lockedV41TargetIds);
+const AUTHORIZED_V44_CONTENT_SET = new Set(REVIEW_V44.canonicalContentChangedIds);
+const filterAuthorizedV41 = (ids: string[]) =>
+  ids.filter(
+    (id) =>
+      !AUTHORIZED_V41_MIGRATION_SET.has(id) &&
+      !AUTHORIZED_V43_V41_LOCKED_SET.has(id) &&
+      !AUTHORIZED_V44_CONTENT_SET.has(id)
+  );
+const filterAuthorizedV43 = (ids: string[]) =>
+  ids.filter((id) => !AUTHORIZED_V43_V41_LOCKED_SET.has(id) && !AUTHORIZED_V44_CONTENT_SET.has(id));
+const filterAuthorizedV44 = (ids: string[]) => ids.filter((id) => !AUTHORIZED_V44_CONTENT_SET.has(id));
 
 function findDuplicates(values: string[]): string[] {
   const seen = new Set<string>();
@@ -217,7 +266,7 @@ describe('A. Structural Integrity & Unique Identifiers', () => {
     assert.equal(untouchedTail.filter((a) => a.status === 'planned').length, 135);
   });
 
-  it('tracks exact Phase 41 delta above untouched v29–v40 baselines (87 Batch 2D M04.B03/M06/M07/M08.B01: +37234 AR, +37292 EN)', () => {
+  it('tracks exact Phase 44 delta above untouched v29–v43 baselines (+5 AR, +25 EN minimal precision edits over v43)', () => {
     assert.ok(
       LOCKED_V29.v29Totals &&
         LOCKED_V31.totals &&
@@ -229,17 +278,23 @@ describe('A. Structural Integrity & Unique Identifiers', () => {
         LOCKED_V37.totals &&
         LOCKED_V38.totals &&
         LOCKED_V39.totals &&
-        LOCKED_V40.totals
+        LOCKED_V40.totals &&
+        LOCKED_V41.totals &&
+        LOCKED_V43.totals
     );
-    assert.equal(ENCYCLOPEDIA_STATS.articles, LOCKED_V40.totals.articles);
-    assert.equal(ENCYCLOPEDIA_STATS.published, LOCKED_V40.totals.published);
+    assert.equal(ENCYCLOPEDIA_STATS.articles, LOCKED_V43.totals.articles);
+    assert.equal(ENCYCLOPEDIA_STATS.published, LOCKED_V43.totals.published);
     assert.equal(ENCYCLOPEDIA_STATS.drafted, 0);
-    assert.equal(ENCYCLOPEDIA_STATS.blueprintOnly, LOCKED_V40.totals.blueprintOnly);
-    assert.equal(ENCYCLOPEDIA_STATS.totalWordsAr, LOCKED_V40.totals.totalWordsAr + 37234);
-    assert.equal(ENCYCLOPEDIA_STATS.totalWordsEn, LOCKED_V40.totals.totalWordsEn + 37292);
-    assert.equal(ENCYCLOPEDIA_STATS.references, LOCKED_V40.totals.references);
-    assert.equal(ENCYCLOPEDIA_STATS.verifiedReferences, LOCKED_V40.totals.verifiedReferences);
-    assert.equal(ENCYCLOPEDIA_STATS.partiallyVerifiedReferences, LOCKED_V40.totals.partiallyVerifiedReferences);
+    assert.equal(ENCYCLOPEDIA_STATS.blueprintOnly, LOCKED_V43.totals.blueprintOnly);
+    assert.equal(LOCKED_V41.totals.totalWordsAr, LOCKED_V40.totals.totalWordsAr + 37234);
+    assert.equal(LOCKED_V41.totals.totalWordsEn, LOCKED_V40.totals.totalWordsEn + 37292);
+    assert.equal(LOCKED_V43.totals.totalWordsAr, LOCKED_V41.totals.totalWordsAr + 10492);
+    assert.equal(LOCKED_V43.totals.totalWordsEn, LOCKED_V41.totals.totalWordsEn + 11498);
+    assert.equal(ENCYCLOPEDIA_STATS.totalWordsAr, LOCKED_V43.totals.totalWordsAr + 5);
+    assert.equal(ENCYCLOPEDIA_STATS.totalWordsEn, LOCKED_V43.totals.totalWordsEn + 25);
+    assert.equal(ENCYCLOPEDIA_STATS.references, LOCKED_V43.totals.references);
+    assert.equal(ENCYCLOPEDIA_STATS.verifiedReferences, LOCKED_V43.totals.verifiedReferences);
+    assert.equal(ENCYCLOPEDIA_STATS.partiallyVerifiedReferences, LOCKED_V43.totals.partiallyVerifiedReferences);
     assert.equal(ENCYCLOPEDIA_STATS.published, LOCKED_V29.v29Totals.published + 56);
   });
 });
@@ -737,6 +792,87 @@ describe('D. Language Boundaries & Anti-Misrepresentation', () => {
     assert.equal(globalEnLt300.length, 0, `Expected 0 global EN <300 entries, found: ${globalEnLt300.map((x) => x.id).join(', ')}`);
   });
 
+  it('enforces Phase 43 completion: 332/332 published articles >=600 pure prose words in AR & EN, 0 inline bullets, and 0 missing verified REF-P-*', () => {
+    const refMap = new Map(REFERENCES_DB.map((r) => [r.id, r]));
+    const inlineBulletRe = /(?:^|\n)\s*[•▪◦‣●■]\s+/;
+    const issues: string[] = [];
+
+    for (const art of ALL_ARTICLES) {
+      if (art.status !== 'published') continue;
+      const s = SAMPLE_ARTICLES[art.id];
+      if (!s) {
+        issues.push(`${art.id}:missing`);
+        continue;
+      }
+      const arNoB = countSectionBodyWords(s, 'Ar', false);
+      const enNoB = countSectionBodyWords(s, 'En', false);
+      if (arNoB < 600) issues.push(`${art.id}:ar-noB:${arNoB}<600`);
+      if (enNoB < 600) issues.push(`${art.id}:en-noB:${enNoB}<600`);
+      const hasVP = (s.refIds || []).some((rid) => {
+        const r = refMap.get(rid);
+        return Boolean(r && r.sourceClass === 'P' && r.verificationStatus === 'verified');
+      });
+      if (!hasVP) issues.push(`${art.id}:no-verified-peer-ref`);
+      for (const sec of s.sections) {
+        if (sec.bodyAr && inlineBulletRe.test(sec.bodyAr)) issues.push(`${art.id}:${sec.key}:inline-bullet-ar`);
+        if (sec.bodyEn && inlineBulletRe.test(sec.bodyEn)) issues.push(`${art.id}:${sec.key}:inline-bullet-en`);
+      }
+    }
+    assert.deepEqual(issues, [], `Phase 43 global compliance issues: ${issues.join(', ')}`);
+
+    // Verify M06.B01.A01 & A02 verified REF-P-* bindings
+    assert.ok(['REF-P-028', 'REF-P-059', 'REF-P-071'].every((r) => SAMPLE_ARTICLES['M06.B01.C01.S01.A01'].refIds.includes(r)));
+    assert.ok(['REF-P-028', 'REF-P-059', 'REF-P-073'].every((r) => SAMPLE_ARTICLES['M06.B01.C01.S01.A02'].refIds.includes(r)));
+
+    // Verify extracted structured bullets counts
+    assert.equal(
+      SAMPLE_ARTICLES['M05.B06.C01.S01.A05'].sections.find((s) => s.key === 'urgent_emergency_and_warning_signs')?.bulletsAr?.length,
+      5
+    );
+    assert.equal(
+      SAMPLE_ARTICLES['M05.B06.C01.S01.A05'].sections.find((s) => s.key === 'urgent_emergency_and_warning_signs')?.bulletsEn?.length,
+      5
+    );
+    assert.equal(
+      SAMPLE_ARTICLES['M05.B06.C02.S01.A01'].sections.find((s) => s.key === 'three_layers_of_stigma')?.bulletsAr?.length,
+      3
+    );
+    assert.equal(
+      SAMPLE_ARTICLES['M05.B06.C02.S01.A01'].sections.find((s) => s.key === 'three_layers_of_stigma')?.bulletsEn?.length,
+      3
+    );
+
+    // Phase 44 review invariants across the 40 v43 articles
+    const rawIdRe = /\b(?:M\d{2}\.[A-Z]\d{2}(?:\.[A-Z]\d{2})*|REF-[A-Z]+-\d{3}|WRK-\d{3}|SCH-\d{3})\b/;
+    for (const m of MIGRATION_V43.entries) {
+      const s = SAMPLE_ARTICLES[m.articleId];
+      for (const sec of s.sections) {
+        assert.ok(!rawIdRe.test(sec.bodyEn || ''), `Raw ID leaked in EN prose: ${m.articleId}:${sec.key}`);
+        if (sec.epistemicTag === 'P') {
+          for (const cid of sec.citationIds || []) {
+            const ref = refMap.get(cid);
+            assert.ok(ref && ref.sourceClass !== 'Q' && ref.sourceClass !== 'T', `Mixed Q/T citation under P tag: ${m.articleId}:${sec.key}:${cid}`);
+          }
+        }
+      }
+    }
+    assert.ok(
+      SAMPLE_ARTICLES['M06.B01.C01.S01.A01'].sections
+        .find((s) => s.key === 'empirical_religious_coping_and_illness_appraisal')
+        ?.bodyEn.includes('student-sample limits')
+    );
+    assert.ok(
+      SAMPLE_ARTICLES['M06.B01.C01.S01.A02'].sections
+        .find((s) => s.key === 'psychological_correlates_of_collaborative_trust_and_action')
+        ?.bodyEn.includes('active health-behavior engagement')
+    );
+    assert.ok(
+      SAMPLE_ARTICLES['M05.B06.C01.S01.A05'].sections
+        .find((s) => s.key === 'urgent_emergency_and_warning_signs')
+        ?.bulletsEn?.[2].includes('keep immediate hazards out of reach')
+    );
+  });
+
   it('keeps the 7 UI-only languages strictly at 0 authored/translated articles', () => {
     const summary = computeLanguageRegistrySummary(ALL_ARTICLES);
     assert.equal(summary.length, 9);
@@ -900,7 +1036,7 @@ describe('F. Locked Content Protection (v29–v40 preserved untouched + authoriz
         ),
       },
     };
-    const res = verifyLockedEntries(LOCKED_V41, ARTICLE_BY_ID, clonedSamples);
+    const res = verifyLockedEntries(LOCKED_V44, ARTICLE_BY_ID, clonedSamples);
     assert.deepEqual(res.hashMismatches, [targetId]);
   });
 
@@ -922,13 +1058,13 @@ describe('F. Locked Content Protection (v29–v40 preserved untouched + authoriz
         editorialNoteAr: 'ملاحظة تقنية غير مؤثرة في متن المقال',
       },
     };
-    const res = verifyLockedEntries(LOCKED_V41, clonedById, clonedSamples);
+    const res = verifyLockedEntries(LOCKED_V44, clonedById, clonedSamples);
     assert.deepEqual(res.missing, []);
     assert.deepEqual(res.metaMismatches, []);
     assert.deepEqual(res.hashMismatches, []);
     assert.equal(
       sha256Json(canonicalizeArticle(clonedById[targetId], clonedSamples[targetId])),
-      LOCKED_V41.entries[targetId].sha256
+      LOCKED_V44.entries[targetId].sha256
     );
   });
 
@@ -974,7 +1110,7 @@ describe('F. Locked Content Protection (v29–v40 preserved untouched + authoriz
     assert.equal(draftMig.newSha256V39, LOCKED_V39.entries[AUTHORIZED_V39_DRAFT_MIGRATION].sha256);
   });
 
-  it('locks all 304 published articles (217 untouched v40 + 87 Batch 2D) in v41 baseline, detects tamper, and ignores unrelated metadata', () => {
+  it('locks all 304 published articles in untouched v41 baseline (only 12 authorized Phase 43 M06 migrations changed), and locks all 332 articles in v43 baseline with tamper & metadata guarantees', () => {
     assert.equal(Object.keys(LOCKED_V41.entries).length, 304);
     let untouched = 0;
     for (const [id, rec] of Object.entries(LOCKED_V40.entries)) {
@@ -984,20 +1120,64 @@ describe('F. Locked Content Protection (v29–v40 preserved untouched + authoriz
     }
     assert.equal(untouched, 217);
 
-    const res = verifyLockedEntries(LOCKED_V41, ARTICLE_BY_ID, SAMPLE_ARTICLES);
-    assert.deepEqual(res.missing, []);
-    assert.deepEqual(res.metaMismatches, []);
-    assert.deepEqual(res.hashMismatches, []);
+    // v41 historical check: only the 12 authorized Phase 43 M06 targets differ
+    const resV41 = verifyLockedEntries(LOCKED_V41, ARTICLE_BY_ID, SAMPLE_ARTICLES);
+    assert.deepEqual(resV41.missing, []);
+    assert.deepEqual(resV41.metaMismatches, []);
+    assert.deepEqual(filterAuthorizedV43(resV41.hashMismatches), []);
+    assert.equal(resV41.hashMismatches.length, 12);
 
-    // Confirm Phase 41 migration lineage hashes match v40 & v41 baselines
+    // Confirm Phase 41 migration lineage hashes match untouched v40 & v41 baselines on disk
     for (const m of MIGRATION_V41.entries) {
       assert.equal(m.oldSha256V40, LOCKED_V40.entries[m.articleId]?.sha256, `Migration old v40 hash mismatch for ${m.articleId}`);
       assert.equal(m.newSha256V41, LOCKED_V41.entries[m.articleId]?.sha256, `Migration new v41 hash mismatch for ${m.articleId}`);
       assert.notEqual(m.oldSha256V40, m.newSha256V41, `Expected content change hash for ${m.articleId}`);
     }
 
-    // Tamper test across all 4 newly re-authored Phase 41 zones (M04.B03, M06, M07, M08.B01)
-    for (const targetId of ['M04.B03.C01.S01.A01', 'M06.B01.C02.S01.A01', 'M07.B05.C01.S01.A03', 'M08.B01.C01.S01.A05']) {
+    // Phase 43 baseline seal: ALL 332 published articles locked
+    assert.equal(Object.keys(LOCKED_V43.entries).length, 332);
+    assert.equal(MIGRATION_V43.totalMigrated, 40);
+    assert.equal(MIGRATION_V43.lockedV41TargetCount, 12);
+    assert.equal(MIGRATION_V43.unlockedV41TargetCount, 28);
+    assert.equal(MIGRATION_V43.untouchedPublishedCount, 292);
+    assert.equal(MIGRATION_V43.untouchedPlannedCount, 135);
+
+    for (const m of MIGRATION_V43.entries) {
+      assert.equal(m.newSha256V43, LOCKED_V43.entries[m.articleId]?.sha256, `v43 migration new hash mismatch for ${m.articleId}`);
+      assert.notEqual(m.oldSha256V42, m.newSha256V43, `Expected hash change for ${m.articleId}`);
+      if (m.wasLockedInV41) {
+        assert.equal(m.oldSha256V42, LOCKED_V41.entries[m.articleId]?.sha256, `v43 old hash must equal v41 lock for ${m.articleId}`);
+      }
+    }
+
+    // Phase 43 baseline check: ONLY the 9 authorized Phase 44 canonical edits differ
+    const resV43 = verifyLockedEntries(LOCKED_V43, ARTICLE_BY_ID, SAMPLE_ARTICLES);
+    assert.deepEqual(resV43.missing, []);
+    assert.deepEqual(resV43.metaMismatches, []);
+    assert.deepEqual(filterAuthorizedV44(resV43.hashMismatches), []);
+    assert.equal(resV43.hashMismatches.length, 9);
+
+    // Phase 44 baseline seal: ALL 332 published articles match exactly
+    assert.equal(Object.keys(LOCKED_V44.entries).length, 332);
+    assert.equal(REVIEW_V44.totalReviewed, 40);
+    assert.equal(REVIEW_V44.canonicalContentChangedCount, 9);
+    assert.equal(REVIEW_V44.badgeOnlyChangedCount, 12);
+    assert.equal(REVIEW_V44.unchangedCount, 19);
+    assert.equal(REVIEW_V44.untouchedNonTargetPublishedCount, 292);
+    assert.equal(REVIEW_V44.untouchedPlannedCount, 135);
+
+    const resV44 = verifyLockedEntries(LOCKED_V44, ARTICLE_BY_ID, SAMPLE_ARTICLES);
+    assert.deepEqual(resV44.missing, []);
+    assert.deepEqual(resV44.metaMismatches, []);
+    assert.deepEqual(resV44.hashMismatches, []);
+
+    // Tamper test across v44 zones
+    for (const targetId of [
+      'M01.B01.C01.S01.A01',
+      'M05.B06.C01.S01.A05',
+      'M06.B01.C01.S01.A01',
+      'M08.B01.C01.S01.A05',
+    ]) {
       const tampered = {
         ...SAMPLE_ARTICLES,
         [targetId]: {
@@ -1007,12 +1187,12 @@ describe('F. Locked Content Protection (v29–v40 preserved untouched + authoriz
           ),
         },
       };
-      const tamperRes = verifyLockedEntries(LOCKED_V41, ARTICLE_BY_ID, tampered);
+      const tamperRes = verifyLockedEntries(LOCKED_V44, ARTICLE_BY_ID, tampered);
       assert.deepEqual(tamperRes.hashMismatches, [targetId]);
     }
 
-    // Non-false-positive check for excluded volatile/technical metadata on a v41 entry
-    const metaTarget = 'M08.B01.C01.S01.A05';
+    // Non-false-positive check for excluded volatile/technical metadata on a v44 entry
+    const metaTarget = 'M06.B01.C01.S01.A01';
     const metaClonedById = {
       ...ARTICLE_BY_ID,
       [metaTarget]: { ...ARTICLE_BY_ID[metaTarget], updatedAt: '2099-12-30', relatedIds: ['M01.B01.C01.S01.A01'] },
@@ -1021,7 +1201,7 @@ describe('F. Locked Content Protection (v29–v40 preserved untouched + authoriz
       ...SAMPLE_ARTICLES,
       [metaTarget]: { ...SAMPLE_ARTICLES[metaTarget], editorialNoteEn: 'Non-substantive metadata update' },
     };
-    const cleanMetaRes = verifyLockedEntries(LOCKED_V41, metaClonedById, metaClonedSamples);
+    const cleanMetaRes = verifyLockedEntries(LOCKED_V44, metaClonedById, metaClonedSamples);
     assert.deepEqual(cleanMetaRes.missing, []);
     assert.deepEqual(cleanMetaRes.metaMismatches, []);
     assert.deepEqual(cleanMetaRes.hashMismatches, []);
@@ -1250,5 +1430,41 @@ describe('H. Dual-Reader Clinical Safety Banner SSR Parity (ArticleReader & Zahe
       seq.map((s) => countBanners(renderBook(s.vol, s.id, 'ar'))),
       [1, 0, 1]
     );
+  });
+
+  it('renders extracted structured bullets as semantic <li> elements with zero raw • glyphs in BOTH readers (AR & EN)', () => {
+    const bulletCases = [
+      {
+        id: 'M05.B06.C01.S01.A05',
+        secKey: 'urgent_emergency_and_warning_signs',
+        expectedCount: 5,
+      },
+      {
+        id: 'M05.B06.C02.S01.A01',
+        secKey: 'three_layers_of_stigma',
+        expectedCount: 3,
+      },
+    ];
+    for (const c of bulletCases) {
+      const sec = SAMPLE_ARTICLES[c.id].sections.find((s) => s.key === c.secKey)!;
+      for (const lang of ['ar', 'en'] as const) {
+        const bullets = lang === 'ar' ? sec.bulletsAr || [] : sec.bulletsEn || [];
+        assert.equal(bullets.length, c.expectedCount);
+        for (const [readerName, html] of [
+          ['ArticleReader', renderArticle(c.id, lang)],
+          ['ZahedBookReader', renderBook('M05', c.id, lang)],
+        ] as const) {
+          const decoded = decodeEntities(html);
+          assert.ok(!decoded.includes('•'), `${readerName} must NOT contain raw • glyph for ${c.id} (${lang})`);
+          for (const b of bullets) {
+            const escaped = b.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            assert.ok(
+              new RegExp(`<li[^>]*>${escaped}</li>`).test(decoded),
+              `${readerName} missing <li> bullet in ${c.id} (${lang}): ${b.slice(0, 40)}`
+            );
+          }
+        }
+      }
+    }
   });
 });
