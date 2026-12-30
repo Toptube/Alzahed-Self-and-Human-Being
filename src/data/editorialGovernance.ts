@@ -203,22 +203,22 @@ export const DRAFT_REMEDIATION_AUDIT: DraftRemediationRecord = (() => {
     titleAr: 'الصدق',
     volumeId: 'M08',
     bookId: 'M08.B02',
-    currentStatus: 'draft',
-    decision: 'retain_as_draft_until_remediated',
+    currentStatus: art?.publicationStatus === 'published' ? 'published' : 'draft',
+    decision: 'resolved_in_v39_internal_published',
     whyRemainedDraftAr:
-      'أُعيدت معالجة المسودة في المرحلة الخامسة والعشرين (2026-12-26) لمطابقة العنوان «الصدق» مع المتن وتصحيح إسناد الحديث وربط المراجع الستة كلها، غير أن المجلد الثامن (M08.B02) لم يدخل بعد دورة التأليف المنظمة ذات الـ 16 خطوة ولم تُطابَق صفحات REF-T-003/004 ورقيًا، فبقيت بصدق في حالة draft.',
+      'أُغلقت حالة المسودة في المرحلة التاسعة والثلاثين (2026-12-28) بعد إتمام دورة التأليف الـ 16 خطوة والمراجعة الداخلية الثانية وإضافة مرجع محكم موثق برقم معرف رقمي (REF-P-080) ومرجع أخلاقي محكم (REF-P-047) وتوسيع المتن فوق حد المدخل التأسيسي المرن (≥900 كلمة متن صافٍ لكل لغة)، مع الإبقاء الصادق على البنود الورقية والمراجعة البشرية المتخصصة غير مبدوءة.',
     isIncomplete: false,
     defectsAr: [
       '[تمت معالجته في v25] عدم تطابق العنوان مع المتن — أُعيد بناء المقال ليتمركز حول «الصدق» مع حفظ سياق الأخلاق الثمانية عشر.',
       '[تمت معالجته في v25] إسناد حديث «إنما بعثت لأتمم صالح الأخلاق» الخاطئ إلى REF-S-001 — استُبدل بالحديث المتفق عليه للصدق (البخاري 6094، مسلم 2607) مع تنبيه صريح بأن حديث مكارم/صالح الأخلاق في مسند أحمد (8952) والأدب المفرد (273).',
-      '[تمت معالجته في v25] ربط جميع المراجع الستة في refIds باستشهادات فعلية داخل الأقسام (انخفضت المراجع غير المستشهد بها من 3 إلى 0).',
-      '[متبقٍّ] مطابقة أرقام الصفحات الورقية لـ REF-T-003 وREF-T-004، وإضافة سجل مستقل لمسند أحمد/الأدب المفرد عند تأليف M08، والمراجعة البشرية المتخصصة.',
+      '[تمت معالجته في v25 وv39] ربط جميع المراجع الثمانية في refIds باستشهادات فعلية داخل الأقسام (0 مراجع غير مستشهد بها).',
+      '[تمت معالجته في v39] إتمام دورة الـ 16 خطوة الداخلية وإضافة مرجعين محكمين موثقين (REF-P-080 وREF-P-047) واستيفاء معيار المدخل التأسيسي المرن (≥900 كلمة متن صافٍ لكل لغة) دون بدء بقية مقالات M08.B02 المخططة.',
+      '[متبقٍّ] مطابقة أرقام الصفحات الورقية لـ REF-T-003 وREF-T-004، وإضافة سجل مستقل لمسند أحمد/الأدب المفرد عند تأليف بقية M08.B02 مستقبلًا، والمراجعة البشرية المتخصصة.',
     ],
     requiredActionsAr: [
-      'إدخال المدخل في دورة الـ 16 خطوة الرسمية عند بدء تأليف المجلد الثامن (M08.B02).',
       'مطابقة أرقام الصفحات الورقية لطبعتي REF-T-003 (تهذيب الأخلاق) وREF-T-004 (الأخلاق والسير).',
-      'التحقق الحديثي البشري وإضافة مسند أحمد/الأدب المفرد إلى REFERENCES_DB إن استُدعي الحديث العام.',
-      'المراجعة الشرعية والنفسية واللغوية البشرية ثم قرار المالك التحريري قبل أي نشر.',
+      'التحقق الحديثي البشري وإضافة مسند أحمد/الأدب المفرد إلى REFERENCES_DB عند تأليف بقية M08.B02 مستقبلًا.',
+      'المراجعة الشرعية والنفسية واللغوية البشرية ثم قرار المالك التحريري قبل أي نشر عام.',
     ],
     wordCountAr: arWords,
     wordCountEn: enWords,
@@ -242,7 +242,9 @@ export function buildArticleGovernanceRegistry(
     const revisionHistory: ArticleReviewGovernanceRecord['revisionHistory'] = [
       {
         version: internalPassed
-          ? art.bookId === 'M08.B01'
+          ? art.bookId === 'M08.B02'
+            ? '39.0.0'
+            : art.bookId === 'M08.B01'
             ? '36.0.0'
             : art.bookId === 'M07.B05'
             ? '35.0.0'
@@ -268,7 +270,11 @@ export function buildArticleGovernanceRegistry(
             : 'blueprint',
         date: audit?.cycleCompletedAt || sample?.lastRevisedAt || art.createdAt || '2026-12-23',
         reasonAr: internalPassed
-          ? art.bookId === 'M07.B05'
+          ? art.bookId === 'M08.B02'
+            ? 'المرحلة التاسعة والثلاثون: إغلاق المسودة الوحيدة «الصدق» وإتمام دورة الـ 16 خطوة والمراجعة الداخلية الثانية دون بدء بقية مقالات الكتاب.'
+            : art.bookId === 'M08.B01'
+              ? 'إتمام دورة التأليف والمراجعة الداخلية الثانية ضمن المرحلة السادسة والثلاثين (M08.B01).'
+              : art.bookId === 'M07.B05'
             ? 'إتمام دورة التأليف والمراجعة الداخلية الثانية ضمن المرحلة الخامسة والثلاثين (M07.B05) وإغلاق المجلد السابع داخليًا (45/45).'
             : art.bookId === 'M07.B04'
               ? 'إتمام دورة التأليف والمراجعة الداخلية الثانية ضمن المرحلة الرابعة والثلاثين (M07.B04).'
@@ -314,6 +320,18 @@ export function buildArticleGovernanceRegistry(
               changesAr: 'إعادة هيكلة وتوسيع المسودة العربية والإنجليزية وإضافة editorialNote وreviewNote دون ترقية قسرية إلى منشور داخلي.',
               statusBefore: 'draft' as const,
               statusAfter: 'draft' as const,
+            },
+            {
+              version: '39.0.0',
+              date: '2026-12-28',
+              reasonAr:
+                'المرحلة التاسعة والثلاثون: إغلاق المسودة الوحيدة بعد استيفاء دورة الـ 16 خطوة ومعيار المدخل التأسيسي المرن (≥900 كلمة متن صافٍ لكل لغة) وإضافة مرجعين محكمين موثقين رقميًا.',
+              sourceBasisAr: 'REF-Q-001 + REF-S-001 + REF-S-002 + REF-T-003 + REF-T-004 + REF-P-047 + REF-P-080 + REF-I-001',
+              reviewers: [],
+              reviewType: 'editorial' as const,
+              changesAr: 'ترقية داخلية إلى internal_editorial_published مع بقاء المراجعة البشرية المتخصصة not_started وتوثيق البنود الورقية المفتوحة.',
+              statusBefore: 'draft' as const,
+              statusAfter: 'published' as const,
             },
           ]
         : []),
@@ -434,6 +452,7 @@ export function computeLanguageRegistrySummary(
     }
   }
 
+  const openDraftCount = articles.filter((a) => a.status === 'draft').length;
   return LANGUAGES.map((l) => {
     const c = counts[l.code];
     const isContentLang = l.code === 'ar' || l.code === 'en';
@@ -448,7 +467,7 @@ export function computeLanguageRegistrySummary(
       articlesLinguisticallyReviewed: c.lingRev,
       articlesAvailableForPublication: c.availPub,
       statusLabelAr: isContentLang
-        ? `محتوى مؤلَّف (${c.availPub} منشور داخليًا + 1 مسودة) · المراجعة البشرية اللغوية: 0`
+        ? `محتوى مؤلَّف (${c.availPub} منشور داخليًا${openDraftCount > 0 ? ` + ${openDraftCount} مسودة` : ' · 0 مسودات مفتوحة'}) · المراجعة البشرية اللغوية: 0`
         : 'الواجهة مترجمة فقط · المقالات المترجمة: 0 (غير متاحة للنشر بهذه اللغة بعد)',
     };
   });
@@ -469,7 +488,7 @@ export function computeGovernanceStats(articles: ArticleBlueprint[]) {
   const ownerApproved = registry.filter((r) => r.ownerFinalDecision === 'passed').length;
 
   return {
-    governanceVersion: '38.0.0',
+    governanceVersion: '41.0.0',
     totalTrackedEntries: total,
     internalPublished,
     drafts,

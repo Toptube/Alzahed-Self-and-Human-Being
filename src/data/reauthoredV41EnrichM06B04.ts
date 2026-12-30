@@ -1,0 +1,140 @@
+import { ArticleSectionBlock } from '../types/encyclopedia';
+
+export const REAUTHORED_V41_ENRICH_M06_B04: Record<string, ArticleSectionBlock[]> = {
+  'M06.B04.C01.S01.A01': [
+    {
+      key: 'v41_enr_worship_recovery_balance',
+      headingAr: 'العبادة المتدرجة الخالية من التكلف عند ضعف الطاقة النفسية',
+      headingEn: 'Gentle, Unforced Worship During Seasons of Low Energy',
+      bodyAr: `يتعافى القلب بدرجةٍ أعمق حين تُمارس العبادات بوصفها مرفأً للرحمة والسند لا ساحةً لمقارنةٍ قاسيةٍ بالنفس في أوقات القوة. فالمصاب بالاكتئاب أو الإرهاق النفسي قد يعجز مؤقتًا عن النوافل المطولة أو الخشوع التام، لكنه يستطيع الحفاظ على الفرائض الميسرة وأذكار قصيرةٍ صادقةٍ تبقيه متصلًا بربه دون جلدٍ للذات. ومع استعادة التوازن الجسدي والنفسي عبر الراحة والدعم والرعاية المختصة، يعود الاتساع في الطاعة تلقائيًا وبروحٍ أصفى.`,
+      bodyEn: `The heart heals more deeply when worship is experienced as a harbor of mercy rather than a harsh yardstick against stronger seasons. Someone living through depression or emotional exhaustion may temporarily lack stamina for long optional devotions or unbroken focus, yet can hold fast to essential prayers and brief sincere remembrance that preserve connection without self-condemnation. As physical and emotional strength returns through rest, support, and clinical care, devotional spaciousness naturally widens with gentler clarity.`,
+      citationIds: ['REF-I-001', 'REF-P-028'],
+    },
+  ],
+  'M06.B04.C01.S01.A02': [
+    {
+      key: 'v41_enr_hope_patience_daily',
+      headingAr: 'ممارسة الرجاء الواقعي والصبر الفاعل أثناء طول العلاج',
+      headingEn: 'Practicing Realistic Hope and Active Patience During Long Care',
+      bodyAr: `يختلف الرجاء الناضج عن التمني السلبي الذي ينتظر اختفاء الألم بلا جهد؛ إذ يجمع بين الثقة الصادقة بلطف الله وبين التزامٍ عمليٍّ بالخطة العلاجية اليومية، وملاحظة التحسنات الصغيرة في النوم أو الشهية أو القدرة على الحديث. ويساند الصبر الفاعل هذا المسار حين يتقبل المصاب أن الشفاء النفسي يمضي في موجاتٍ متدرجةٍ لا بخطٍ مستقيمٍ سريع، فلا ينهار عند تعثر يومٍ واحدٍ بل يثبت على الاتجاه العام المفضي إلى العافية.`,
+      bodyEn: `Mature hope differs sharply from passive wishfulness expecting pain to vanish without effort. It unites sincere trust in divine kindness with steady practical engagement in daily care and grateful notice of small gains in sleep, appetite, or capacity to speak. Active patience sustains this journey by accepting that emotional healing unfolds in uneven waves rather than a straight sprint, preventing a single rough day from derailing the broader trajectory toward wellness.`,
+      citationIds: ['REF-Q-001', 'REF-P-028'],
+    },
+    {
+      key: 'v41_enr_hope_gratitude_anchor',
+      headingAr: 'تثبيت القلب بالامتنان الهادئ دون إنكار المعاناة',
+      headingEn: 'Quiet Gratitude Anchors Without Denying Pain',
+      bodyAr: `لا يفرض الامتنان الصحي على المتألم أن يتظاهر بالفرح، بل يفتح نافذةً صغيرةً ليرى النعم القائمة بجانب الألم، كوجود شخصٍ يسمع أو أمانٍ في المسكن أو فرصة علاجٍ متاحة. هذا الاتزان البصري يقلص قبضة اليأس ويحمي المعنى الإنساني في أيام الابتلاء.`,
+      bodyEn: `Healthy gratitude never pressures a sufferer to fake cheerfulness; it opens a modest window noticing enduring mercies beside the ache—a listening friend, safe shelter, or accessible care. That balanced vision loosens despair's grip and shields meaning through hard seasons.`,
+      citationIds: ['REF-S-001', 'REF-S-002'],
+    },
+  ],
+  'M06.B04.C01.S01.A03': [
+    {
+      key: 'v41_enr_social_support_forms',
+      headingAr: 'صور الدعم الاجتماعي الفعّال مقابل المواساة المؤذية',
+      headingEn: 'Effective Social Support Versus Unhelpful Comforting',
+      bodyAr: `لا يقتصر الدعم الاجتماعي النافع على الكلمات الرقيقة؛ بل تتنوع أشكاله العملية بين الحضور الصامت الحنون، والمساعدة في مهمةٍ يوميةٍ ثقيلةٍ كالطعام أو المرافقة للموعد الطبي، وإرسال رسالة اطمئنانٍ لا تطلب ردًا فوريًا. في المقابل، تزيد بعض العبارات العفوية من ثقل المعاناة حين تحمل لومًا خفيًا أو تقليلًا من الألم أو مقارناتٍ سريعةٍ بتجارب آخرين. فالداعم الحكيم يسأل بصدق: كيف أكون عونًا لك اليوم؟ ويحترم الجواب وحدود طاقة المصاب.`,
+      bodyEn: `Nourishing social support goes far beyond gentle slogans; it blends calm unhurried presence, tangible help with heavy chores such as meals or clinic rides, and check-in messages expecting no immediate reply. By contrast, well-meant remarks can deepen weight when laced with hidden blame, minimization, or hasty comparisons to others' trials. A wise ally asks simply how to be useful today and honors both the answer and the sufferer's current energy limit.`,
+      citationIds: ['REF-P-020', 'REF-P-028'],
+    },
+    {
+      key: 'v41_enr_social_support_circles',
+      headingAr: 'توسيع شبكة السند وتفادي إرهاق شخص واحد',
+      headingEn: 'Widening the Care Circle to Prevent Caregiver Burnout',
+      bodyAr: `عندما يستند المتعافي إلى دائرةٍ متوازنةٍ تشمل الأسرة وأصدقاء أوفياء ومختصًا ومجتمعًا داعمًا، تقل الضغوط المتراكمة على مقدم رعايةٍ واحدٍ ويزداد احتمال استدامة العطاء. ومن الرحمة أن يحصل المرافق الأسري نفسه على راحةٍ ودعمٍ يعينانه على البقاء ثابتًا.`,
+      bodyEn: `When recovery leans on a balanced circle combining family, loyal friends, clinicians, and community ties, strain no longer crushes a single caregiver and generosity stays sustainable. Ensuring caregivers receive rest and support themselves is an act of shared mercy.`,
+      citationIds: ['REF-Q-001', 'REF-S-001'],
+    },
+  ],
+  'M06.B04.C01.S01.A04': [
+    {
+      key: 'v41_enr_psychotherapy_process',
+      headingAr: 'ما الذي يحدث داخل جلسات العلاج النفسي المتخصص؟',
+      headingEn: 'What Actually Happens Inside Specialized Psychotherapy',
+      bodyAr: `تبدد المعرفة الدقيقة رهبة الدخول إلى العيادة النفسية؛ فالعلاج المتخصص ليس نصائح جاهزةً ولا تسلطًا على قناعات المريض، بل حوارٌ علميٌّ منظمٌ يبدأ بتقييم التاريخ النفسي والحياتي والأهداف المرغوبة، ثم اختيار منهجٍ مثبتٍ يناسب طبيعة المشكلة مثل العلاج المعرفي السلوكي أو علاجات الصدمات أو التنظيم العاطفي. ويتدرب المراجع بين الجلسات على مهاراتٍ واقعيةٍ تقاس نتائجها بتحسن الأداء اليومي وانخفاض حدة الأعراض.`,
+      bodyEn: `Clear knowledge eases apprehension about entering a therapy room. Specialized psychotherapy is neither casual advice nor pressure against personal beliefs; it is structured, evidence-informed work opening with thorough history and shared goals, followed by an appropriate validated approach such as cognitive behavioral, trauma-focused, or emotion-regulation therapy. Between sessions, clients practice tangible skills measured by eased symptoms and steadier daily functioning.`,
+      citationIds: ['REF-P-021', 'REF-P-024'],
+    },
+    {
+      key: 'v41_enr_psychotherapy_fit',
+      headingAr: 'أهمية التوافق العلاجي وحق المراجع في التقييم',
+      headingEn: 'Therapeutic Fit and the Client Right to Review Progress',
+      bodyAr: `يمثل الشعور بالأمان والاحترام وفهم المعالج لقيم المراجع الثقافية والدينية حجر أساسٍ لنجاح الجلسات. وإذا لم يلاحظ المراجع وضوحًا في الخطة أو ارتياحًا مهنيًا بعد عدة لقاءات، فإن من حقه الكامل طرح ذلك بصراحةٍ أو الانتقال إلى مختصٍ آخر أكثر ملاءمة.`,
+      bodyEn: `Feeling safe, respected, and culturally and spiritually understood forms a cornerstone of clinical progress. If goals feel murky or comfort remains absent after several meetings, clients hold full right to raise the concern candidly or seek a better-fitting specialist.`,
+      citationIds: ['REF-P-006', 'REF-I-001'],
+    },
+  ],
+  'M06.B04.C01.S01.A05': [
+    {
+      key: 'v41_enr_psychiatry_assessment',
+      headingAr: 'تكامل التقييم الطبي النفسي مع الفحوص العضوية والعلاج الكلامي',
+      headingEn: 'Integrating Psychiatric Assessment With Physical Exams and Talk Therapy',
+      bodyAr: `يتفرد الطب النفسي بالقدرة على رؤية التفاعل الدقيق بين وظائف الدماغ والأعضاء الجسدية وبين التجربة الشعورية والسلوكية للإنسان. ولذلك يبدأ الطبيب المتقن باستبعاد الأسباب العضوية المحتملة — كاضطراب الغدة الدرقية أو نقص الفيتامينات أو آثار أدويةٍ أخرى — ثم يبني خطةً متوازنةً قد تجمع بين العلاج الدوائي عند اللزوم والعلاج النفسي وتعديل نمط الحياة. هذا الشمول الطبي ينفي الوصم ويؤكد أن الصحة النفسية جزءٌ أصيلٌ من عافية الجسد كله.`,
+      bodyEn: `Psychiatry uniquely attends to the intricate interplay between brain and body physiology and lived emotional or behavioral distress. A conscientious psychiatrist first screens for medical contributors—such as thyroid shifts, nutritional deficiencies, or side effects of unrelated prescriptions—before building a balanced plan uniting medication when indicated, psychotherapy, and lifestyle repair. This holistic rigor dismantles stigma and affirms mental health as an integral strand of bodily wellbeing.`,
+      citationIds: ['REF-P-001', 'REF-P-002'],
+    },
+    {
+      key: 'v41_enr_psychiatry_stigma',
+      headingAr: 'تصحيح المخاوف الشائعة حول مراجعة الطبيب النفسي',
+      headingEn: 'Correcting Common Fears About Seeing a Psychiatrist',
+      bodyAr: `لا تعني زيارة الطبيب النفسي ضعف الإيمان ولا فقدان العقل ولا الحتمية الدائمة للدواء؛ فكثيرٌ من الحالات تُقيّم وتُطمأن وتُوجَّه إلى علاجٍ غير دوائيٍّ أو دعمٍ قصير المدى. وطلب الرعاية الطبية المبكرة يوفر على الإنسان شهورًا أو سنواتٍ من المعاناة الصامتة ويحمي أسرته وعمله.`,
+      bodyEn: `Consulting a psychiatrist signals neither weak faith, loss of sanity, nor a lifelong sentence to prescriptions; many evaluations offer reassurance and non-medication care or brief targeted support. Seeking timely medical insight spares months or years of silent distress and safeguards family and work.`,
+      citationIds: ['REF-E-003', 'REF-T-002'],
+    },
+  ],
+  'M06.B04.C01.S01.A06': [
+    {
+      key: 'v41_enr_medication_safety',
+      headingAr: 'أصول المتابعة الدوائية الآمنة وخطر التوقف المفاجئ',
+      headingEn: 'Safe Medication Follow-Up and Risks of Abrupt Stopping',
+      bodyAr: `يتحقق أقصى أمانٍ ومنفعةٍ من الأدوية النفسية حين يُؤخذ الدواء بانتظامٍ وفق الجرعة الموصوفة، ومع علم المريض بالوقت المتوقع لظهور الأثر العلاجي وبأكثر الأعراض الجانبية احتمالًا. كما يمثل التواصل المستمر مع الطبيب لإجراء التعديلات المتدرجة ضمانةً حاسمةً ضد التوقف المفاجئ الذي قد يسبب أعراض انسحابٍ مزعجةً أو عودةً سريعةً للأزمة. وبالمقابل يساعد تسجيل الملاحظات اليومية عن النوم والطاقة والمزاج في جعل موعد المراجعة أكثر دقةً وثمرة.`,
+      bodyEn: `Psychiatric medications deliver maximal benefit and safety when taken consistently as prescribed alongside clear knowledge of expected onset and common side effects. Ongoing communication with the prescribing physician ensures any change occurs gradually, avoiding abrupt discontinuation that can trigger uncomfortable withdrawal symptoms or sudden relapse. Keeping brief notes on sleep, energy, and mood helps make follow-up visits far sharper and more productive.`,
+      citationIds: ['REF-P-001', 'REF-P-002'],
+    },
+    {
+      key: 'v41_enr_medication_ethics',
+      headingAr: 'التوافق بين التداوي المشروع والاطمئنان القلبي',
+      headingEn: 'Harmony Between Lawful Medication and Spiritual Peace',
+      bodyAr: `إن استعمال الدواء الموثق لضبط كيمياء الدماغ المتعبة يدخل في صميم التداوي المشروع والأخذ بالأسباب كما أمر الشرع الحكيم. ولا يتعارض ذلك أبدًا مع الدعاء والذكر والتوكل، بل يجتمع الاثنان في رحلة عافيةٍ متزنةٍ تحفظ كرامة العبد واستقرار حياته.`,
+      bodyEn: `Using verified medication to restore strained brain chemistry stands squarely within lawful medical care and responsible stewardship of causes. It never competes with prayer, remembrance, or trust in God; together they sustain balanced recovery that protects dignity and daily stability.`,
+      citationIds: ['REF-I-001', 'REF-T-009'],
+    },
+  ],
+  'M06.B04.C01.S01.A07': [
+    {
+      key: 'v41_enr_referral_signs',
+      headingAr: 'قائمة مؤشرات الحسم التي توجب الإحالة الفورية للمختص',
+      headingEn: 'Clear Warning Signs Calling for Immediate Specialist Referral',
+      bodyAr: `تتحول الإحالة إلى واجبٍ أخلاقيٍّ لا يحتمل التأجيل حين تظهر علاماتٌ واضحةٌ تتجاوز حدود الدعم العادي، ومن أبرزها الحديث عن تمني الموت أو التخطيط لإيذاء النفس أو الآخرين، والانقطاع الحاد عن الواقع بالهلاوس أو الضلالات، وتوقف النوم والأكل أيامًا متواصلة، وتدهور العمل أو الدراسة أو الرعاية الأسرية لفترةٍ ممتدة، أو الاعتماد القهري على مواد أو سلوكياتٍ ضارة. وتمثل الإحالة الهادئة الصريحة بالاسم والمعلومة الموثوقة عملًا إنقاذيًا يحمي الأرواح.`,
+      bodyEn: `Referral becomes an urgent moral duty whenever unmistakable signals cross beyond ordinary support: speaking of wanting to die or planning harm to self or others, sharp loss of contact with reality through hallucinations or delusions, days without sleep or nourishment, sustained collapse in work, study, or caregiving, or compulsive reliance on harmful substances or behaviors. Making a calm, direct referral with clear contact details is a lifesaving act.`,
+      citationIds: ['REF-I-001', 'REF-E-003'],
+    },
+    {
+      key: 'v41_enr_referral_warm_handoff',
+      headingAr: 'آداب الإحالة الدافئة التي تقلل تردد المراجع',
+      headingEn: 'Warm Handoff Etiquette That Eases Hesitation',
+      bodyAr: `كلما قدّم الداعم الإحالة بنبرةٍ مطمئنةٍ تؤكد أن طلب المساعدة علامةُ وعيٍ لا هزيمة، ورافق المراجع في الخطوة الأولى أو ساعده في حجز الموعد بإذنه، ارتفعت فرصة استجابة الإنسان للعلاج وانحسرت مشاعر الخوف والعزلة.`,
+      bodyEn: `Whenever an ally introduces a referral warmly—framing help-seeking as wisdom rather than defeat—and assists with booking or accompanying to the first step with consent, follow-through rises dramatically and fear or isolation recedes.`,
+      citationIds: ['REF-P-021', 'REF-P-008'],
+    },
+  ],
+  'M06.B04.C01.S01.A08': [
+    {
+      key: 'v41_enr_non_specialist_boundaries',
+      headingAr: 'المساحة النافعة للداعم غير المتخصص والخط الذي لا يتجاوزه',
+      headingEn: 'The Valuable Lane of Non-Specialist Support and Its Hard Line',
+      bodyAr: `يمتلك الصديق المخلص والإمام الواعي والمعلم الرحيم مساحةً إنسانيةً ثمينةً تقوم على الإنصات الدافئ، وتخفيف الشعور بالوحدة، وتقديم المعونة العملية اليومية، والتذكير اللطيف بالأمل، ومدّ الجسر نحو العيادة المختصة. وتظل هذه المساحة نعمةً كبيرةً ما دامت تقف بأمانةٍ عند خطٍ فاصلٍ واضح: فلا تشخّص مرضًا، ولا توقف دواءً أو تعدل جرعته، ولا تقدم وعودًا قاطعةً بالشفاء، ولا تستعمل الضغط العاطفي أو الترهيب الديني لإبقاء المتألم تحت وصايةٍ غير مؤهلة.`,
+      bodyEn: `A faithful friend, conscientious imam, or caring teacher occupies a precious human lane grounded in warm listening, easing loneliness, offering practical help, gently reflecting hope, and bridging toward licensed care. That lane stays a blessing so long as it honors a crisp boundary: never diagnosing illness, never stopping or altering medication, never promising guaranteed cures, and never using emotional pressure or spiritual fear to keep a sufferer under unqualified control.`,
+      citationIds: ['REF-I-001', 'REF-P-006'],
+    },
+    {
+      key: 'v41_enr_non_specialist_humility',
+      headingAr: 'التواضع المعرفي بوصفه أعلى صور الأمانة العلمية',
+      headingEn: 'Epistemic Humility as the Highest Mark of Fidelity',
+      bodyAr: `تتجلى قوة المربي أو المصلح في قدرته على قول عبارة: هذا يحتاج إلى طبيبٍ أو معالجٍ مختص، دون شعورٍ بالنقص أو فقدان المكانة. فالتواضع أمام حدود العلم يحمي أرواح الناس ويعمق احترام المجتمع لأهل التزكية والإصلاح معًا.`,
+      bodyEn: `True strength in any mentor or community guide shows in saying plainly that a situation needs a physician or licensed therapist without feeling diminished. Humility before the limits of expertise protects human lives and deepens community respect for spiritual and pastoral guides alike.`,
+      citationIds: ['REF-T-007', 'REF-T-009'],
+    },
+  ],
+};

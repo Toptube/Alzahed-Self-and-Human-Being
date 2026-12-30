@@ -373,6 +373,28 @@ export interface FullArticleContent {
   misconceptionsAr: string[];
   misconceptionsEn: string[];
   refIds: string[];
+  qualityProfileV39?: {
+    encyclopedicType: 'foundational' | 'major' | 'subtopic' | 'focused' | 'intro_definition';
+    importanceAr: string;
+    importanceEn: string;
+    scopeAr: string;
+    scopeEn: string;
+    targetMinWords: number;
+    targetMaxWords: number | null;
+    sizeRationaleAr: string;
+    sizeRationaleEn: string;
+  };
+  contentByLang?: Partial<
+    Record<
+      LanguageCode,
+      {
+        status: 'original_reference' | 'independent_authored' | 'translation_draft' | 'reviewed';
+        humanReviewed: boolean;
+        sourceAnchorLang?: 'ar';
+        sectionsRef?: string;
+      }
+    >
+  >;
 }
 
 export interface InternalPublicationAudit {
@@ -838,7 +860,7 @@ export interface DraftRemediationRecord {
   volumeId: string;
   bookId: string;
   currentStatus: EditorialStatus;
-  decision: 'retain_as_draft_until_remediated';
+  decision: 'retain_as_draft_until_remediated' | 'resolved_in_v39_internal_published';
   whyRemainedDraftAr: string;
   isIncomplete: boolean;
   defectsAr: string[];

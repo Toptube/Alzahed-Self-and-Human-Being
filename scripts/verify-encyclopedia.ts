@@ -57,6 +57,13 @@ const BASELINE_V37_PATH = 'scripts/locked-baseline-v37.json';
 const MIGRATION_V37_PATH = 'scripts/reauthor-migration-v37.json';
 const BASELINE_V38_PATH = 'scripts/locked-baseline-v38.json';
 const MIGRATION_V38_PATH = 'scripts/reauthor-migration-v38.json';
+const BASELINE_V39_PATH = 'scripts/locked-baseline-v39.json';
+const MIGRATION_V39_PATH = 'scripts/reauthor-migration-v39.json';
+const BASELINE_V40_PATH = 'scripts/locked-baseline-v40.json';
+const MIGRATION_V40_PATH = 'scripts/reauthor-migration-v40.json';
+const BASELINE_V41_PATH = 'scripts/locked-baseline-v41.json';
+const MIGRATION_V41_PATH = 'scripts/reauthor-migration-v41.json';
+const AUTHORIZED_V39_DRAFT_MIGRATION = 'M08.B02.C01.S01.A01';
 
 const LOCKED_V29: LockedBaselineFile = JSON.parse(fs.readFileSync(BASELINE_V29_PATH, 'utf8'));
 const LOCKED_V31: LockedBaselineFile = JSON.parse(fs.readFileSync(BASELINE_V31_PATH, 'utf8'));
@@ -69,6 +76,37 @@ const LOCKED_V37: LockedBaselineFile = JSON.parse(fs.readFileSync(BASELINE_V37_P
 const MIGRATION_V37: { totalMigrated: number; lockedV36OverlapCount: number; entries: Array<{ articleId: string; oldSha256V36: string; newSha256V37: string }> } = JSON.parse(fs.readFileSync(MIGRATION_V37_PATH, 'utf8'));
 const LOCKED_V38: LockedBaselineFile = JSON.parse(fs.readFileSync(BASELINE_V38_PATH, 'utf8'));
 const MIGRATION_V38: { totalMigrated: number; lockedV37OverlapCount: number; entries: Array<{ articleId: string; oldSha256V37: string; newSha256V38: string }> } = JSON.parse(fs.readFileSync(MIGRATION_V38_PATH, 'utf8'));
+const LOCKED_V39: LockedBaselineFile = JSON.parse(fs.readFileSync(BASELINE_V39_PATH, 'utf8'));
+const MIGRATION_V39: {
+  totalMigrated: number;
+  untouchedV38PublishedCount: number;
+  unexpectedLockedOverlapCount: number;
+  authorizedDraftMigrationIds: string[];
+  entries: Array<{ articleId: string; oldSha256V38: string; newSha256V39: string; targetMinWords: number; encyclopedicType: string }>;
+} = JSON.parse(fs.readFileSync(MIGRATION_V39_PATH, 'utf8'));
+const LOCKED_V40: LockedBaselineFile = JSON.parse(fs.readFileSync(BASELINE_V40_PATH, 'utf8'));
+const MIGRATION_V40: {
+  totalMigrated: number;
+  untouchedV39PublishedCount: number;
+  unexpectedLockedOverlapCount: number;
+  entries: Array<{ articleId: string; oldSha256V39: string; newSha256V40: string; targetMinWords: number; encyclopedicType: string }>;
+} = JSON.parse(fs.readFileSync(MIGRATION_V40_PATH, 'utf8'));
+const LOCKED_V41: LockedBaselineFile = JSON.parse(fs.readFileSync(BASELINE_V41_PATH, 'utf8'));
+const MIGRATION_V41: {
+  totalMigrated: number;
+  untouchedV40PublishedCount: number;
+  unexpectedLockedOverlapCount: number;
+  entries: Array<{
+    articleId: string;
+    oldSha256V40: string;
+    newSha256V41: string;
+    targetMinWords: number;
+    targetMaxWords: number;
+    encyclopedicType: string;
+  }>;
+} = JSON.parse(fs.readFileSync(MIGRATION_V41_PATH, 'utf8'));
+const AUTHORIZED_V41_MIGRATION_SET = new Set(MIGRATION_V41.entries.map((e) => e.articleId));
+const filterAuthorizedV41 = (ids: string[]) => ids.filter((id) => !AUTHORIZED_V41_MIGRATION_SET.has(id));
 
 function findDuplicates(values: string[]): string[] {
   const seen = new Set<string>();
@@ -167,17 +205,19 @@ describe('A. Structural Integrity & Unique Identifiers', () => {
     assert.equal(m08b01.filter((a) => a.status === 'draft').length, 0);
     assert.equal(m08b01.filter((a) => a.status === 'planned').length, 0);
 
-    assert.equal(ARTICLE_BY_ID['M08.B02.C01.S01.A01']?.status, 'draft');
+    // Phase 39 scope guard: sole draft M08.B02.C01.S01.A01 promoted to internal_editorial_published;
+    // all remaining 135 planned entries across M08.B02–M10 remain strictly untouched & planned.
+    assert.equal(ARTICLE_BY_ID['M08.B02.C01.S01.A01']?.status, 'published');
 
     const untouchedTail = ALL_ARTICLES.filter(
       (a) => (a.volumeId === 'M08' && a.bookId !== 'M08.B01') || a.volumeId === 'M09' || a.volumeId === 'M10'
     );
-    assert.equal(untouchedTail.filter((a) => a.status === 'published').length, 0);
-    assert.equal(untouchedTail.filter((a) => a.status === 'draft').length, 1);
+    assert.equal(untouchedTail.filter((a) => a.status === 'published').length, 1);
+    assert.equal(untouchedTail.filter((a) => a.status === 'draft').length, 0);
     assert.equal(untouchedTail.filter((a) => a.status === 'planned').length, 135);
   });
 
-  it('tracks exact Phase 38 delta above untouched v29–v37 baselines (57 Batch 2A re-authored only: +0 articles, +28332 AR, +30953 EN)', () => {
+  it('tracks exact Phase 41 delta above untouched v29–v40 baselines (87 Batch 2D M04.B03/M06/M07/M08.B01: +37234 AR, +37292 EN)', () => {
     assert.ok(
       LOCKED_V29.v29Totals &&
         LOCKED_V31.totals &&
@@ -186,15 +226,21 @@ describe('A. Structural Integrity & Unique Identifiers', () => {
         LOCKED_V34.totals &&
         LOCKED_V35.totals &&
         LOCKED_V36.totals &&
-        LOCKED_V37.totals
+        LOCKED_V37.totals &&
+        LOCKED_V38.totals &&
+        LOCKED_V39.totals &&
+        LOCKED_V40.totals
     );
-    assert.equal(ENCYCLOPEDIA_STATS.articles, LOCKED_V37.totals.articles);
-    assert.equal(ENCYCLOPEDIA_STATS.published, LOCKED_V37.totals.published);
-    assert.equal(ENCYCLOPEDIA_STATS.drafted, LOCKED_V37.totals.drafted);
-    assert.equal(ENCYCLOPEDIA_STATS.blueprintOnly, LOCKED_V37.totals.blueprintOnly);
-    assert.equal(ENCYCLOPEDIA_STATS.totalWordsAr, LOCKED_V37.totals.totalWordsAr + 28332);
-    assert.equal(ENCYCLOPEDIA_STATS.totalWordsEn, LOCKED_V37.totals.totalWordsEn + 30953);
-    assert.equal(ENCYCLOPEDIA_STATS.published, LOCKED_V29.v29Totals.published + 55);
+    assert.equal(ENCYCLOPEDIA_STATS.articles, LOCKED_V40.totals.articles);
+    assert.equal(ENCYCLOPEDIA_STATS.published, LOCKED_V40.totals.published);
+    assert.equal(ENCYCLOPEDIA_STATS.drafted, 0);
+    assert.equal(ENCYCLOPEDIA_STATS.blueprintOnly, LOCKED_V40.totals.blueprintOnly);
+    assert.equal(ENCYCLOPEDIA_STATS.totalWordsAr, LOCKED_V40.totals.totalWordsAr + 37234);
+    assert.equal(ENCYCLOPEDIA_STATS.totalWordsEn, LOCKED_V40.totals.totalWordsEn + 37292);
+    assert.equal(ENCYCLOPEDIA_STATS.references, LOCKED_V40.totals.references);
+    assert.equal(ENCYCLOPEDIA_STATS.verifiedReferences, LOCKED_V40.totals.verifiedReferences);
+    assert.equal(ENCYCLOPEDIA_STATS.partiallyVerifiedReferences, LOCKED_V40.totals.partiallyVerifiedReferences);
+    assert.equal(ENCYCLOPEDIA_STATS.published, LOCKED_V29.v29Totals.published + 56);
   });
 });
 
@@ -249,24 +295,30 @@ describe('B. References, Citations & Linked Works Integrity', () => {
     for (const rid of ['REF-T-001', 'REF-T-004', 'REF-T-016']) {
       assert.ok(a08Cited.has(rid), `Missing repaired link ${rid} in M01.B04.C01.S01.A08`);
     }
-    // Only 2 documented open legacy uncited refs remain outside Batch 1 & Batch 2A
+    // Phase 40 Batch 2C closed the final 2 legacy uncited refIds (M04.B01.C01.S01.A07 REF-T-009 & REF-T-014)
+    const a07Cited = new Set(SAMPLE_ARTICLES['M04.B01.C01.S01.A07']?.sections.flatMap((s) => s.citationIds || []) || []);
+    assert.ok(a07Cited.has('REF-T-009'), 'Missing repaired link REF-T-009 in M04.B01.C01.S01.A07');
+    assert.ok(a07Cited.has('REF-T-014'), 'Missing repaired link REF-T-014 in M04.B01.C01.S01.A07');
     assert.deepEqual(
-      remaining.sort(),
-      ['M04.B01.C01.S01.A07:REF-T-009', 'M04.B01.C01.S01.A07:REF-T-014'],
-      `Expected exactly 2 documented open legacy refs, found ${remaining.length}: ${remaining.join(', ')}`
+      remaining,
+      [],
+      `Expected 0 legacy uncited refIds across entire encyclopedia, found ${remaining.length}: ${remaining.join(', ')}`
     );
   });
 
-  it('only adds verified peer-reviewed references (+2 P31, +2 P32, +3 P33, +4 P34, +5 P35, +5 P36, +16 P37, +14 P38) and never inflates partially_verified records', () => {
+  it('only adds verified peer-reviewed references (+12 P40 over v39 -> 133 total: 97 verified, 36 partially_verified) and never inflates partially_verified records', () => {
     const verified = REFERENCES_DB.filter((r) => r.verificationStatus === 'verified').length;
     const partial = REFERENCES_DB.filter((r) => r.verificationStatus === 'partially_verified').length;
     const catalog = REFERENCES_DB.filter((r) => Boolean(r.catalogUrl)).length;
 
-    assert.ok(LOCKED_V29.v29Totals && LOCKED_V36.totals);
-    assert.equal(REFERENCES_DB.length, LOCKED_V36.totals.references + 30);
-    assert.equal(verified, LOCKED_V36.totals.verifiedReferences + 30);
-    assert.equal(partial, LOCKED_V36.totals.partiallyVerifiedReferences);
+    assert.ok(LOCKED_V29.v29Totals && LOCKED_V36.totals && LOCKED_V38.totals && LOCKED_V39.totals);
+    assert.equal(REFERENCES_DB.length, LOCKED_V39.totals.references + 12);
+    assert.equal(REFERENCES_DB.length, 133);
+    assert.equal(verified, LOCKED_V39.totals.verifiedReferences + 12);
+    assert.equal(verified, 97);
+    assert.equal(partial, LOCKED_V39.totals.partiallyVerifiedReferences);
     assert.equal(partial, LOCKED_V29.v29Totals.partiallyVerifiedReferences);
+    assert.equal(partial, 36);
     assert.equal(catalog, 6);
   });
 });
@@ -526,6 +578,165 @@ describe('D. Language Boundaries & Anti-Misrepresentation', () => {
     assert.equal(enShort.length, 0, `Expected 0 published EN <120 entries, found: ${enShort.map((x) => x.id).join(', ')}`);
   });
 
+  it('keeps all 25 Phase 39 entries compliant with flexible tier minimums, script-pure, verified peer-cited, clears M01 & M02 of EN 120-299, and resolves sole draft M08.B02.C01.S01.A01', () => {
+    const RAW_ID_RE = /\b(?:M\d{2}\.[A-Z]\d{2}(?:\.[A-Z]\d{2})*|REF-[A-Z]+-\d{3}|WRK-\d{3}|SCH-\d{3})\b/;
+    const refMap = new Map(REFERENCES_DB.map((r) => [r.id, r]));
+    assert.equal(MIGRATION_V39.totalMigrated, 25);
+    assert.equal(MIGRATION_V39.untouchedV38PublishedCount, 190);
+    assert.equal(MIGRATION_V39.unexpectedLockedOverlapCount, 0);
+    assert.deepEqual(MIGRATION_V39.authorizedDraftMigrationIds, [AUTHORIZED_V39_DRAFT_MIGRATION]);
+
+    const issues: string[] = [];
+    for (const m of MIGRATION_V39.entries) {
+      const s = SAMPLE_ARTICLES[m.articleId];
+      if (!s) {
+        issues.push(`${m.articleId}:missing`);
+        continue;
+      }
+      const arNoB = countSectionBodyWords(s, 'Ar', false);
+      const enNoB = countSectionBodyWords(s, 'En', false);
+      if (arNoB < m.targetMinWords) issues.push(`${m.articleId}:ar:${arNoB}<${m.targetMinWords}`);
+      if (enNoB < m.targetMinWords) issues.push(`${m.articleId}:en:${enNoB}<${m.targetMinWords}`);
+      if (!s.qualityProfileV39) issues.push(`${m.articleId}:missing-qualityProfileV39`);
+      const hasVP = s.refIds.some((rid) => {
+        const r = refMap.get(rid);
+        return Boolean(r && r.sourceClass === 'P' && r.verificationStatus === 'verified');
+      });
+      if (!hasVP) issues.push(`${m.articleId}:no-verified-peer-ref`);
+      const cited = new Set<string>();
+      for (const sec of s.sections) {
+        const ar = [sec.headingAr, sec.bodyAr, ...(sec.bulletsAr || [])].join(' ');
+        const en = [sec.headingEn, sec.bodyEn, ...(sec.bulletsEn || [])].join(' ');
+        if (/[A-Za-z\u4E00-\u9FFF<>]/.test(ar)) issues.push(`${m.articleId}:${sec.key}:bad-ar`);
+        if (/[\u0600-\u06FF\u4E00-\u9FFF<>]/.test(en)) issues.push(`${m.articleId}:${sec.key}:bad-en`);
+        if (RAW_ID_RE.test(`${ar} ${en}`)) issues.push(`${m.articleId}:${sec.key}:raw-id`);
+        for (const c of sec.citationIds || []) cited.add(c);
+      }
+      for (const r of s.refIds) if (!cited.has(r)) issues.push(`${m.articleId}:uncited:${r}`);
+      for (const c of cited) if (!s.refIds.includes(c)) issues.push(`${m.articleId}:unlisted:${c}`);
+    }
+    assert.deepEqual(issues, [], `Phase 39 flexible tier issues: ${issues.join(', ')}`);
+
+    // Volumes I & II (M01 & M02) must have ZERO remaining EN bodyNoBullets 120-299 entries
+    const m01m02Short = ALL_ARTICLES.filter(
+      (a) =>
+        (a.volumeId === 'M01' || a.volumeId === 'M02') &&
+        a.status === 'published' &&
+        countSectionBodyWords(SAMPLE_ARTICLES[a.id], 'En', false) < 300
+    );
+    assert.equal(m01m02Short.length, 0, `Expected 0 M01/M02 EN <300 entries, found: ${m01m02Short.map((x) => x.id).join(', ')}`);
+
+    // Draft resolution check: M08.B02.C01.S01.A01 cites REF-P-080 & preserves knightly ethics overview
+    const d = SAMPLE_ARTICLES[AUTHORIZED_V39_DRAFT_MIGRATION];
+    assert.ok(d && d.publicationStatus === 'published');
+    assert.ok(d.refIds.includes('REF-P-080') && d.refIds.includes('REF-P-047'));
+    assert.ok(d.sections.some((sec) => sec.key === 'knight_context'));
+  });
+
+  it('keeps all 89 Phase 40 Batch 2C entries (M03:30, M04:39, M05:20) compliant with flexible tier minimums, script-pure, verified peer-cited, and clears M01-M05 of unlocked EN 120-299', () => {
+    const RAW_ID_RE = /\b(?:M\d{2}\.[A-Z]\d{2}(?:\.[A-Z]\d{2})*|REF-[A-Z]+-\d{3}|WRK-\d{3}|SCH-\d{3})\b/;
+    const refMap = new Map(REFERENCES_DB.map((r) => [r.id, r]));
+    assert.equal(MIGRATION_V40.totalMigrated, 89);
+    assert.equal(MIGRATION_V40.untouchedV39PublishedCount, 215);
+    assert.equal(MIGRATION_V40.unexpectedLockedOverlapCount, 0);
+
+    const issues: string[] = [];
+    for (const m of MIGRATION_V40.entries) {
+      const s = SAMPLE_ARTICLES[m.articleId];
+      if (!s) {
+        issues.push(`${m.articleId}:missing`);
+        continue;
+      }
+      const arNoB = countSectionBodyWords(s, 'Ar', false);
+      const enNoB = countSectionBodyWords(s, 'En', false);
+      if (arNoB < m.targetMinWords) issues.push(`${m.articleId}:ar:${arNoB}<${m.targetMinWords}`);
+      if (enNoB < m.targetMinWords) issues.push(`${m.articleId}:en:${enNoB}<${m.targetMinWords}`);
+      if (!s.qualityProfileV39) issues.push(`${m.articleId}:missing-qualityProfileV39`);
+      const hasVP = s.refIds.some((rid) => {
+        const r = refMap.get(rid);
+        return Boolean(r && r.sourceClass === 'P' && r.verificationStatus === 'verified');
+      });
+      if (!hasVP) issues.push(`${m.articleId}:no-verified-peer-ref`);
+      const cited = new Set<string>();
+      for (const sec of s.sections) {
+        const ar = [sec.headingAr, sec.bodyAr, ...(sec.bulletsAr || [])].join(' ');
+        const en = [sec.headingEn, sec.bodyEn, ...(sec.bulletsEn || [])].join(' ');
+        if (/[A-Za-z\u4E00-\u9FFF<>]/.test(ar)) issues.push(`${m.articleId}:${sec.key}:bad-ar`);
+        if (/[\u0600-\u06FF\u4E00-\u9FFF<>]/.test(en)) issues.push(`${m.articleId}:${sec.key}:bad-en`);
+        if (RAW_ID_RE.test(`${ar} ${en}`)) issues.push(`${m.articleId}:${sec.key}:raw-id`);
+        for (const c of sec.citationIds || []) cited.add(c);
+      }
+      for (const r of s.refIds) if (!cited.has(r)) issues.push(`${m.articleId}:uncited:${r}`);
+      for (const c of cited) if (!s.refIds.includes(c)) issues.push(`${m.articleId}:unlisted:${c}`);
+    }
+    assert.deepEqual(issues, [], `Phase 40 flexible tier issues: ${issues.join(', ')}`);
+
+    // Phase 41 Batch 2D cleared ALL 87 remaining historically sealed EN 120-299 entries
+    const unlockedEn120_299 = ALL_ARTICLES.filter(
+      (a) =>
+        a.status === 'published' &&
+        !(a.id in LOCKED_V39.entries) &&
+        countSectionBodyWords(SAMPLE_ARTICLES[a.id], 'En', false) >= 120 &&
+        countSectionBodyWords(SAMPLE_ARTICLES[a.id], 'En', false) <= 299
+    );
+    assert.equal(unlockedEn120_299.length, 0);
+  });
+
+  it('keeps all 87 Phase 41 Batch 2D entries compliant with flexible tier bands, script-pure, verified peer-cited, and leaves ZERO global AR/EN entries below 300 words', () => {
+    const RAW_ID_RE = /\b(?:M\d{2}\.[A-Z]\d{2}(?:\.[A-Z]\d{2})*|REF-[A-Z]+-\d{3}|WRK-\d{3}|SCH-\d{3})\b/;
+    const refMap = new Map(REFERENCES_DB.map((r) => [r.id, r]));
+    assert.equal(MIGRATION_V41.totalMigrated, 87);
+    assert.equal(MIGRATION_V41.untouchedV40PublishedCount, 217);
+    assert.equal(MIGRATION_V41.unexpectedLockedOverlapCount, 0);
+
+    const issues: string[] = [];
+    for (const m of MIGRATION_V41.entries) {
+      const s = SAMPLE_ARTICLES[m.articleId];
+      if (!s) {
+        issues.push(`${m.articleId}:missing`);
+        continue;
+      }
+      const arNoB = countSectionBodyWords(s, 'Ar', false);
+      const enNoB = countSectionBodyWords(s, 'En', false);
+      if (arNoB < m.targetMinWords || arNoB > m.targetMaxWords) {
+        issues.push(`${m.articleId}:ar:${arNoB} not in [${m.targetMinWords},${m.targetMaxWords}]`);
+      }
+      if (enNoB < m.targetMinWords || enNoB > m.targetMaxWords) {
+        issues.push(`${m.articleId}:en:${enNoB} not in [${m.targetMinWords},${m.targetMaxWords}]`);
+      }
+      const hasVP = s.refIds.some((rid) => {
+        const r = refMap.get(rid);
+        return Boolean(r && r.sourceClass === 'P' && r.verificationStatus === 'verified');
+      });
+      if (!hasVP) issues.push(`${m.articleId}:no-verified-peer-ref`);
+      if (s.refIds.includes('REF-T-006')) issues.push(`${m.articleId}:uses-REF-T-006`);
+      const cited = new Set<string>();
+      for (const sec of s.sections) {
+        const ar = [sec.headingAr, sec.bodyAr].join(' ');
+        const en = [sec.headingEn, sec.bodyEn].join(' ');
+        if (/^\s*[-*•]\s/m.test(sec.bodyAr) || sec.bodyAr.includes('•')) issues.push(`${m.articleId}:${sec.key}:bullet-ar`);
+        if (/^\s*[-*•]\s/m.test(sec.bodyEn) || sec.bodyEn.includes('•')) issues.push(`${m.articleId}:${sec.key}:bullet-en`);
+        if (/[A-Za-z\u4E00-\u9FFF<>]/.test(ar)) issues.push(`${m.articleId}:${sec.key}:bad-ar`);
+        if (/[\u0600-\u06FF\u4E00-\u9FFF<>]/.test(en)) issues.push(`${m.articleId}:${sec.key}:bad-en`);
+        if (RAW_ID_RE.test(`${ar} ${en}`)) issues.push(`${m.articleId}:${sec.key}:raw-id`);
+        for (const c of sec.citationIds || []) cited.add(c);
+      }
+      for (const r of s.refIds) if (!cited.has(r)) issues.push(`${m.articleId}:uncited:${r}`);
+      for (const c of cited) if (!s.refIds.includes(c)) issues.push(`${m.articleId}:unlisted:${c}`);
+    }
+    assert.deepEqual(issues, [], `Phase 41 Batch 2D issues: ${issues.join(', ')}`);
+
+    // Global AR & EN pure prose <120 AND 120-299 must ALL be strictly 0
+    const globalArLt300 = ALL_ARTICLES.filter(
+      (a) => a.status === 'published' && countSectionBodyWords(SAMPLE_ARTICLES[a.id], 'Ar', false) < 300
+    );
+    const globalEnLt300 = ALL_ARTICLES.filter(
+      (a) => a.status === 'published' && countSectionBodyWords(SAMPLE_ARTICLES[a.id], 'En', false) < 300
+    );
+    assert.equal(globalArLt300.length, 0, `Expected 0 global AR <300 entries, found: ${globalArLt300.map((x) => x.id).join(', ')}`);
+    assert.equal(globalEnLt300.length, 0, `Expected 0 global EN <300 entries, found: ${globalEnLt300.map((x) => x.id).join(', ')}`);
+  });
+
   it('keeps the 7 UI-only languages strictly at 0 authored/translated articles', () => {
     const summary = computeLanguageRegistrySummary(ALL_ARTICLES);
     assert.equal(summary.length, 9);
@@ -657,25 +868,25 @@ describe('E. Global Search Ranking & Word-Boundary Safety', () => {
   });
 });
 
-describe('F. Locked Content Protection (v29: 45, v31: 52, v32: 64, v33: 73, v34: 82, v35: 90, v36: 100 SHA-256 Fingerprints)', () => {
-  it('locks all 45 protected articles in untouched v29 baseline', () => {
+describe('F. Locked Content Protection (v29–v40 preserved untouched + authorized v41 migrations + v41: 304 SHA-256 Fingerprints)', () => {
+  it('locks all 44 untouched published articles in v29 baseline (sole draft migrated in v39; authorized v41 migrations excluded)', () => {
     assert.equal(Object.keys(LOCKED_V29.entries).length, 45);
     const res = verifyLockedEntries(LOCKED_V29, ARTICLE_BY_ID, SAMPLE_ARTICLES);
     assert.deepEqual(res.missing, [], `Missing v29 locked articles: ${res.missing.join(', ')}`);
-    assert.deepEqual(res.metaMismatches, [], `Meta mismatches in v29: ${res.metaMismatches.join(', ')}`);
-    assert.deepEqual(res.hashMismatches, [], `Hash mismatches in v29: ${res.hashMismatches.join(', ')}`);
+    assert.deepEqual(res.metaMismatches, [AUTHORIZED_V39_DRAFT_MIGRATION]);
+    assert.deepEqual(filterAuthorizedV41(res.hashMismatches), [], `Unexpected hash mismatches in v29`);
     assert.ok(BOOK_BY_ID['M06.B04'].articles.length === 9);
   });
 
-  it('locks all 52 protected articles (45 old + 7 M07.B01) in v31 baseline and preserves exact v29 hashes', () => {
+  it('locks all 51 untouched published articles in v31 baseline and preserves exact v29 hashes', () => {
     assert.equal(Object.keys(LOCKED_V31.entries).length, 52);
     for (const [id, rec] of Object.entries(LOCKED_V29.entries)) {
       assert.equal(LOCKED_V31.entries[id]?.sha256, rec.sha256, `v31 hash diverged from v29 for ${id}`);
     }
     const res = verifyLockedEntries(LOCKED_V31, ARTICLE_BY_ID, SAMPLE_ARTICLES);
     assert.deepEqual(res.missing, []);
-    assert.deepEqual(res.metaMismatches, []);
-    assert.deepEqual(res.hashMismatches, []);
+    assert.deepEqual(res.metaMismatches, [AUTHORIZED_V39_DRAFT_MIGRATION]);
+    assert.deepEqual(filterAuthorizedV41(res.hashMismatches), []);
   });
 
   it('detects a single-word content mutation inside any protected article (tamper test)', () => {
@@ -689,7 +900,7 @@ describe('F. Locked Content Protection (v29: 45, v31: 52, v32: 64, v33: 73, v34:
         ),
       },
     };
-    const res = verifyLockedEntries(LOCKED_V31, ARTICLE_BY_ID, clonedSamples);
+    const res = verifyLockedEntries(LOCKED_V41, ARTICLE_BY_ID, clonedSamples);
     assert.deepEqual(res.hashMismatches, [targetId]);
   });
 
@@ -711,231 +922,106 @@ describe('F. Locked Content Protection (v29: 45, v31: 52, v32: 64, v33: 73, v34:
         editorialNoteAr: 'ملاحظة تقنية غير مؤثرة في متن المقال',
       },
     };
-    const res = verifyLockedEntries(LOCKED_V31, clonedById, clonedSamples);
+    const res = verifyLockedEntries(LOCKED_V41, clonedById, clonedSamples);
     assert.deepEqual(res.missing, []);
     assert.deepEqual(res.metaMismatches, []);
     assert.deepEqual(res.hashMismatches, []);
-    // Confirm deterministic hashing stability directly
     assert.equal(
       sha256Json(canonicalizeArticle(clonedById[targetId], clonedSamples[targetId])),
-      LOCKED_V31.entries[targetId].sha256
+      LOCKED_V41.entries[targetId].sha256
     );
   });
 
-  it('locks all 64 protected articles (52 + 12 M07.B02) in v32 baseline and preserves exact v31 hashes', () => {
-    assert.ok(LOCKED_V32, 'scripts/locked-baseline-v32.json must exist and be sealed');
+  it('preserves exact v32–v40 historical baseline lineage on disk with zero unexpected hash drift', () => {
+    const chain: Array<[string, LockedBaselineFile, LockedBaselineFile | null]> = [
+      ['v32', LOCKED_V32, LOCKED_V31],
+      ['v33', LOCKED_V33, LOCKED_V32],
+      ['v34', LOCKED_V34, LOCKED_V33],
+      ['v35', LOCKED_V35, LOCKED_V34],
+      ['v36', LOCKED_V36, LOCKED_V35],
+      ['v37', LOCKED_V37, LOCKED_V36],
+      ['v38', LOCKED_V38, LOCKED_V37],
+      ['v39', LOCKED_V39, LOCKED_V38],
+      ['v40', LOCKED_V40, LOCKED_V39],
+    ];
+    for (const [label, cur, prev] of chain) {
+      if (prev) {
+        for (const [id, rec] of Object.entries(prev.entries)) {
+          if (label === 'v39' && id === AUTHORIZED_V39_DRAFT_MIGRATION) continue;
+          assert.equal(cur.entries[id]?.sha256, rec.sha256, `${label} hash diverged from parent for ${id}`);
+        }
+      }
+      const res = verifyLockedEntries(cur, ARTICLE_BY_ID, SAMPLE_ARTICLES);
+      assert.deepEqual(res.missing, [], `${label} missing`);
+      const expectedMeta = ['v32', 'v33', 'v34', 'v35', 'v36', 'v37', 'v38'].includes(label)
+        ? [AUTHORIZED_V39_DRAFT_MIGRATION]
+        : [];
+      assert.deepEqual(res.metaMismatches, expectedMeta, `${label} metaMismatches`);
+      assert.deepEqual(filterAuthorizedV41(res.hashMismatches), [], `${label} unexpected hashMismatches`);
+    }
     assert.equal(Object.keys(LOCKED_V32.entries).length, 64);
-    for (const [id, rec] of Object.entries(LOCKED_V31.entries)) {
-      assert.equal(LOCKED_V32.entries[id]?.sha256, rec.sha256, `v32 hash diverged from v31 for ${id}`);
-    }
-    const res = verifyLockedEntries(LOCKED_V32, ARTICLE_BY_ID, SAMPLE_ARTICLES);
-    assert.deepEqual(res.missing, []);
-    assert.deepEqual(res.metaMismatches, []);
-    assert.deepEqual(res.hashMismatches, []);
-  });
-
-  it('locks all 73 protected articles (64 + 9 M07.B03) in v33 baseline and preserves exact v32 hashes', () => {
-    assert.ok(LOCKED_V33, 'scripts/locked-baseline-v33.json must exist and be sealed');
     assert.equal(Object.keys(LOCKED_V33.entries).length, 73);
-    for (const [id, rec] of Object.entries(LOCKED_V32.entries)) {
-      assert.equal(LOCKED_V33.entries[id]?.sha256, rec.sha256, `v33 hash diverged from v32 for ${id}`);
-    }
-    const res = verifyLockedEntries(LOCKED_V33, ARTICLE_BY_ID, SAMPLE_ARTICLES);
-    assert.deepEqual(res.missing, []);
-    assert.deepEqual(res.metaMismatches, []);
-    assert.deepEqual(res.hashMismatches, []);
-  });
-
-  it('locks all 82 protected articles (73 + 9 M07.B04) in v34 baseline, preserves exact v33 hashes, detects tamper, and ignores unrelated metadata', () => {
     assert.equal(Object.keys(LOCKED_V34.entries).length, 82);
-    for (const [id, rec] of Object.entries(LOCKED_V33.entries)) {
-      assert.equal(LOCKED_V34.entries[id]?.sha256, rec.sha256, `v34 hash diverged from v33 for ${id}`);
-    }
-    const res = verifyLockedEntries(LOCKED_V34, ARTICLE_BY_ID, SAMPLE_ARTICLES);
-    assert.deepEqual(res.missing, []);
-    assert.deepEqual(res.metaMismatches, []);
-    assert.deepEqual(res.hashMismatches, []);
-
-    // Tamper test inside newly locked M07.B04
-    const targetId = 'M07.B04.C01.S01.A02';
-    const tampered = {
-      ...SAMPLE_ARTICLES,
-      [targetId]: {
-        ...SAMPLE_ARTICLES[targetId],
-        sections: SAMPLE_ARTICLES[targetId].sections.map((sec, idx) =>
-          idx === 0 ? { ...sec, bodyAr: `${sec.bodyAr} تعديل` } : sec
-        ),
-      },
-    };
-    const tamperRes = verifyLockedEntries(LOCKED_V34, ARTICLE_BY_ID, tampered);
-    assert.deepEqual(tamperRes.hashMismatches, [targetId]);
-
-    // Non-false-positive check for volatile metadata
-    const metaClonedById = {
-      ...ARTICLE_BY_ID,
-      [targetId]: { ...ARTICLE_BY_ID[targetId], updatedAt: '2099-05-05', relatedIds: ['M01.B01.C01.S01.A01'] },
-    };
-    const metaClonedSamples = {
-      ...SAMPLE_ARTICLES,
-      [targetId]: { ...SAMPLE_ARTICLES[targetId], editorialNoteEn: 'Non-substantive note update' },
-    };
-    const cleanMetaRes = verifyLockedEntries(LOCKED_V34, metaClonedById, metaClonedSamples);
-    assert.deepEqual(cleanMetaRes.missing, []);
-    assert.deepEqual(cleanMetaRes.metaMismatches, []);
-    assert.deepEqual(cleanMetaRes.hashMismatches, []);
-  });
-
-  it('locks all 90 protected articles (82 + 8 M07.B05) in v35 baseline, preserves exact v34 hashes, detects tamper, and ignores unrelated metadata', () => {
     assert.equal(Object.keys(LOCKED_V35.entries).length, 90);
-    for (const [id, rec] of Object.entries(LOCKED_V34.entries)) {
-      assert.equal(LOCKED_V35.entries[id]?.sha256, rec.sha256, `v35 hash diverged from v34 for ${id}`);
-    }
-    const res = verifyLockedEntries(LOCKED_V35, ARTICLE_BY_ID, SAMPLE_ARTICLES);
-    assert.deepEqual(res.missing, []);
-    assert.deepEqual(res.metaMismatches, []);
-    assert.deepEqual(res.hashMismatches, []);
-
-    // Tamper test inside newly locked M07.B05 (single-word mutation)
-    const targetId = 'M07.B05.C01.S01.A03';
-    const tampered = {
-      ...SAMPLE_ARTICLES,
-      [targetId]: {
-        ...SAMPLE_ARTICLES[targetId],
-        sections: SAMPLE_ARTICLES[targetId].sections.map((sec, idx) =>
-          idx === 0 ? { ...sec, bodyAr: `${sec.bodyAr} تعديل` } : sec
-        ),
-      },
-    };
-    const tamperRes = verifyLockedEntries(LOCKED_V35, ARTICLE_BY_ID, tampered);
-    assert.deepEqual(tamperRes.hashMismatches, [targetId]);
-
-    // Non-false-positive check for excluded technical metadata
-    const metaClonedById = {
-      ...ARTICLE_BY_ID,
-      [targetId]: { ...ARTICLE_BY_ID[targetId], updatedAt: '2099-06-06', relatedIds: ['M01.B01.C01.S01.A01'] },
-    };
-    const metaClonedSamples = {
-      ...SAMPLE_ARTICLES,
-      [targetId]: { ...SAMPLE_ARTICLES[targetId], editorialNoteEn: 'Non-substantive note update' },
-    };
-    const cleanMetaRes = verifyLockedEntries(LOCKED_V35, metaClonedById, metaClonedSamples);
-    assert.deepEqual(cleanMetaRes.missing, []);
-    assert.deepEqual(cleanMetaRes.metaMismatches, []);
-    assert.deepEqual(cleanMetaRes.hashMismatches, []);
-  });
-
-  it('locks all 100 protected articles (90 + 10 M08.B01) in v36 baseline, preserves exact v35 hashes, detects tamper, and ignores unrelated metadata', () => {
     assert.equal(Object.keys(LOCKED_V36.entries).length, 100);
-    for (const [id, rec] of Object.entries(LOCKED_V35.entries)) {
-      assert.equal(LOCKED_V36.entries[id]?.sha256, rec.sha256, `v36 hash diverged from v35 for ${id}`);
-    }
-    const res = verifyLockedEntries(LOCKED_V36, ARTICLE_BY_ID, SAMPLE_ARTICLES);
-    assert.deepEqual(res.missing, []);
-    assert.deepEqual(res.metaMismatches, []);
-    assert.deepEqual(res.hashMismatches, []);
-
-    // Tamper test inside newly locked M08.B01 (single-word mutation)
-    const targetId = 'M08.B01.C01.S01.A05';
-    const tampered = {
-      ...SAMPLE_ARTICLES,
-      [targetId]: {
-        ...SAMPLE_ARTICLES[targetId],
-        sections: SAMPLE_ARTICLES[targetId].sections.map((sec, idx) =>
-          idx === 0 ? { ...sec, bodyAr: `${sec.bodyAr} تعديل` } : sec
-        ),
-      },
-    };
-    const tamperRes = verifyLockedEntries(LOCKED_V36, ARTICLE_BY_ID, tampered);
-    assert.deepEqual(tamperRes.hashMismatches, [targetId]);
-
-    // Non-false-positive check for excluded technical metadata
-    const metaClonedById = {
-      ...ARTICLE_BY_ID,
-      [targetId]: { ...ARTICLE_BY_ID[targetId], updatedAt: '2099-07-07', relatedIds: ['M01.B01.C01.S01.A01'] },
-    };
-    const metaClonedSamples = {
-      ...SAMPLE_ARTICLES,
-      [targetId]: { ...SAMPLE_ARTICLES[targetId], editorialNoteEn: 'Non-substantive note update' },
-    };
-    const cleanMetaRes = verifyLockedEntries(LOCKED_V36, metaClonedById, metaClonedSamples);
-    assert.deepEqual(cleanMetaRes.missing, []);
-    assert.deepEqual(cleanMetaRes.metaMismatches, []);
-    assert.deepEqual(cleanMetaRes.hashMismatches, []);
-  });
-
-  it('locks all 134 protected articles (100 v36 + 34 Phase 37 Batch 1) in v37 baseline, preserves exact v36 hashes, detects tamper, and ignores unrelated metadata', () => {
     assert.equal(Object.keys(LOCKED_V37.entries).length, 134);
-    for (const [id, rec] of Object.entries(LOCKED_V36.entries)) {
-      assert.equal(LOCKED_V37.entries[id]?.sha256, rec.sha256, `v37 hash diverged from v36 for ${id}`);
-    }
-    const res = verifyLockedEntries(LOCKED_V37, ARTICLE_BY_ID, SAMPLE_ARTICLES);
-    assert.deepEqual(res.missing, []);
-    assert.deepEqual(res.metaMismatches, []);
-    assert.deepEqual(res.hashMismatches, []);
-
-    // Tamper test inside newly locked Phase 37 Batch 1 entry (single-word mutation)
-    const targetId = 'M02.B01.C01.S01.A01';
-    const tampered = {
-      ...SAMPLE_ARTICLES,
-      [targetId]: {
-        ...SAMPLE_ARTICLES[targetId],
-        sections: SAMPLE_ARTICLES[targetId].sections.map((sec, idx) =>
-          idx === 0 ? { ...sec, bodyAr: `${sec.bodyAr} تعديل` } : sec
-        ),
-      },
-    };
-    const tamperRes = verifyLockedEntries(LOCKED_V37, ARTICLE_BY_ID, tampered);
-    assert.deepEqual(tamperRes.hashMismatches, [targetId]);
-
-    // Non-false-positive check for excluded technical metadata
-    const metaClonedById = {
-      ...ARTICLE_BY_ID,
-      [targetId]: { ...ARTICLE_BY_ID[targetId], updatedAt: '2099-08-08', relatedIds: ['M01.B01.C01.S01.A01'] },
-    };
-    const metaClonedSamples = {
-      ...SAMPLE_ARTICLES,
-      [targetId]: { ...SAMPLE_ARTICLES[targetId], editorialNoteEn: 'Non-substantive note update' },
-    };
-    const cleanMetaRes = verifyLockedEntries(LOCKED_V37, metaClonedById, metaClonedSamples);
-    assert.deepEqual(cleanMetaRes.missing, []);
-    assert.deepEqual(cleanMetaRes.metaMismatches, []);
-    assert.deepEqual(cleanMetaRes.hashMismatches, []);
+    assert.equal(Object.keys(LOCKED_V38.entries).length, 191);
+    assert.equal(Object.keys(LOCKED_V39.entries).length, 215);
+    assert.equal(Object.keys(LOCKED_V40.entries).length, 304);
+    const draftMig = MIGRATION_V39.entries.find((e) => e.articleId === AUTHORIZED_V39_DRAFT_MIGRATION);
+    assert.ok(draftMig);
+    assert.equal(draftMig.oldSha256V38, LOCKED_V38.entries[AUTHORIZED_V39_DRAFT_MIGRATION].sha256);
+    assert.equal(draftMig.newSha256V39, LOCKED_V39.entries[AUTHORIZED_V39_DRAFT_MIGRATION].sha256);
   });
 
-  it('locks all 191 protected articles (134 v37 + 57 Phase 38 Batch 2A) in v38 baseline, preserves exact v37 hashes, detects tamper, and ignores unrelated metadata', () => {
-    assert.equal(Object.keys(LOCKED_V38.entries).length, 191);
-    for (const [id, rec] of Object.entries(LOCKED_V37.entries)) {
-      assert.equal(LOCKED_V38.entries[id]?.sha256, rec.sha256, `v38 hash diverged from v37 for ${id}`);
+  it('locks all 304 published articles (217 untouched v40 + 87 Batch 2D) in v41 baseline, detects tamper, and ignores unrelated metadata', () => {
+    assert.equal(Object.keys(LOCKED_V41.entries).length, 304);
+    let untouched = 0;
+    for (const [id, rec] of Object.entries(LOCKED_V40.entries)) {
+      if (AUTHORIZED_V41_MIGRATION_SET.has(id)) continue;
+      assert.equal(LOCKED_V41.entries[id]?.sha256, rec.sha256, `v41 hash diverged from untouched v40 for ${id}`);
+      untouched++;
     }
-    const res = verifyLockedEntries(LOCKED_V38, ARTICLE_BY_ID, SAMPLE_ARTICLES);
+    assert.equal(untouched, 217);
+
+    const res = verifyLockedEntries(LOCKED_V41, ARTICLE_BY_ID, SAMPLE_ARTICLES);
     assert.deepEqual(res.missing, []);
     assert.deepEqual(res.metaMismatches, []);
     assert.deepEqual(res.hashMismatches, []);
 
-    // Tamper test inside newly locked Phase 38 Batch 2A entry (single-word mutation)
-    const targetId = 'M03.B03.C01.S01.A05';
-    const tampered = {
-      ...SAMPLE_ARTICLES,
-      [targetId]: {
-        ...SAMPLE_ARTICLES[targetId],
-        sections: SAMPLE_ARTICLES[targetId].sections.map((sec, idx) =>
-          idx === 0 ? { ...sec, bodyAr: `${sec.bodyAr} تعديل` } : sec
-        ),
-      },
-    };
-    const tamperRes = verifyLockedEntries(LOCKED_V38, ARTICLE_BY_ID, tampered);
-    assert.deepEqual(tamperRes.hashMismatches, [targetId]);
+    // Confirm Phase 41 migration lineage hashes match v40 & v41 baselines
+    for (const m of MIGRATION_V41.entries) {
+      assert.equal(m.oldSha256V40, LOCKED_V40.entries[m.articleId]?.sha256, `Migration old v40 hash mismatch for ${m.articleId}`);
+      assert.equal(m.newSha256V41, LOCKED_V41.entries[m.articleId]?.sha256, `Migration new v41 hash mismatch for ${m.articleId}`);
+      assert.notEqual(m.oldSha256V40, m.newSha256V41, `Expected content change hash for ${m.articleId}`);
+    }
 
-    // Non-false-positive check for excluded technical metadata
+    // Tamper test across all 4 newly re-authored Phase 41 zones (M04.B03, M06, M07, M08.B01)
+    for (const targetId of ['M04.B03.C01.S01.A01', 'M06.B01.C02.S01.A01', 'M07.B05.C01.S01.A03', 'M08.B01.C01.S01.A05']) {
+      const tampered = {
+        ...SAMPLE_ARTICLES,
+        [targetId]: {
+          ...SAMPLE_ARTICLES[targetId],
+          sections: SAMPLE_ARTICLES[targetId].sections.map((sec, idx) =>
+            idx === 0 ? { ...sec, bodyAr: `${sec.bodyAr} تعديل` } : sec
+          ),
+        },
+      };
+      const tamperRes = verifyLockedEntries(LOCKED_V41, ARTICLE_BY_ID, tampered);
+      assert.deepEqual(tamperRes.hashMismatches, [targetId]);
+    }
+
+    // Non-false-positive check for excluded volatile/technical metadata on a v41 entry
+    const metaTarget = 'M08.B01.C01.S01.A05';
     const metaClonedById = {
       ...ARTICLE_BY_ID,
-      [targetId]: { ...ARTICLE_BY_ID[targetId], updatedAt: '2099-09-09', relatedIds: ['M01.B01.C01.S01.A01'] },
+      [metaTarget]: { ...ARTICLE_BY_ID[metaTarget], updatedAt: '2099-12-30', relatedIds: ['M01.B01.C01.S01.A01'] },
     };
     const metaClonedSamples = {
       ...SAMPLE_ARTICLES,
-      [targetId]: { ...SAMPLE_ARTICLES[targetId], editorialNoteEn: 'Non-substantive note update' },
+      [metaTarget]: { ...SAMPLE_ARTICLES[metaTarget], editorialNoteEn: 'Non-substantive metadata update' },
     };
-    const cleanMetaRes = verifyLockedEntries(LOCKED_V38, metaClonedById, metaClonedSamples);
+    const cleanMetaRes = verifyLockedEntries(LOCKED_V41, metaClonedById, metaClonedSamples);
     assert.deepEqual(cleanMetaRes.missing, []);
     assert.deepEqual(cleanMetaRes.metaMismatches, []);
     assert.deepEqual(cleanMetaRes.hashMismatches, []);

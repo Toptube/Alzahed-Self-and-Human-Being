@@ -45,6 +45,9 @@ import { REAUTHORED_V38_M02B } from './reauthoredV38M02B';
 import { REAUTHORED_V38_M02C } from './reauthoredV38M02C';
 import { REAUTHORED_V38_M03A } from './reauthoredV38M03A';
 import { REAUTHORED_V38_M03M04 } from './reauthoredV38M03M04';
+import { REAUTHORED_V39_ALL } from './reauthoredV39Index';
+import { REAUTHORED_V40_ALL } from './reauthoredV40Index';
+import { REAUTHORED_V41_ALL } from './reauthoredV41Index';
 import { INTERNAL_AUDIT_BY_ARTICLE_ID } from './internalPublicationLog';
 
 const BASE_ARTICLES: Record<string, FullArticleContent> = {
@@ -404,6 +407,15 @@ const BASE_ARTICLES: Record<string, FullArticleContent> = {
   ...REAUTHORED_V38_M02C,
   ...REAUTHORED_V38_M03A,
   ...REAUTHORED_V38_M03M04,
+  // Phase 39 (v39.0.0) Batch 2B re-authoring: 20 M01 + 4 M02 (clearing M01/M02 of EN 120-299)
+  // + resolution of sole draft M08.B02.C01.S01.A01 (الصدق) under flexible tiered quality standard
+  ...REAUTHORED_V39_ALL,
+  // Phase 40 (v40.0.0) Batch 2C re-authoring: 89 unlocked EN 120-299 articles
+  // across M03 (30), M04 (39), and M05 (20) under the flexible tiered quality standard
+  ...REAUTHORED_V40_ALL,
+  // Phase 41 (v41.0.0) Batch 2D re-authoring: 87 historically fingerprinted EN 120-299 articles
+  // across M04.B03 (10), M06 (22), M07 (45), and M08.B01 (10) under the flexible tiered quality standard
+  ...REAUTHORED_V41_ALL,
 };
 
 // Apply documented Phase 6 internal publication metadata solely to entries

@@ -1,0 +1,1858 @@
+{
+  "baselineVersion": "40.0.0",
+  "sealedAt": "2026-12-29",
+  "parentBaseline": "scripts/locked-baseline-v39.json",
+  "description": "Phase 40 sealed content fingerprint baseline preserving all 215 untouched v39 sealed entries byte-for-byte identical and sealing 89 newly re-authored Batch 2C entries (M03: 30, M04: 39, M05: 20) under the flexible tiered quality standard.",
+  "totalLocked": 304,
+  "totalLockedEntries": 304,
+  "authorizedMigrationsFromV39": [],
+  "lockedScopes": [
+    "M04.B03",
+    "M06",
+    "M07",
+    "M08.B01",
+    "v37-batch1-34",
+    "v38-batch2a-57",
+    "v39-batch2b-24-M01-M02",
+    "v39-resolved-draft-M08.B02.C01.S01.A01",
+    "v40-batch2c-89-M03-M04-M05"
+  ],
+  "totals": {
+    "articles": 467,
+    "published": 332,
+    "drafted": 0,
+    "blueprintOnly": 135,
+    "totalWordsAr": 235784,
+    "totalWordsEn": 224783,
+    "references": 133,
+    "verifiedReferences": 97,
+    "partiallyVerifiedReferences": 36,
+    "crossLinks": 304
+  },
+  "entries": {
+    "M01.B01.C01.S01.A05": {
+      "bookId": "M01.B01",
+      "status": "published",
+      "sha256": "a6dcb3b74bd925be7b929f9f83cdb1840608d1b69c3b097eb85bafb180e3600a",
+      "sectionsCount": 8
+    },
+    "M01.B01.C01.S01.A06": {
+      "bookId": "M01.B01",
+      "status": "published",
+      "sha256": "6856fe1e56aea0b9bfc6b1f76e72eb4f6a9785803e656a7d7ecfbc408afce4c4",
+      "sectionsCount": 9
+    },
+    "M01.B01.C01.S01.A07": {
+      "bookId": "M01.B01",
+      "status": "published",
+      "sha256": "258cb109cadf99cb72760dac71fe9bf302a899f0bd596ff3d25ce5fb1f8575c7",
+      "sectionsCount": 9
+    },
+    "M01.B02.C01.S01.A01": {
+      "bookId": "M01.B02",
+      "status": "published",
+      "sha256": "f27654703636a6494b5e7a7dfb52b625c1f1bdcd97299b28f7fc79cbbb7749d2",
+      "sectionsCount": 9
+    },
+    "M01.B02.C01.S01.A02": {
+      "bookId": "M01.B02",
+      "status": "published",
+      "sha256": "eb89040cee42c2fa74e6ae676c7969e6070e26d7daf7fc22eeed7de8b24e1b05",
+      "sectionsCount": 9
+    },
+    "M01.B02.C01.S01.A03": {
+      "bookId": "M01.B02",
+      "status": "published",
+      "sha256": "46ae5a3b16fd7aa5b4f542d3f3ec9764e9e981427ae8e58ed21c2d8e08e9855e",
+      "sectionsCount": 8
+    },
+    "M01.B02.C01.S01.A04": {
+      "bookId": "M01.B02",
+      "status": "published",
+      "sha256": "374ef22779868a749795bf67d0c99924d26c6762faf7521b5dd49454449b4c80",
+      "sectionsCount": 9
+    },
+    "M01.B02.C01.S01.A05": {
+      "bookId": "M01.B02",
+      "status": "published",
+      "sha256": "4a0f9672435b70dd0a319e6693bd520dd81ed394ae149e014506b2fb60ff9874",
+      "sectionsCount": 8
+    },
+    "M01.B02.C01.S01.A06": {
+      "bookId": "M01.B02",
+      "status": "published",
+      "sha256": "5c716bf255d3e96ec37e923b98c5c04ab60d0131cc72c95e7d764d12dd02aeda",
+      "sectionsCount": 8
+    },
+    "M01.B02.C01.S01.A07": {
+      "bookId": "M01.B02",
+      "status": "published",
+      "sha256": "909743b63a84aaea64f1c0834d9416a74b9ceee004264dbde6988c6debc23f07",
+      "sectionsCount": 8
+    },
+    "M01.B02.C02.S01.A01": {
+      "bookId": "M01.B02",
+      "status": "published",
+      "sha256": "a81d337f7e4fb247d6b2e2c9321c55065b2f472a007a04cd26fb5ae336d9fd13",
+      "sectionsCount": 6
+    },
+    "M01.B02.C02.S01.A02": {
+      "bookId": "M01.B02",
+      "status": "published",
+      "sha256": "727bdf041abf9c70b2b5f65695e364b8e685723d94282cfbce921660dd5de3a1",
+      "sectionsCount": 8
+    },
+    "M01.B02.C02.S01.A03": {
+      "bookId": "M01.B02",
+      "status": "published",
+      "sha256": "b076d5e5bb23ade30998b32bbe61c6845b8f19fcaf7e6f783eb2363ae931ca53",
+      "sectionsCount": 8
+    },
+    "M01.B02.C02.S01.A04": {
+      "bookId": "M01.B02",
+      "status": "published",
+      "sha256": "caa39a7b5b2e119f8f6d101a868e27199e29ce7c19dcb0dc9cfcaf8fee03f7ea",
+      "sectionsCount": 8
+    },
+    "M01.B02.C02.S01.A05": {
+      "bookId": "M01.B02",
+      "status": "published",
+      "sha256": "8cc23b86a5466bc6043090b866f43cce4a06d42307a8f3bbe67fc724aa47b9db",
+      "sectionsCount": 9
+    },
+    "M01.B03.C01.S01.A01": {
+      "bookId": "M01.B03",
+      "status": "published",
+      "sha256": "c8b6743ecf9f92a51a6e43573249cadb12dcde8541fe47fa07579971626a7612",
+      "sectionsCount": 9
+    },
+    "M01.B03.C01.S01.A02": {
+      "bookId": "M01.B03",
+      "status": "published",
+      "sha256": "f464c34674231ac817246f7e9fe44fb1cc793ba1f90ea5c8027a17caf80cca41",
+      "sectionsCount": 10
+    },
+    "M01.B03.C01.S01.A03": {
+      "bookId": "M01.B03",
+      "status": "published",
+      "sha256": "3870ac11236126479fdd2754c71e3c583d9b78faa4cb00ec3256f08273228b85",
+      "sectionsCount": 10
+    },
+    "M01.B03.C01.S01.A04": {
+      "bookId": "M01.B03",
+      "status": "published",
+      "sha256": "e855c318f84fe3a5adb5a0220780ef614fe04dc613a2b3b4e84425f62877ff86",
+      "sectionsCount": 9
+    },
+    "M01.B03.C01.S01.A05": {
+      "bookId": "M01.B03",
+      "status": "published",
+      "sha256": "84d2c3d0618cd5488b419334c916674d6832d7f39ef705b6f8e90a51d31ec628",
+      "sectionsCount": 4
+    },
+    "M01.B03.C01.S01.A06": {
+      "bookId": "M01.B03",
+      "status": "published",
+      "sha256": "60207d89d5c22506e40f9e93eb196a4291bf504fa1f691cd0fdc485c38ee48b1",
+      "sectionsCount": 4
+    },
+    "M01.B03.C01.S01.A07": {
+      "bookId": "M01.B03",
+      "status": "published",
+      "sha256": "0b5f3b31a70f683e6f321eab4f127aeea71ad88003397510cb309c000608d1c7",
+      "sectionsCount": 4
+    },
+    "M01.B03.C02.S01.A01": {
+      "bookId": "M01.B03",
+      "status": "published",
+      "sha256": "8f52344f51449cfffdc6155e968e665ebe14066f0d17834e9e86f72c1b69c0a4",
+      "sectionsCount": 4
+    },
+    "M01.B04.C01.S01.A01": {
+      "bookId": "M01.B04",
+      "status": "published",
+      "sha256": "3e355dacb87755b2e3a46c1d2b562ae073dce86cc8be7072a8c89c5670d93ab3",
+      "sectionsCount": 4
+    },
+    "M01.B04.C01.S01.A02": {
+      "bookId": "M01.B04",
+      "status": "published",
+      "sha256": "16490b27d2974c4b416cb047341f992367f4665605c12542693c11cb7c040ba1",
+      "sectionsCount": 4
+    },
+    "M01.B04.C01.S01.A03": {
+      "bookId": "M01.B04",
+      "status": "published",
+      "sha256": "6c37379531efaec8cfbad481315ff64dff2e9de8bba7380b60f0ed89cf732179",
+      "sectionsCount": 4
+    },
+    "M01.B04.C01.S01.A04": {
+      "bookId": "M01.B04",
+      "status": "published",
+      "sha256": "4721ee36145f36214672f3c3b1c433d489ac7ed4344696d33fc2dad0c68a4fc1",
+      "sectionsCount": 4
+    },
+    "M01.B04.C01.S01.A05": {
+      "bookId": "M01.B04",
+      "status": "published",
+      "sha256": "999f38866b197703cf13f98a047a4135f385bcc143c481ad3d6474900ad13a01",
+      "sectionsCount": 4
+    },
+    "M01.B04.C01.S01.A06": {
+      "bookId": "M01.B04",
+      "status": "published",
+      "sha256": "b1b0d35ce05ef903155db1d2aac97368ceae593048f1e3d765af694b60b2f437",
+      "sectionsCount": 4
+    },
+    "M01.B04.C01.S01.A07": {
+      "bookId": "M01.B04",
+      "status": "published",
+      "sha256": "cc2e34883356d189994d98d77ef4621e778b82ab55aae1fd2504d8cea2fe22f4",
+      "sectionsCount": 4
+    },
+    "M01.B04.C01.S01.A08": {
+      "bookId": "M01.B04",
+      "status": "published",
+      "sha256": "2487033e27805fad5b45ffb0e877f93d348fef4310ac883795082a6581ee6dd1",
+      "sectionsCount": 4
+    },
+    "M01.B04.C01.S01.A09": {
+      "bookId": "M01.B04",
+      "status": "published",
+      "sha256": "73787ae9748a721b012bb4ff991f56ad4b3e76f4f447f1befda23a20f1e69ea6",
+      "sectionsCount": 4
+    },
+    "M01.B05.C01.S01.A01": {
+      "bookId": "M01.B05",
+      "status": "published",
+      "sha256": "0c289fa28193d2065268e516bf0b805e4b3045bc3032d92082730c63ae7f238b",
+      "sectionsCount": 4
+    },
+    "M01.B05.C01.S01.A02": {
+      "bookId": "M01.B05",
+      "status": "published",
+      "sha256": "716a09742de7a12edd7eb2ec825f1fb96c8e67bfc51da2b0107af0e2b4ab74e1",
+      "sectionsCount": 4
+    },
+    "M01.B05.C01.S01.A03": {
+      "bookId": "M01.B05",
+      "status": "published",
+      "sha256": "6face2f2a907486c180c719c353007bd1d9d4bd54840c618f5e481e88a6a83df",
+      "sectionsCount": 4
+    },
+    "M01.B05.C01.S01.A04": {
+      "bookId": "M01.B05",
+      "status": "published",
+      "sha256": "843275d04e9cb85fa56871998a927897b5de5fa03d7ddfdad6da7c89e3c6d1b8",
+      "sectionsCount": 4
+    },
+    "M01.B05.C01.S01.A05": {
+      "bookId": "M01.B05",
+      "status": "published",
+      "sha256": "22d2d50685c05fa17c2101c0086f78aae37ba86c1ed9ea47e500f12f12a37a62",
+      "sectionsCount": 4
+    },
+    "M01.B05.C01.S01.A06": {
+      "bookId": "M01.B05",
+      "status": "published",
+      "sha256": "709f1fc008a07011eed749801c0e43cfbe6243548e1ea570d9c7c01ec5cbbda1",
+      "sectionsCount": 4
+    },
+    "M01.B05.C01.S01.A07": {
+      "bookId": "M01.B05",
+      "status": "published",
+      "sha256": "43f6a9f2dfd3577e06cbc9cd2e2488471b59f3fda015172c1f57147e3a3f25ab",
+      "sectionsCount": 4
+    },
+    "M01.B05.C01.S01.A08": {
+      "bookId": "M01.B05",
+      "status": "published",
+      "sha256": "9fec8da5d03122c11ce9067a446af21f5eabdd3a0263e20ed541b37715fb4209",
+      "sectionsCount": 4
+    },
+    "M01.B05.C01.S01.A09": {
+      "bookId": "M01.B05",
+      "status": "published",
+      "sha256": "7fa8ee9aa51870235796db8cdd8be1b2565f33342a4282a6b5368e5dba404be8",
+      "sectionsCount": 9
+    },
+    "M02.B01.C01.S01.A01": {
+      "bookId": "M02.B01",
+      "status": "published",
+      "sha256": "34f2d9be549d166559396dee2f0559910ea6d0f3e93b6a827e6cc1da5980d9b5",
+      "sectionsCount": 4
+    },
+    "M02.B01.C01.S01.A02": {
+      "bookId": "M02.B01",
+      "status": "published",
+      "sha256": "8b4bd544977e9c8cae5a23b2fb4d73dd6dfd9697a7f17f3c209a78a396bfb788",
+      "sectionsCount": 4
+    },
+    "M02.B01.C01.S01.A03": {
+      "bookId": "M02.B01",
+      "status": "published",
+      "sha256": "a41eef7ad400fdd0775b2cee8c166857356c660e1acb2453e0aa54acdf04df10",
+      "sectionsCount": 4
+    },
+    "M02.B01.C01.S01.A04": {
+      "bookId": "M02.B01",
+      "status": "published",
+      "sha256": "8a1c282b7005c6508ae0dd7387861e5dd2cdeec5c1a94769820af20e1c40b334",
+      "sectionsCount": 4
+    },
+    "M02.B01.C01.S01.A05": {
+      "bookId": "M02.B01",
+      "status": "published",
+      "sha256": "b6c881575decc9e4e31083c22b5e4a1dd53274e055c9dc0835e93989e2b39614",
+      "sectionsCount": 4
+    },
+    "M02.B01.C01.S01.A06": {
+      "bookId": "M02.B01",
+      "status": "published",
+      "sha256": "7488d6adab6a3040093ff762b7b5c8582c6ffabed6d27d7fc05f0ab3d4000a31",
+      "sectionsCount": 4
+    },
+    "M02.B02.C01.S01.A01": {
+      "bookId": "M02.B02",
+      "status": "published",
+      "sha256": "377a1f8c576d4df831e48075e1360f63f8bce961b8ab8716909f7e950d1120c0",
+      "sectionsCount": 9
+    },
+    "M02.B02.C01.S01.A02": {
+      "bookId": "M02.B02",
+      "status": "published",
+      "sha256": "1bcfa77efa954efbbc81222a1fd54a3dc0d1f166645ea5e09cacacc27c3e462f",
+      "sectionsCount": 4
+    },
+    "M02.B02.C01.S01.A03": {
+      "bookId": "M02.B02",
+      "status": "published",
+      "sha256": "ebe765dd844e5c3e8b8f597ddc31549a9083108521becc54cdc18eefe304fc6e",
+      "sectionsCount": 4
+    },
+    "M02.B02.C01.S01.A04": {
+      "bookId": "M02.B02",
+      "status": "published",
+      "sha256": "4fdb19461c8b81749b8a43d74376aface19abbe32b84078b90baaf88772cde75",
+      "sectionsCount": 4
+    },
+    "M02.B02.C01.S01.A05": {
+      "bookId": "M02.B02",
+      "status": "published",
+      "sha256": "7933b3050b906dd0c605ef4c5a8798eddc702f5edd8684c410c4de35a2cadfc6",
+      "sectionsCount": 4
+    },
+    "M02.B02.C01.S01.A06": {
+      "bookId": "M02.B02",
+      "status": "published",
+      "sha256": "99546422de765ac79bc73ddffd2de0c16c1797acbe27b585c9b7dff0051114e5",
+      "sectionsCount": 4
+    },
+    "M02.B02.C01.S01.A07": {
+      "bookId": "M02.B02",
+      "status": "published",
+      "sha256": "54c456f0dbca8a141c90d6dc144d33ffc42a892f5ad562a8e25f4395f8420fd7",
+      "sectionsCount": 4
+    },
+    "M02.B02.C01.S01.A08": {
+      "bookId": "M02.B02",
+      "status": "published",
+      "sha256": "0bf47484b1af9935b844989878aa0c203b2c9584053e45cda4e52387eb90a904",
+      "sectionsCount": 4
+    },
+    "M02.B02.C01.S01.A09": {
+      "bookId": "M02.B02",
+      "status": "published",
+      "sha256": "6623e8602ad40028ca91563c7c111fc1db0d51d48808f83ad4494c0c8cc69d00",
+      "sectionsCount": 4
+    },
+    "M02.B02.C01.S01.A10": {
+      "bookId": "M02.B02",
+      "status": "published",
+      "sha256": "ab59cab574a562dd6b250871cb539bfb05bcbef4d32367bafec0b526ea059321",
+      "sectionsCount": 4
+    },
+    "M02.B03.C01.S01.A01": {
+      "bookId": "M02.B03",
+      "status": "published",
+      "sha256": "536dc9f217ef347d22c601ab785b4866a4a069059d951777316c4cb496714b33",
+      "sectionsCount": 9
+    },
+    "M02.B03.C01.S01.A02": {
+      "bookId": "M02.B03",
+      "status": "published",
+      "sha256": "3b7149d084a444730f8e55d9660305dff634898fe91c1dd18e938cee1a035ab7",
+      "sectionsCount": 4
+    },
+    "M02.B03.C01.S01.A03": {
+      "bookId": "M02.B03",
+      "status": "published",
+      "sha256": "405f93f90243aaa3b773eff0d0697548f18758e612730aa3b1ff31028035e9e2",
+      "sectionsCount": 4
+    },
+    "M02.B03.C01.S01.A04": {
+      "bookId": "M02.B03",
+      "status": "published",
+      "sha256": "5736369e21cae4c24a588326bbfae60c2089a77418f0af0ee991251c77e766d0",
+      "sectionsCount": 4
+    },
+    "M02.B03.C01.S01.A05": {
+      "bookId": "M02.B03",
+      "status": "published",
+      "sha256": "5503e80065dcfda42e43a5a292d077abfe2318a307715f22319efe538b1545fc",
+      "sectionsCount": 4
+    },
+    "M02.B03.C01.S01.A06": {
+      "bookId": "M02.B03",
+      "status": "published",
+      "sha256": "0ccc718e84d138bc713bfbb8ca1fa5136c9b1313e40669215aaf97835bbbffe9",
+      "sectionsCount": 4
+    },
+    "M02.B03.C01.S01.A07": {
+      "bookId": "M02.B03",
+      "status": "published",
+      "sha256": "0acd56aaa673cc390d0ba3bd85bf644c9a6b41bc775be8c66864607eaf3223bc",
+      "sectionsCount": 4
+    },
+    "M02.B03.C01.S01.A08": {
+      "bookId": "M02.B03",
+      "status": "published",
+      "sha256": "7c02e144aeeffddb9bff9d5881c4b936d408a131b49377f405f012bf95562287",
+      "sectionsCount": 4
+    },
+    "M02.B03.C01.S01.A09": {
+      "bookId": "M02.B03",
+      "status": "published",
+      "sha256": "f6680eac165ddbe4d69096f52b5dc6156660cfd5d308fc6fbcd63492770872b4",
+      "sectionsCount": 4
+    },
+    "M02.B03.C01.S01.A10": {
+      "bookId": "M02.B03",
+      "status": "published",
+      "sha256": "68e33ecf1aa2de6a55d1e5880217fdae4607b6b3d7b955cc12614ebc17f307c9",
+      "sectionsCount": 4
+    },
+    "M02.B03.C01.S01.A11": {
+      "bookId": "M02.B03",
+      "status": "published",
+      "sha256": "e79eba6bae309504d01a985b784ae88126aed705f40fe8a8a5ee076333d07b4f",
+      "sectionsCount": 4
+    },
+    "M02.B03.C01.S01.A12": {
+      "bookId": "M02.B03",
+      "status": "published",
+      "sha256": "46fdd93ab53c305a7f7e828ceeb5cb1f28a075839e302c5aca72b237121d4826",
+      "sectionsCount": 4
+    },
+    "M02.B03.C02.S01.A01": {
+      "bookId": "M02.B03",
+      "status": "published",
+      "sha256": "b0ffdbb0dd179a64d458bf8c08caf890063f0dce4f5ba36906fbe6e6d78ce507",
+      "sectionsCount": 4
+    },
+    "M02.B04.C01.S01.A01": {
+      "bookId": "M02.B04",
+      "status": "published",
+      "sha256": "ffd98b6c003b96411df34866c87e6de5c1fd2516447573ae54a3389f8ff46bed",
+      "sectionsCount": 10
+    },
+    "M02.B04.C01.S01.A02": {
+      "bookId": "M02.B04",
+      "status": "published",
+      "sha256": "7d293857564f13d73dc57510d28d5a055ed4eb784fc1b845b1f6650337dab30f",
+      "sectionsCount": 4
+    },
+    "M02.B04.C01.S01.A03": {
+      "bookId": "M02.B04",
+      "status": "published",
+      "sha256": "57d85d995dedd5d641a4837a0f40386ffd52a068b1e64a3d18bc9324d9348664",
+      "sectionsCount": 4
+    },
+    "M02.B04.C01.S01.A04": {
+      "bookId": "M02.B04",
+      "status": "published",
+      "sha256": "3e6d941ba06fd3b49e3dee866bddb589272de92defa5b6bcb675af7dbcffae54",
+      "sectionsCount": 4
+    },
+    "M02.B04.C01.S01.A05": {
+      "bookId": "M02.B04",
+      "status": "published",
+      "sha256": "1190c7ffe9ad8d27aaee81bfcaf42d87c02c4a709704a21577b22ca1137a4c1a",
+      "sectionsCount": 4
+    },
+    "M02.B04.C01.S01.A06": {
+      "bookId": "M02.B04",
+      "status": "published",
+      "sha256": "bde16c792eb2fef9d15d45dcee2a6eed5825fa59b7607a8fce9a7cdcd4a18616",
+      "sectionsCount": 4
+    },
+    "M02.B04.C01.S01.A07": {
+      "bookId": "M02.B04",
+      "status": "published",
+      "sha256": "61c0aff163d6795583269bc2371fc82064a28046884ccd79ab05eda559839379",
+      "sectionsCount": 4
+    },
+    "M02.B04.C01.S01.A08": {
+      "bookId": "M02.B04",
+      "status": "published",
+      "sha256": "f906f03343a27b479e7b39ee3a9f647b7b770585b4932da2ee261ed70d1de0b0",
+      "sectionsCount": 4
+    },
+    "M02.B04.C01.S01.A09": {
+      "bookId": "M02.B04",
+      "status": "published",
+      "sha256": "af179991f63c35862d9a7fe1f4fb273a82ba341df4cdcd3ce98681c7e2fe7a2c",
+      "sectionsCount": 4
+    },
+    "M02.B04.C01.S01.A10": {
+      "bookId": "M02.B04",
+      "status": "published",
+      "sha256": "f11e28f4d265979e098765d66f24d4cbbbb884702e251cd20186ca406fcba105",
+      "sectionsCount": 4
+    },
+    "M02.B04.C01.S01.A11": {
+      "bookId": "M02.B04",
+      "status": "published",
+      "sha256": "45371b878397b21ac92a1d4a6586fc308a2d8a062f3a834bd72088d47351413d",
+      "sectionsCount": 4
+    },
+    "M02.B04.C01.S01.A12": {
+      "bookId": "M02.B04",
+      "status": "published",
+      "sha256": "1b02fef2f7880030b790cabab45ad0158f6d00bbca1f04f2e1ddcdffca54aa84",
+      "sectionsCount": 4
+    },
+    "M02.B04.C01.S01.A13": {
+      "bookId": "M02.B04",
+      "status": "published",
+      "sha256": "ae0886aad21f32e026b1e29b92ca3181a51513096b08be4a9238b4d206b797e6",
+      "sectionsCount": 4
+    },
+    "M02.B04.C02.S01.A01": {
+      "bookId": "M02.B04",
+      "status": "published",
+      "sha256": "58e2cd4e458be2a82748fe2251fe2a4f3b7374e0866e77208f73ab696dc4a800",
+      "sectionsCount": 9
+    },
+    "M02.B05.C01.S01.A01": {
+      "bookId": "M02.B05",
+      "status": "published",
+      "sha256": "25fcfc71304547be0443fdfb3c850f89651a346c781b342e96fe77060ff9bd82",
+      "sectionsCount": 4
+    },
+    "M02.B05.C01.S01.A02": {
+      "bookId": "M02.B05",
+      "status": "published",
+      "sha256": "cb4f5b9cf9bfdc3fc6c8e62bf6b6bd4aae235f3d9236c9c1586d8df1bf011eb0",
+      "sectionsCount": 4
+    },
+    "M02.B05.C01.S01.A03": {
+      "bookId": "M02.B05",
+      "status": "published",
+      "sha256": "376cfde5c45e4abbc726e4eb5d0e9d8e711268480b0f5cd01e60c573d682f9c5",
+      "sectionsCount": 4
+    },
+    "M02.B05.C01.S01.A04": {
+      "bookId": "M02.B05",
+      "status": "published",
+      "sha256": "b0bc286484a0a4d1f15aa7bb0e9b6af5df13fd58a31d022cf951a4321a17e43a",
+      "sectionsCount": 4
+    },
+    "M02.B05.C01.S01.A05": {
+      "bookId": "M02.B05",
+      "status": "published",
+      "sha256": "c68d40232730f4336e080f7df22f854bf0d15a0144f194eb6f8474706c45011f",
+      "sectionsCount": 4
+    },
+    "M02.B05.C01.S01.A06": {
+      "bookId": "M02.B05",
+      "status": "published",
+      "sha256": "defa3635d740f248372b842c2839add2c6a7f9037132beefc230745d0f8127ad",
+      "sectionsCount": 4
+    },
+    "M02.B05.C01.S01.A07": {
+      "bookId": "M02.B05",
+      "status": "published",
+      "sha256": "97268d5f7b2853974059b93203026f2b5543f2ff00187d654b3008b7230a23d0",
+      "sectionsCount": 4
+    },
+    "M02.B05.C01.S01.A08": {
+      "bookId": "M02.B05",
+      "status": "published",
+      "sha256": "2a8175c3c5a99f3c9eb24a94bc3788f3c72077d37fc0e03cc2191af6e131c66c",
+      "sectionsCount": 4
+    },
+    "M03.B01.C01.S01.A01": {
+      "bookId": "M03.B01",
+      "status": "published",
+      "sha256": "ada637b2fd937a0fd13f82cc80a032b1e70db6957c866d2155baddb7dd8625d1",
+      "sectionsCount": 7
+    },
+    "M03.B01.C01.S01.A02": {
+      "bookId": "M03.B01",
+      "status": "published",
+      "sha256": "0977e7539b5cccc464d6ec94c7c55e3cc3bd5afe870695cf3eead6ecf86623ed",
+      "sectionsCount": 7
+    },
+    "M03.B01.C01.S01.A03": {
+      "bookId": "M03.B01",
+      "status": "published",
+      "sha256": "7ee9f38fb633bcefe87d86301ed9b62aa25a17ca198b57d93744f18491e785ca",
+      "sectionsCount": 7
+    },
+    "M03.B01.C01.S01.A04": {
+      "bookId": "M03.B01",
+      "status": "published",
+      "sha256": "fc3586e3362ae184dad39f2687da2e1276a87195d5a5c402424d7f03762fc2e3",
+      "sectionsCount": 8
+    },
+    "M03.B01.C01.S01.A05": {
+      "bookId": "M03.B01",
+      "status": "published",
+      "sha256": "1a18c42ca5ec4d380941ee9c78dde9c9f0fc8fc49b65a71acebe016cded8b992",
+      "sectionsCount": 8
+    },
+    "M03.B01.C01.S01.A06": {
+      "bookId": "M03.B01",
+      "status": "published",
+      "sha256": "85703e7debb08a6c9f5580bf06ddfc89b348401aefc6f7ff54a44f0450927af5",
+      "sectionsCount": 8
+    },
+    "M03.B01.C01.S01.A07": {
+      "bookId": "M03.B01",
+      "status": "published",
+      "sha256": "2d99510463f27c7ed26d91a1a4361372446cce102c0c306f2d26e75ca3d44079",
+      "sectionsCount": 8
+    },
+    "M03.B01.C01.S01.A08": {
+      "bookId": "M03.B01",
+      "status": "published",
+      "sha256": "7f0d0ef3318ee95442344662214485fb54ab42b8d403324949baea513dd58a04",
+      "sectionsCount": 8
+    },
+    "M03.B02.C01.S01.A01": {
+      "bookId": "M03.B02",
+      "status": "published",
+      "sha256": "58fa83a6f8e8144a5a77d991e85a805fc5c778c21bc561029f58a6985716f494",
+      "sectionsCount": 9
+    },
+    "M03.B02.C01.S01.A03": {
+      "bookId": "M03.B02",
+      "status": "published",
+      "sha256": "66fa4a81f8deafd00be1f017cbf8bd3fdf5fa0c4a6de7abb0d1b6bcc51794852",
+      "sectionsCount": 10
+    },
+    "M03.B02.C01.S01.A04": {
+      "bookId": "M03.B02",
+      "status": "published",
+      "sha256": "4f03360457758c6b39344d5fd237f5cfae0fbf324b1ed51a222a5958e549c63a",
+      "sectionsCount": 8
+    },
+    "M03.B02.C01.S01.A05": {
+      "bookId": "M03.B02",
+      "status": "published",
+      "sha256": "4b85cc493cd33b3128bbfa8d3646544d38ef9d338279c198456c8863eb30ded1",
+      "sectionsCount": 9
+    },
+    "M03.B02.C01.S01.A06": {
+      "bookId": "M03.B02",
+      "status": "published",
+      "sha256": "17639c73d0ecc02d817e894355f6f71b37a09ad3936754c863bdec9e54490c89",
+      "sectionsCount": 7
+    },
+    "M03.B02.C01.S01.A07": {
+      "bookId": "M03.B02",
+      "status": "published",
+      "sha256": "6e13cb30d66d84796cd08c1902c640dc9945a49653c768c5198df0d3b8d95191",
+      "sectionsCount": 8
+    },
+    "M03.B02.C01.S01.A08": {
+      "bookId": "M03.B02",
+      "status": "published",
+      "sha256": "cad69095a5832d8eab963556bd801fc3dd595482a5fcfd017e9324a1e7c80800",
+      "sectionsCount": 9
+    },
+    "M03.B02.C01.S01.A09": {
+      "bookId": "M03.B02",
+      "status": "published",
+      "sha256": "43b8b310e7f9b934aeb5a820b9abdd66f101def9f28259e6908d78f449b3fb5d",
+      "sectionsCount": 9
+    },
+    "M03.B03.C01.S01.A01": {
+      "bookId": "M03.B03",
+      "status": "published",
+      "sha256": "9a10201705ec331ec7e977577a01a4afbcc28bebef71ecb501de1a0cf99bd7df",
+      "sectionsCount": 10
+    },
+    "M03.B03.C01.S01.A02": {
+      "bookId": "M03.B03",
+      "status": "published",
+      "sha256": "e7a21bd38c5194b5127c30828855e084c07679c31304d4859169c83ab8bd1c61",
+      "sectionsCount": 10
+    },
+    "M03.B03.C01.S01.A03": {
+      "bookId": "M03.B03",
+      "status": "published",
+      "sha256": "adda9e1479b554ee7afe6f949c4aaa9ae12e39017238a2f7b05ae45404a976c6",
+      "sectionsCount": 11
+    },
+    "M03.B03.C01.S01.A04": {
+      "bookId": "M03.B03",
+      "status": "published",
+      "sha256": "d9737bc6a52bcfc4e25a7cdf3b11a554146f0de2b2cdaac5c52202ef8c17d0ef",
+      "sectionsCount": 11
+    },
+    "M03.B03.C01.S01.A05": {
+      "bookId": "M03.B03",
+      "status": "published",
+      "sha256": "d63ee24576a78833c7249aa1555517441526501ac5fb9d394b63bc881c923f4b",
+      "sectionsCount": 4
+    },
+    "M03.B03.C01.S01.A06": {
+      "bookId": "M03.B03",
+      "status": "published",
+      "sha256": "df839813780c8939c8f8eb31827ef8408059a20a68941c6f7bc7b1f837eebb0a",
+      "sectionsCount": 9
+    },
+    "M03.B03.C01.S01.A07": {
+      "bookId": "M03.B03",
+      "status": "published",
+      "sha256": "63004aa49e6e11d35f44cb8156f3c0440d19d369e0e340b31d1f10c53167f30b",
+      "sectionsCount": 9
+    },
+    "M03.B03.C01.S01.A08": {
+      "bookId": "M03.B03",
+      "status": "published",
+      "sha256": "90fb10090dafb662ca4913b1babdcfea6fd430a0f11e876d9a9eaa6b6b6c03a4",
+      "sectionsCount": 4
+    },
+    "M03.B03.C01.S01.A09": {
+      "bookId": "M03.B03",
+      "status": "published",
+      "sha256": "dcf5ea3f536897746d91d00a5ee00c9952b860547d29def0debd2dff915296f2",
+      "sectionsCount": 4
+    },
+    "M03.B03.C01.S01.A10": {
+      "bookId": "M03.B03",
+      "status": "published",
+      "sha256": "65f7cced7cfa31e6d78aace04c95f3725e8deb765f2b31286831ac68ffb8245c",
+      "sectionsCount": 4
+    },
+    "M03.B03.C01.S01.A11": {
+      "bookId": "M03.B03",
+      "status": "published",
+      "sha256": "00290cb9693c93e2ecea647ca95e95b01a37ec3cdde411d9927f68f2401ceaee",
+      "sectionsCount": 4
+    },
+    "M03.B03.C01.S01.A12": {
+      "bookId": "M03.B03",
+      "status": "published",
+      "sha256": "3e8e5523ca1fe0d698df109ce42f27392101fe0d7342a6935af34e750ee950c4",
+      "sectionsCount": 4
+    },
+    "M03.B03.C01.S01.A13": {
+      "bookId": "M03.B03",
+      "status": "published",
+      "sha256": "0de5edda4491cdab2fc1952893fd51ad613035626f1cccce51fc44e9f6962d42",
+      "sectionsCount": 4
+    },
+    "M03.B03.C01.S01.A14": {
+      "bookId": "M03.B03",
+      "status": "published",
+      "sha256": "f44f756e4b60284d10466e03e7386d557827a21a43f30e4fb4a5ff4b60fcda49",
+      "sectionsCount": 10
+    },
+    "M03.B04.C01.S01.A01": {
+      "bookId": "M03.B04",
+      "status": "published",
+      "sha256": "5225e44cfa644e71ef8e81420a6c08146b1a126f5af7d73a505da0309c2445b4",
+      "sectionsCount": 11
+    },
+    "M03.B04.C01.S01.A02": {
+      "bookId": "M03.B04",
+      "status": "published",
+      "sha256": "a2e0e1bb13593d25c8c9b1aa6becd7c855426321fa123c49b93b866c3f2ecc79",
+      "sectionsCount": 9
+    },
+    "M03.B04.C01.S01.A03": {
+      "bookId": "M03.B04",
+      "status": "published",
+      "sha256": "8e3b4b4f57dd93332e233c15f5ab9d906548cdc87b0c0095541c514538481a52",
+      "sectionsCount": 4
+    },
+    "M03.B04.C01.S01.A04": {
+      "bookId": "M03.B04",
+      "status": "published",
+      "sha256": "329ef85ec2858f0c89caa09c5499229179db4a00cae57a4a0a283e878b00a4cf",
+      "sectionsCount": 4
+    },
+    "M03.B04.C01.S01.A05": {
+      "bookId": "M03.B04",
+      "status": "published",
+      "sha256": "575fb1d1d37560c83b4934f66453999c230acd8e6b34378c865ad4627c6ceada",
+      "sectionsCount": 4
+    },
+    "M03.B04.C01.S01.A06": {
+      "bookId": "M03.B04",
+      "status": "published",
+      "sha256": "c84e7063e289958f7160d3d5bb4bb97538cfd31ca346d81b17028a8a5780cc5e",
+      "sectionsCount": 10
+    },
+    "M03.B04.C01.S01.A07": {
+      "bookId": "M03.B04",
+      "status": "published",
+      "sha256": "2ff6894a63a1f316ca2e233ef489f4b86ddd9368d1335619fac6af884db76172",
+      "sectionsCount": 4
+    },
+    "M03.B04.C01.S01.A08": {
+      "bookId": "M03.B04",
+      "status": "published",
+      "sha256": "800271de1b495422a11350eaff5a1c73501ed43c1fff9be85b20e9349283d729",
+      "sectionsCount": 4
+    },
+    "M03.B04.C01.S01.A09": {
+      "bookId": "M03.B04",
+      "status": "published",
+      "sha256": "c747d0a6720c3edbad3338664647396b7502917d63f25527cab38001048baf8f",
+      "sectionsCount": 4
+    },
+    "M03.B04.C02.S01.A01": {
+      "bookId": "M03.B04",
+      "status": "published",
+      "sha256": "e3eafd2693efa3a3ce12c1884d05e37976dcc6b8131604fca6cc1dbb6d3fd53e",
+      "sectionsCount": 11
+    },
+    "M03.B04.C02.S01.A02": {
+      "bookId": "M03.B04",
+      "status": "published",
+      "sha256": "cec80925fe057bd70f1f133f6250d8507225a8ac0d64e0fdfc97422fb557897d",
+      "sectionsCount": 4
+    },
+    "M03.B05.C01.S01.A01": {
+      "bookId": "M03.B05",
+      "status": "published",
+      "sha256": "da2a1c43910659f776f7f0f5440f7684b2bf535e01fa64fdc33ee94a2fdd378f",
+      "sectionsCount": 10
+    },
+    "M03.B05.C01.S01.A02": {
+      "bookId": "M03.B05",
+      "status": "published",
+      "sha256": "0abe8b2037f8aad55ca6c488a4b87df01bb8369f34a2213b2036cd5c5d33005f",
+      "sectionsCount": 4
+    },
+    "M03.B05.C01.S01.A03": {
+      "bookId": "M03.B05",
+      "status": "published",
+      "sha256": "d82a2ad47cc9151d84905c2443906d4310ecf961cbb5e19f78b2f71f233995cc",
+      "sectionsCount": 4
+    },
+    "M03.B05.C01.S01.A04": {
+      "bookId": "M03.B05",
+      "status": "published",
+      "sha256": "78258f2408482774ce15f8616ae466fe89938ed9b4ac1dc30f494ebff161edf2",
+      "sectionsCount": 4
+    },
+    "M03.B05.C01.S01.A05": {
+      "bookId": "M03.B05",
+      "status": "published",
+      "sha256": "7eb57af4c05def60507bdccb98457286234ccd436093aacbc7561e2df4d1d4b6",
+      "sectionsCount": 4
+    },
+    "M03.B05.C01.S01.A06": {
+      "bookId": "M03.B05",
+      "status": "published",
+      "sha256": "4a8adbb37984e12005c873c15ce97e19a1a9c3c64e4c12fc18064a2bdc6cc00e",
+      "sectionsCount": 4
+    },
+    "M03.B05.C01.S01.A07": {
+      "bookId": "M03.B05",
+      "status": "published",
+      "sha256": "c4f811d55e0780331c222bf2d64b12bea26e801fe42500f3a4e07845d668612d",
+      "sectionsCount": 4
+    },
+    "M03.B05.C01.S01.A08": {
+      "bookId": "M03.B05",
+      "status": "published",
+      "sha256": "7a97e93f4610c36c9c3ce3f58bd690befc77d432f0dee37259c6e98a36b76405",
+      "sectionsCount": 9
+    },
+    "M03.B05.C01.S01.A09": {
+      "bookId": "M03.B05",
+      "status": "published",
+      "sha256": "d7ed9538eb321349b3f2850d39fd6c86e51d6e3453def16ee25e18b925157f94",
+      "sectionsCount": 4
+    },
+    "M03.B05.C01.S01.A10": {
+      "bookId": "M03.B05",
+      "status": "published",
+      "sha256": "2cd3687e4f36487cb9a81dbc098b25304232ea636e5d8833315c5dd6d6c40179",
+      "sectionsCount": 10
+    },
+    "M04.B01.C01.S01.A01": {
+      "bookId": "M04.B01",
+      "status": "published",
+      "sha256": "3fd58efe2c524523295e442874d1e64d2c8fe95963939da4783a5d3509f98ed6",
+      "sectionsCount": 9
+    },
+    "M04.B01.C01.S01.A02": {
+      "bookId": "M04.B01",
+      "status": "published",
+      "sha256": "f690c5ea9bc8a21b73ff1abc2535d23daabd0af14235dfed740e4df262a25c81",
+      "sectionsCount": 9
+    },
+    "M04.B01.C01.S01.A03": {
+      "bookId": "M04.B01",
+      "status": "published",
+      "sha256": "12f9dd159e0292d09cdf8c6cbc2f2ef21f259bf2366779588c72c81175a05670",
+      "sectionsCount": 12
+    },
+    "M04.B01.C01.S01.A04": {
+      "bookId": "M04.B01",
+      "status": "published",
+      "sha256": "b971ffd7b8adbac574c77aa96a569e7f3714cb7a819eeacf369e43c1afe49476",
+      "sectionsCount": 8
+    },
+    "M04.B01.C01.S01.A05": {
+      "bookId": "M04.B01",
+      "status": "published",
+      "sha256": "c2a02de6682241d8cfc4a0e3d9f41af8185d51a9730dac660af24edd68eaee83",
+      "sectionsCount": 11
+    },
+    "M04.B01.C01.S01.A06": {
+      "bookId": "M04.B01",
+      "status": "published",
+      "sha256": "40a337dc401c5527e20af768267c07f992a1939c0e5ac0d946901e4e1c465447",
+      "sectionsCount": 12
+    },
+    "M04.B01.C01.S01.A07": {
+      "bookId": "M04.B01",
+      "status": "published",
+      "sha256": "514e995d47c9e0f802eb0a2fdf455f12f4fabf12182c0d3a27c02aa2395ece6c",
+      "sectionsCount": 11
+    },
+    "M04.B01.C01.S01.A08": {
+      "bookId": "M04.B01",
+      "status": "published",
+      "sha256": "a1635008e373551dc5d005b270bf5a0eaa6401dd9e2cc585813aca4d0eedd94c",
+      "sectionsCount": 10
+    },
+    "M04.B01.C01.S01.A09": {
+      "bookId": "M04.B01",
+      "status": "published",
+      "sha256": "3c4f8091ca9f783ef01336ad0f8c371ddf38ada2405ae8e28f5f7624cf2e7294",
+      "sectionsCount": 12
+    },
+    "M04.B01.C02.S01.A01": {
+      "bookId": "M04.B01",
+      "status": "published",
+      "sha256": "cec0f9a1e10619dc1a976d398b3124083e3f091d3627e914efe40a6f6e74159a",
+      "sectionsCount": 11
+    },
+    "M04.B02.C01.S01.A01": {
+      "bookId": "M04.B02",
+      "status": "published",
+      "sha256": "72394aa7fcaa316dd0a60af23fb4afef09dd414fe310e47ec9d568e8c4d486d0",
+      "sectionsCount": 12
+    },
+    "M04.B02.C01.S01.A02": {
+      "bookId": "M04.B02",
+      "status": "published",
+      "sha256": "9c42a36cf2ae5e950c9d74294404d62ba3add50b98ee89f9c6595cd6e4a869a5",
+      "sectionsCount": 12
+    },
+    "M04.B02.C01.S01.A03": {
+      "bookId": "M04.B02",
+      "status": "published",
+      "sha256": "d7b48e40d3ade864d4d127031985fe9936fa80a6ddfa72640caf5b5777286c6f",
+      "sectionsCount": 12
+    },
+    "M04.B02.C01.S01.A04": {
+      "bookId": "M04.B02",
+      "status": "published",
+      "sha256": "2b120e5e2a59d10ed7338608d2a56d7f85ff9fa29ecf9d6d0003440720a9779a",
+      "sectionsCount": 11
+    },
+    "M04.B02.C01.S01.A05": {
+      "bookId": "M04.B02",
+      "status": "published",
+      "sha256": "814d2468b7506a8a45e872c648eedd949eb5213d21a09a547543ff2f5ac6b450",
+      "sectionsCount": 11
+    },
+    "M04.B02.C01.S01.A06": {
+      "bookId": "M04.B02",
+      "status": "published",
+      "sha256": "df9def96e6c8e49606306fb7d4b416354ca9405ce7d53c07bab1927fec616b75",
+      "sectionsCount": 11
+    },
+    "M04.B02.C01.S01.A07": {
+      "bookId": "M04.B02",
+      "status": "published",
+      "sha256": "686b92c630e674ecd084ec8505fc2eb1098817731b229800129f07f58c1c9b9a",
+      "sectionsCount": 12
+    },
+    "M04.B02.C01.S01.A08": {
+      "bookId": "M04.B02",
+      "status": "published",
+      "sha256": "efb3ebc491a480f99b7540b790679c516941557977d4f7c014f4ff5a225ab740",
+      "sectionsCount": 11
+    },
+    "M04.B02.C01.S01.A09": {
+      "bookId": "M04.B02",
+      "status": "published",
+      "sha256": "318928a4976c3d89a5bedbe0affd8fed0ac7ddae07b55dc5122f740c6fec1510",
+      "sectionsCount": 11
+    },
+    "M04.B02.C01.S01.A10": {
+      "bookId": "M04.B02",
+      "status": "published",
+      "sha256": "5ba02cda027324ebe8ccbf623fab210011c2a3c4d9128656f106610391b95b23",
+      "sectionsCount": 11
+    },
+    "M04.B02.C01.S01.A11": {
+      "bookId": "M04.B02",
+      "status": "published",
+      "sha256": "bb7647501b722bf7660acdd50457e37eee8681db34cb3c230bb4c2d257d34e70",
+      "sectionsCount": 12
+    },
+    "M04.B03.C01.S01.A01": {
+      "bookId": "M04.B03",
+      "status": "published",
+      "sha256": "b64c201081b85f9b725e51f4a0780a5b2e91e7fe78f680b346c991ca01f4e738",
+      "sectionsCount": 3
+    },
+    "M04.B03.C01.S01.A02": {
+      "bookId": "M04.B03",
+      "status": "published",
+      "sha256": "542ec4850c55b9563b10a286059f4e9de4873b29e0517dd8db49e226e42840b9",
+      "sectionsCount": 3
+    },
+    "M04.B03.C01.S01.A03": {
+      "bookId": "M04.B03",
+      "status": "published",
+      "sha256": "0269756f129bdb0e6f1893ec128b03bf6d853b5f2c63a4ca7319c134c4d18969",
+      "sectionsCount": 3
+    },
+    "M04.B03.C01.S01.A04": {
+      "bookId": "M04.B03",
+      "status": "published",
+      "sha256": "c8182267061b79ccc531b278f55b5bcfaec8b62353573f81e4215ac71edbf0fe",
+      "sectionsCount": 3
+    },
+    "M04.B03.C01.S01.A05": {
+      "bookId": "M04.B03",
+      "status": "published",
+      "sha256": "1aa9ee91f30a67e71bdde683dd25a7c1c4f3562feb14833581a6ab25e1cbf081",
+      "sectionsCount": 3
+    },
+    "M04.B03.C01.S01.A06": {
+      "bookId": "M04.B03",
+      "status": "published",
+      "sha256": "e8d45e2e9c687413e2fa6dc7702c6c5c601badd72c8a8e81946dbd9184dd6322",
+      "sectionsCount": 3
+    },
+    "M04.B03.C01.S01.A07": {
+      "bookId": "M04.B03",
+      "status": "published",
+      "sha256": "080e813f1a970b09f7eead377950e2dd182222b138d9673a665e00071b19ba13",
+      "sectionsCount": 3
+    },
+    "M04.B03.C01.S01.A08": {
+      "bookId": "M04.B03",
+      "status": "published",
+      "sha256": "842b14f1f6eecabd88fecadd4369071e1e37321ace2b4e5348641a94a945e7c0",
+      "sectionsCount": 2
+    },
+    "M04.B03.C01.S01.A09": {
+      "bookId": "M04.B03",
+      "status": "published",
+      "sha256": "380fbd0814ae1c71265a5e0924c67d1ae52f3ab03b742b531af89e9e79c21f5e",
+      "sectionsCount": 3
+    },
+    "M04.B03.C01.S01.A10": {
+      "bookId": "M04.B03",
+      "status": "published",
+      "sha256": "22722c011cee098967dfb7d7de3393e6ad5aa3519588bf3444895f666ae04a12",
+      "sectionsCount": 3
+    },
+    "M04.B04.C01.S01.A02": {
+      "bookId": "M04.B04",
+      "status": "published",
+      "sha256": "d7d87083718893b2342bdc4a08e8bbe4b8200bc0fffcedbef5697471edd09b77",
+      "sectionsCount": 12
+    },
+    "M04.B04.C01.S01.A03": {
+      "bookId": "M04.B04",
+      "status": "published",
+      "sha256": "bbdd7e8649758ca4801a516a9709c85e0b1cffc0f33da30e8fc437f8033da05d",
+      "sectionsCount": 12
+    },
+    "M04.B04.C01.S01.A04": {
+      "bookId": "M04.B04",
+      "status": "published",
+      "sha256": "b1c4673dc5466741345a763a441e11a1706cd6c66309d51c8b9b94e014089c44",
+      "sectionsCount": 13
+    },
+    "M04.B04.C01.S01.A05": {
+      "bookId": "M04.B04",
+      "status": "published",
+      "sha256": "fa5aa2e6ef4d4749743895e0591d4a9dc3d242d1a1c3824aed50bd699e8b24b1",
+      "sectionsCount": 12
+    },
+    "M04.B04.C01.S01.A06": {
+      "bookId": "M04.B04",
+      "status": "published",
+      "sha256": "ffef6f38ba066fbc70f0b4d6f24a0ece0ea4b2351627cc8a7dfd7144ebc69ebe",
+      "sectionsCount": 12
+    },
+    "M04.B04.C01.S01.A07": {
+      "bookId": "M04.B04",
+      "status": "published",
+      "sha256": "e6c318d8353a7cc9055bb89153dca59b99f3c66fd10b4b6f2ec1db8405ce11aa",
+      "sectionsCount": 13
+    },
+    "M04.B04.C01.S01.A08": {
+      "bookId": "M04.B04",
+      "status": "published",
+      "sha256": "e3785c8477fd505959cf1ce11dd77428005b4fac557556bb7c519cc60e4632ac",
+      "sectionsCount": 13
+    },
+    "M04.B04.C01.S01.A09": {
+      "bookId": "M04.B04",
+      "status": "published",
+      "sha256": "9d51c623728b248d6742c152819c95f80c32a80436d437b5d0965e884f668f6d",
+      "sectionsCount": 12
+    },
+    "M04.B05.C01.S01.A01": {
+      "bookId": "M04.B05",
+      "status": "published",
+      "sha256": "49e0b5326cdcac11fdce85f5dadba9fb1de7143e8b70362bd9703df1673b7b22",
+      "sectionsCount": 13
+    },
+    "M04.B05.C01.S01.A02": {
+      "bookId": "M04.B05",
+      "status": "published",
+      "sha256": "60f590597a4ae2e51f0153c9126ded68018be3a790653cf209b4c1ad1be819fb",
+      "sectionsCount": 12
+    },
+    "M04.B05.C01.S01.A03": {
+      "bookId": "M04.B05",
+      "status": "published",
+      "sha256": "b96543a1366fc5589387960b7cc8b5824fa82fabf1e3c07338731ae4c6c59a63",
+      "sectionsCount": 12
+    },
+    "M04.B05.C01.S01.A04": {
+      "bookId": "M04.B05",
+      "status": "published",
+      "sha256": "ab16ec1cb4a0c0583b71bb9538b0ebc4c881defad3fb125753f4c210cf7b2fe3",
+      "sectionsCount": 12
+    },
+    "M04.B05.C01.S01.A05": {
+      "bookId": "M04.B05",
+      "status": "published",
+      "sha256": "b8ab30ba411139c19359b9f597d07b0201e87ff6b47ab1024405b198ab36a9f2",
+      "sectionsCount": 12
+    },
+    "M04.B05.C01.S01.A06": {
+      "bookId": "M04.B05",
+      "status": "published",
+      "sha256": "c2fb39f9e5dc58494b86485c9089fa4d56ef6dd0690d7d692b5d0a4e2c99fcde",
+      "sectionsCount": 12
+    },
+    "M04.B05.C01.S01.A07": {
+      "bookId": "M04.B05",
+      "status": "published",
+      "sha256": "4c08b9932e6861576a59c79d8aa6e05a0d77b3ca9b7c10a8c79fb1c1b916aef4",
+      "sectionsCount": 13
+    },
+    "M04.B05.C01.S01.A08": {
+      "bookId": "M04.B05",
+      "status": "published",
+      "sha256": "85074dd37a0f32fb5e02974d58c38efbd0480823886a12162c3b2170811a0b48",
+      "sectionsCount": 12
+    },
+    "M04.B05.C01.S01.A09": {
+      "bookId": "M04.B05",
+      "status": "published",
+      "sha256": "6b899f7b396ffed4aca10a997314e1adf01a31964f5aa8d51e48ef2da627637d",
+      "sectionsCount": 4
+    },
+    "M04.B05.C02.S01.A01": {
+      "bookId": "M04.B05",
+      "status": "published",
+      "sha256": "34b7eea50a47e96f8a0c56c46e99d8b80b33ce13235fe4da15e048b262b2337b",
+      "sectionsCount": 13
+    },
+    "M04.B05.C02.S01.A02": {
+      "bookId": "M04.B05",
+      "status": "published",
+      "sha256": "211a766167d216096a305621b23f6ada1380332fdd67271c6c885310a21b217e",
+      "sectionsCount": 12
+    },
+    "M05.B01.C01.S01.A02": {
+      "bookId": "M05.B01",
+      "status": "published",
+      "sha256": "ceffa9936bd1dc1707a8051cbe030f853ea02fb82484dc2be4fd27cf0091fd21",
+      "sectionsCount": 9
+    },
+    "M05.B01.C01.S01.A03": {
+      "bookId": "M05.B01",
+      "status": "published",
+      "sha256": "737b1d4f1b86e97bdc7174579953dffceab44970744c5b34ffe2c7d56c3d46b5",
+      "sectionsCount": 11
+    },
+    "M05.B01.C01.S01.A04": {
+      "bookId": "M05.B01",
+      "status": "published",
+      "sha256": "999011a1c879b16f104839580713302388f40b507a0aa97723be566613f6aecb",
+      "sectionsCount": 13
+    },
+    "M05.B01.C01.S01.A05": {
+      "bookId": "M05.B01",
+      "status": "published",
+      "sha256": "492c965396a5d22ef9a7fa8ee4e6e06f91a9911757fb4cfe7ce420d26cc7146c",
+      "sectionsCount": 4
+    },
+    "M05.B01.C01.S01.A06": {
+      "bookId": "M05.B01",
+      "status": "published",
+      "sha256": "22d2bc0877b04543a1ca58663e49e457b94b79049af56f0bc3cce1996175578e",
+      "sectionsCount": 13
+    },
+    "M05.B01.C01.S01.A07": {
+      "bookId": "M05.B01",
+      "status": "published",
+      "sha256": "fd8a099a761e9026c0650101390ac5501a91e5bcc3324c5ae65848220fd33c94",
+      "sectionsCount": 11
+    },
+    "M05.B02.C01.S01.A02": {
+      "bookId": "M05.B02",
+      "status": "published",
+      "sha256": "1a3177695fad68824e3c7acb675ca96b735175ee7582f8a1dbe1286fba8ef7b2",
+      "sectionsCount": 11
+    },
+    "M05.B02.C01.S01.A03": {
+      "bookId": "M05.B02",
+      "status": "published",
+      "sha256": "068206ddfd5e8db1ac66d2cc9efdff00d1200df827dd56afedc94010dfd835fe",
+      "sectionsCount": 11
+    },
+    "M05.B02.C01.S01.A05": {
+      "bookId": "M05.B02",
+      "status": "published",
+      "sha256": "455bcdd71816c2b4f26e794972d0c9d300a07a7dda383716472dc98baa4b42de",
+      "sectionsCount": 12
+    },
+    "M05.B02.C02.S01.A01": {
+      "bookId": "M05.B02",
+      "status": "published",
+      "sha256": "875c615af5bc4e25e997039d97ad42a5b7be075f54c7525eaa6370a02699c7cc",
+      "sectionsCount": 11
+    },
+    "M05.B03.C01.S01.A04": {
+      "bookId": "M05.B03",
+      "status": "published",
+      "sha256": "418964a164a5f6a97696b9b1613c581a3fc96359125eee9ecfd6a88ca6053d36",
+      "sectionsCount": 12
+    },
+    "M05.B03.C01.S01.A06": {
+      "bookId": "M05.B03",
+      "status": "published",
+      "sha256": "a4815b010ee3b515cc78317564f3a664cb14821926107f0a224b9755e300ae46",
+      "sectionsCount": 11
+    },
+    "M05.B03.C02.S01.A01": {
+      "bookId": "M05.B03",
+      "status": "published",
+      "sha256": "6f966378881f12be764d84b2eafcdf1f5906671232917bbc8398a80ca744131a",
+      "sectionsCount": 11
+    },
+    "M05.B05.C01.S01.A03": {
+      "bookId": "M05.B05",
+      "status": "published",
+      "sha256": "2b7d8074f514689c9cac2ffa8f1d7d8f939a6817676ad50c48d3adac822a8cc0",
+      "sectionsCount": 12
+    },
+    "M05.B05.C01.S01.A05": {
+      "bookId": "M05.B05",
+      "status": "published",
+      "sha256": "71d8cb888fa785ed0f4cb4e6d49f7c1879e094a2d21f88feb360ccce64f07122",
+      "sectionsCount": 13
+    },
+    "M05.B06.C01.S01.A01": {
+      "bookId": "M05.B06",
+      "status": "published",
+      "sha256": "3c315cbb3051355a66411e7a67347bda6cef43947f0b8446ee00f1042dd3b230",
+      "sectionsCount": 11
+    },
+    "M05.B06.C01.S01.A03": {
+      "bookId": "M05.B06",
+      "status": "published",
+      "sha256": "a1ccc82c57ca4161a6d47d878760a1a3def2dd78f9ab1d77bfea281117870178",
+      "sectionsCount": 13
+    },
+    "M05.B06.C01.S01.A04": {
+      "bookId": "M05.B06",
+      "status": "published",
+      "sha256": "8c08b1c963f4caa4dd9d428c96aa8ed66f09bfe652dfb7826bf55882d8726c98",
+      "sectionsCount": 13
+    },
+    "M05.B06.C01.S01.A06": {
+      "bookId": "M05.B06",
+      "status": "published",
+      "sha256": "39ffbe7322ccfc72d5ca2d0839672fbe554e09e986e0780fb1ba72f14650553c",
+      "sectionsCount": 12
+    },
+    "M05.B06.C01.S01.A07": {
+      "bookId": "M05.B06",
+      "status": "published",
+      "sha256": "184968382e6f1025b464a0980ae94445c93d98f9f4ff053fa822a9d7ffc5236e",
+      "sectionsCount": 12
+    },
+    "M05.B06.C01.S01.A08": {
+      "bookId": "M05.B06",
+      "status": "published",
+      "sha256": "985d82450bfd356c44f8d0d28dc3efc0cc639f6254c40eff0ce35fecdfb5874d",
+      "sectionsCount": 12
+    },
+    "M06.B01.C01.S01.A01": {
+      "bookId": "M06.B01",
+      "status": "published",
+      "sha256": "a31dad9dbcd1c57d07b7d7c0779999f3e598edc16a02ed61556a68227c181f73",
+      "sectionsCount": 4
+    },
+    "M06.B01.C01.S01.A02": {
+      "bookId": "M06.B01",
+      "status": "published",
+      "sha256": "2ffa33d2c396291a58ed06823fecd91d3fb4c8fba211995c71da338e9d1515af",
+      "sectionsCount": 4
+    },
+    "M06.B01.C01.S01.A03": {
+      "bookId": "M06.B01",
+      "status": "published",
+      "sha256": "fbff293f33dee271c42bf27619f3713293f4ad74e2d731db0ddbee26662f1490",
+      "sectionsCount": 4
+    },
+    "M06.B01.C01.S01.A04": {
+      "bookId": "M06.B01",
+      "status": "published",
+      "sha256": "b53a0e4e73545eb1b5f1aa2156c98f51337e9b1665c4ece0bd7e3a88f72dbca2",
+      "sectionsCount": 4
+    },
+    "M06.B01.C01.S01.A05": {
+      "bookId": "M06.B01",
+      "status": "published",
+      "sha256": "110292cae7bc6933d712721c6a9c9688fd6d2c9e7739452b33c540636ce32c5b",
+      "sectionsCount": 4
+    },
+    "M06.B01.C01.S01.A06": {
+      "bookId": "M06.B01",
+      "status": "published",
+      "sha256": "f001004b54ec1aedff4f75610cabfa44d8caf473363844fa912349096e2acf30",
+      "sectionsCount": 4
+    },
+    "M06.B01.C01.S01.A07": {
+      "bookId": "M06.B01",
+      "status": "published",
+      "sha256": "bfd169f6d64083bf6beaa972f26885d701fa86bccde0e00b809f70def718c1eb",
+      "sectionsCount": 4
+    },
+    "M06.B01.C02.S01.A01": {
+      "bookId": "M06.B01",
+      "status": "published",
+      "sha256": "41b32addd37db1ac7e7d026ac0ab14e9e2cb2b83e5e8d54fe6373becf8b049ce",
+      "sectionsCount": 4
+    },
+    "M06.B01.C02.S01.A02": {
+      "bookId": "M06.B01",
+      "status": "published",
+      "sha256": "eb907dad3d02d259dce0dfa9e9a27717a3d28486602991cd1f0c0283864468c8",
+      "sectionsCount": 4
+    },
+    "M06.B02.C01.S01.A01": {
+      "bookId": "M06.B02",
+      "status": "published",
+      "sha256": "22c28c08615574a0c07569ef7f61bb738d513302d9d95a659d6a69087211b05e",
+      "sectionsCount": 4
+    },
+    "M06.B02.C01.S01.A02": {
+      "bookId": "M06.B02",
+      "status": "published",
+      "sha256": "16d271e895942ff5de1380a4aa99b94768bf22659ed8c5cde349960f16289bea",
+      "sectionsCount": 4
+    },
+    "M06.B02.C01.S01.A03": {
+      "bookId": "M06.B02",
+      "status": "published",
+      "sha256": "b8746948c428d9cb597d4d7c21cff37852a4d909af98efdc6e341c09521be84a",
+      "sectionsCount": 4
+    },
+    "M06.B02.C01.S01.A04": {
+      "bookId": "M06.B02",
+      "status": "published",
+      "sha256": "6c863d0a8d488438204334e9fe603bbdf2dd42a99319d5c21fa617f49843a0ac",
+      "sectionsCount": 4
+    },
+    "M06.B02.C01.S01.A05": {
+      "bookId": "M06.B02",
+      "status": "published",
+      "sha256": "7c1028028f02de758ae23f5b85e6b145512b95aa0d959f7a487c3369d3955452",
+      "sectionsCount": 4
+    },
+    "M06.B02.C01.S01.A06": {
+      "bookId": "M06.B02",
+      "status": "published",
+      "sha256": "936e825bb4180f31abbc8d1445c9e71b7f8d6bc075f7b45a477254682504eae4",
+      "sectionsCount": 4
+    },
+    "M06.B02.C01.S01.A07": {
+      "bookId": "M06.B02",
+      "status": "published",
+      "sha256": "ec838c3f9fe2e3563565906154d71a673c9fe56053fcd2a569cc90497c6e716a",
+      "sectionsCount": 4
+    },
+    "M06.B03.C01.S01.A01": {
+      "bookId": "M06.B03",
+      "status": "published",
+      "sha256": "10d920f0e08a0e318fc04686788fc717e3d17ac41d34783ebbd1370dae3a9282",
+      "sectionsCount": 4
+    },
+    "M06.B03.C01.S01.A02": {
+      "bookId": "M06.B03",
+      "status": "published",
+      "sha256": "0b713f7a7c9bc9f64229d5e7cb22b3a526aa6a0f6e19e277f3c74ad97002889b",
+      "sectionsCount": 4
+    },
+    "M06.B03.C01.S01.A03": {
+      "bookId": "M06.B03",
+      "status": "published",
+      "sha256": "3d4697b39492b51a891133700e916ed512e0715fe810f24f62171ba35ef21590",
+      "sectionsCount": 4
+    },
+    "M06.B03.C01.S01.A04": {
+      "bookId": "M06.B03",
+      "status": "published",
+      "sha256": "4e7d11ba1f6b345f93d3721404807974cd1d2cba033a0a708e431e191cb27d52",
+      "sectionsCount": 4
+    },
+    "M06.B03.C01.S01.A05": {
+      "bookId": "M06.B03",
+      "status": "published",
+      "sha256": "18600dc3befeb06af2d251838dfab5129ec737901498317e65aeb947b0d337b8",
+      "sectionsCount": 4
+    },
+    "M06.B03.C01.S01.A06": {
+      "bookId": "M06.B03",
+      "status": "published",
+      "sha256": "cd41e2f0a7b311ac893841ef05f583b4f0c22e09519ac71106449d15415f8e33",
+      "sectionsCount": 4
+    },
+    "M06.B03.C01.S01.A07": {
+      "bookId": "M06.B03",
+      "status": "published",
+      "sha256": "1209f497b66dd481927371b6848f6587402f62c7a56348d53f64328c8df2caaa",
+      "sectionsCount": 4
+    },
+    "M06.B03.C01.S01.A08": {
+      "bookId": "M06.B03",
+      "status": "published",
+      "sha256": "b60e0c958a3c51b25d542290d1858c8bcd7fca88492c65ee267ad01dfb828ca3",
+      "sectionsCount": 4
+    },
+    "M06.B03.C01.S01.A09": {
+      "bookId": "M06.B03",
+      "status": "published",
+      "sha256": "265bba6d080c622cbde32b350cade78f97f96a320b27c992807aae2e201cc56b",
+      "sectionsCount": 4
+    },
+    "M06.B04.C01.S01.A01": {
+      "bookId": "M06.B04",
+      "status": "published",
+      "sha256": "d4ee0489ecb4e8f91526b9dba1b1f78c297d20f5eb3dc9c31f48bdb524dbdf2f",
+      "sectionsCount": 3
+    },
+    "M06.B04.C01.S01.A02": {
+      "bookId": "M06.B04",
+      "status": "published",
+      "sha256": "c0f41939febc15f0c234233220176b861fdfa216865108eb45dc882cb5652a0b",
+      "sectionsCount": 3
+    },
+    "M06.B04.C01.S01.A03": {
+      "bookId": "M06.B04",
+      "status": "published",
+      "sha256": "0ca577a2ee95b94748a41c8a0308006c2a59bc8363ede75f1ebde1c034d2142b",
+      "sectionsCount": 3
+    },
+    "M06.B04.C01.S01.A04": {
+      "bookId": "M06.B04",
+      "status": "published",
+      "sha256": "df00692e2e81af0496dde21447eddff2a90feb38aa5b03c3607b85437905d2a7",
+      "sectionsCount": 3
+    },
+    "M06.B04.C01.S01.A05": {
+      "bookId": "M06.B04",
+      "status": "published",
+      "sha256": "39c506903d14e2e7eeab1f6992b2ed5d18c1c11049199fb5259157f853f241a3",
+      "sectionsCount": 3
+    },
+    "M06.B04.C01.S01.A06": {
+      "bookId": "M06.B04",
+      "status": "published",
+      "sha256": "fc9c40ebbb8ea38353ae6cb36c5fa9799df51e50ec8ba1529a90e10f4ebc2039",
+      "sectionsCount": 3
+    },
+    "M06.B04.C01.S01.A07": {
+      "bookId": "M06.B04",
+      "status": "published",
+      "sha256": "e6bedc5927840477987129b3c2b68afc6e9042e70a4d9418f3efb0eb2324f70f",
+      "sectionsCount": 3
+    },
+    "M06.B04.C01.S01.A08": {
+      "bookId": "M06.B04",
+      "status": "published",
+      "sha256": "aa9bd23af3e076520f89992c6e83e5e6e067d98cbb8c08f2b44b1c42067af0d9",
+      "sectionsCount": 3
+    },
+    "M06.B04.C02.S01.A01": {
+      "bookId": "M06.B04",
+      "status": "published",
+      "sha256": "e79da382c1ed7bedfefcb5c7928f1fb3b7266212b471018608918f6ca181b50d",
+      "sectionsCount": 3
+    },
+    "M07.B01.C01.S01.A01": {
+      "bookId": "M07.B01",
+      "status": "published",
+      "sha256": "3abc2539c25e61b519e117f1232d3d07acbbf86ea8b734ab9321ba9496c55ec6",
+      "sectionsCount": 3
+    },
+    "M07.B01.C01.S01.A02": {
+      "bookId": "M07.B01",
+      "status": "published",
+      "sha256": "a060a5f03691114502e4655d2202cbfc8906d9432d9839af169efabaa762ec08",
+      "sectionsCount": 3
+    },
+    "M07.B01.C01.S01.A03": {
+      "bookId": "M07.B01",
+      "status": "published",
+      "sha256": "fcf4324576ebfb33cee1ed7287ac94194501e839ecd1f69e8e5953e3df8ce6c4",
+      "sectionsCount": 3
+    },
+    "M07.B01.C01.S01.A04": {
+      "bookId": "M07.B01",
+      "status": "published",
+      "sha256": "51eb309397b6fe73f4df3b813e8c414a35373b6738204f56d81b42c361e0b1fe",
+      "sectionsCount": 3
+    },
+    "M07.B01.C01.S01.A05": {
+      "bookId": "M07.B01",
+      "status": "published",
+      "sha256": "83561d4f9d54f973caa8b372f5419986eab8855a1114b6217fd6f4da57180d1e",
+      "sectionsCount": 3
+    },
+    "M07.B01.C01.S01.A06": {
+      "bookId": "M07.B01",
+      "status": "published",
+      "sha256": "7f9e848bcbf533d798f1817b8a7ae70505a74a4e021eb8911fa6fc874c75f655",
+      "sectionsCount": 3
+    },
+    "M07.B01.C01.S01.A07": {
+      "bookId": "M07.B01",
+      "status": "published",
+      "sha256": "e284b5290c0818b529c9dbeb6780dae305b68ccf06ee041e13deba173a1fc7f9",
+      "sectionsCount": 3
+    },
+    "M07.B02.C01.S01.A01": {
+      "bookId": "M07.B02",
+      "status": "published",
+      "sha256": "f359ac600d9faf01ac63d65f620c90998cb7b526966d209fd570b3d8eccede40",
+      "sectionsCount": 3
+    },
+    "M07.B02.C01.S01.A02": {
+      "bookId": "M07.B02",
+      "status": "published",
+      "sha256": "5fcc6dee3397bca8a079589868bf6afb79717316fd785d3190e9614d73a5177a",
+      "sectionsCount": 3
+    },
+    "M07.B02.C01.S01.A03": {
+      "bookId": "M07.B02",
+      "status": "published",
+      "sha256": "fd9af22bdd16dd8909595b1e08bc13e23f8462e6d6e801208498cd7c88cc25b1",
+      "sectionsCount": 3
+    },
+    "M07.B02.C01.S01.A04": {
+      "bookId": "M07.B02",
+      "status": "published",
+      "sha256": "24be08d9bf46ea35efda41897e86752ec971c7fe85ebb642bba9db14e6a741f6",
+      "sectionsCount": 3
+    },
+    "M07.B02.C01.S01.A05": {
+      "bookId": "M07.B02",
+      "status": "published",
+      "sha256": "98b559640373d8c1442ce96114408cb1384509621a1dc187f6f71a5247a2849f",
+      "sectionsCount": 3
+    },
+    "M07.B02.C01.S01.A06": {
+      "bookId": "M07.B02",
+      "status": "published",
+      "sha256": "ef94f426383c9307402d6a98bb5e4c60d6cb47420f3864926b150c1877c4fdd4",
+      "sectionsCount": 3
+    },
+    "M07.B02.C01.S01.A07": {
+      "bookId": "M07.B02",
+      "status": "published",
+      "sha256": "e913684548087531a020d61432db77c4ef2449f9f1d9d479321f0643b1e0b673",
+      "sectionsCount": 3
+    },
+    "M07.B02.C01.S01.A08": {
+      "bookId": "M07.B02",
+      "status": "published",
+      "sha256": "3237ad5db54f454513e411df885730c0de29fe36feb729824404909b58cdc207",
+      "sectionsCount": 3
+    },
+    "M07.B02.C01.S01.A09": {
+      "bookId": "M07.B02",
+      "status": "published",
+      "sha256": "2278ce2fa5b5ae71e482d82af3ebe067b9cae87e236ce192cd0d53a24b7dc8d9",
+      "sectionsCount": 3
+    },
+    "M07.B02.C01.S01.A10": {
+      "bookId": "M07.B02",
+      "status": "published",
+      "sha256": "26a38106358aef58e6059e21c623df7c41fde319cb2d2013baaf695f4a44b27e",
+      "sectionsCount": 3
+    },
+    "M07.B02.C01.S01.A11": {
+      "bookId": "M07.B02",
+      "status": "published",
+      "sha256": "1ea3a420b16fe5df04224a9c488caaa4cbce4b34479ccc8e3934d442b5d7f942",
+      "sectionsCount": 3
+    },
+    "M07.B02.C02.S01.A01": {
+      "bookId": "M07.B02",
+      "status": "published",
+      "sha256": "1ddc9440a9bece8f34b1fcd601acbb01abaf8bb7d9a056f782cd48e4cc6e8d7b",
+      "sectionsCount": 3
+    },
+    "M07.B03.C01.S01.A01": {
+      "bookId": "M07.B03",
+      "status": "published",
+      "sha256": "b6dc1327f72d6da1b68ac4a0d3eab3496455181735baf823939eadf3a4ebf3c1",
+      "sectionsCount": 3
+    },
+    "M07.B03.C01.S01.A02": {
+      "bookId": "M07.B03",
+      "status": "published",
+      "sha256": "56ce2e5042ef3baf2b8e183df9f4774ed94a3e6b219a525febf352e0c94b72f5",
+      "sectionsCount": 3
+    },
+    "M07.B03.C01.S01.A03": {
+      "bookId": "M07.B03",
+      "status": "published",
+      "sha256": "3505ec23b2e11b5b733109cc4ad91012b6540682d8c5a6f8c568a5ba33ff33d3",
+      "sectionsCount": 3
+    },
+    "M07.B03.C01.S01.A04": {
+      "bookId": "M07.B03",
+      "status": "published",
+      "sha256": "2802ede72ab35ef599a30746d3b3c1009a6a159b2564e1d6a0dc0fa78b8feeb9",
+      "sectionsCount": 3
+    },
+    "M07.B03.C01.S01.A05": {
+      "bookId": "M07.B03",
+      "status": "published",
+      "sha256": "24eca1464183e83c57ba3ee3614a037b2f6fcf2317cbced5b59d6e4bd78afbaf",
+      "sectionsCount": 3
+    },
+    "M07.B03.C01.S01.A06": {
+      "bookId": "M07.B03",
+      "status": "published",
+      "sha256": "692b5869d5cee3544bba736a0d4c8e7f84aa4c3683bed0906935755ca298594f",
+      "sectionsCount": 3
+    },
+    "M07.B03.C01.S01.A07": {
+      "bookId": "M07.B03",
+      "status": "published",
+      "sha256": "ffa97cdbd360e2468f095468586292d99e7e2cdbcded31c02385c40962f30d1c",
+      "sectionsCount": 3
+    },
+    "M07.B03.C01.S01.A08": {
+      "bookId": "M07.B03",
+      "status": "published",
+      "sha256": "c1ca961c907f016797493a6fe03e0218d28cbe5d2c618e2d346683d286ad3011",
+      "sectionsCount": 3
+    },
+    "M07.B03.C01.S01.A09": {
+      "bookId": "M07.B03",
+      "status": "published",
+      "sha256": "79bb752f3e8da41037f67906f71a192f504a4499280e7166a3417f839afa551f",
+      "sectionsCount": 3
+    },
+    "M07.B04.C01.S01.A01": {
+      "bookId": "M07.B04",
+      "status": "published",
+      "sha256": "11c53fe61916698b91bb3cc7fc859f2f9da547d184782d5f00b2ad71775ecf79",
+      "sectionsCount": 3
+    },
+    "M07.B04.C01.S01.A02": {
+      "bookId": "M07.B04",
+      "status": "published",
+      "sha256": "1a349eb68b2e67301a9fe3de3afa0f44c9d854c2dc7177399ab79762746ce296",
+      "sectionsCount": 3
+    },
+    "M07.B04.C01.S01.A03": {
+      "bookId": "M07.B04",
+      "status": "published",
+      "sha256": "918b934c3d5eb541f09d9e4c37d9e2f5db3747a9cf39d3aae68ccd099a49e384",
+      "sectionsCount": 3
+    },
+    "M07.B04.C01.S01.A04": {
+      "bookId": "M07.B04",
+      "status": "published",
+      "sha256": "9d28da9c5c33d61032abb99e67c2c4d3d7848b620627cd34ca9789f275c1d5f6",
+      "sectionsCount": 3
+    },
+    "M07.B04.C01.S01.A05": {
+      "bookId": "M07.B04",
+      "status": "published",
+      "sha256": "4e2560ce044e105bbe746d6631cab62aca3c97666be206e11a32b37d11793def",
+      "sectionsCount": 3
+    },
+    "M07.B04.C01.S01.A06": {
+      "bookId": "M07.B04",
+      "status": "published",
+      "sha256": "53453a3b00eac9264992d7818817fd5fc5ae0ab03dceb7d2192219ab6357b2fc",
+      "sectionsCount": 3
+    },
+    "M07.B04.C01.S01.A07": {
+      "bookId": "M07.B04",
+      "status": "published",
+      "sha256": "596e0b0b7e0395b0e0afb8b7b1b29de15f247a2f62d45b557503ed41ee0f3c34",
+      "sectionsCount": 3
+    },
+    "M07.B04.C01.S01.A08": {
+      "bookId": "M07.B04",
+      "status": "published",
+      "sha256": "8b335a7cdd7532abac72c4174da0cceedf0774cbd81fbb6035695d31b88ee5b0",
+      "sectionsCount": 3
+    },
+    "M07.B04.C01.S01.A09": {
+      "bookId": "M07.B04",
+      "status": "published",
+      "sha256": "276fe2f2caa87910312a712c9e3e8972a7107370774fc5fc15f14b1644b1f505",
+      "sectionsCount": 3
+    },
+    "M07.B05.C01.S01.A01": {
+      "bookId": "M07.B05",
+      "status": "published",
+      "sha256": "6356e93bc00c6c2b8010c2ef6e013512c699e71de329f110fa5d6b20b6d6c3e1",
+      "sectionsCount": 3
+    },
+    "M07.B05.C01.S01.A02": {
+      "bookId": "M07.B05",
+      "status": "published",
+      "sha256": "2eb58071d2d984c87b512767444e55dcf851671104d8bbe5779e2e317f2de5c8",
+      "sectionsCount": 3
+    },
+    "M07.B05.C01.S01.A03": {
+      "bookId": "M07.B05",
+      "status": "published",
+      "sha256": "cb4d81bd791a878d6d8819201f464124ec19e0d9a5d166eab285e094046da3c1",
+      "sectionsCount": 3
+    },
+    "M07.B05.C01.S01.A04": {
+      "bookId": "M07.B05",
+      "status": "published",
+      "sha256": "d62d21a255099e2a6b5517014bfcbf182d8659da70af3e16d425ea48b74f17e9",
+      "sectionsCount": 3
+    },
+    "M07.B05.C01.S01.A05": {
+      "bookId": "M07.B05",
+      "status": "published",
+      "sha256": "7180fdde37173d810a0551b9054e1fe103fb46d97f37d371498935af775a6d33",
+      "sectionsCount": 3
+    },
+    "M07.B05.C01.S01.A06": {
+      "bookId": "M07.B05",
+      "status": "published",
+      "sha256": "9c037dea1a8a1046073aafaa37fb7c5b7ca6033d59417935f1e34e93a3f995b4",
+      "sectionsCount": 3
+    },
+    "M07.B05.C01.S01.A07": {
+      "bookId": "M07.B05",
+      "status": "published",
+      "sha256": "983fb96452fee1c18e2535400cae866cba248611543f9add4d9bba84fe5fc52d",
+      "sectionsCount": 3
+    },
+    "M07.B05.C02.S01.A01": {
+      "bookId": "M07.B05",
+      "status": "published",
+      "sha256": "b9d874da0974fd8371cb0c1bd085cf4aa1ca8d1e1f2d20e3274dd8e61acc12eb",
+      "sectionsCount": 3
+    },
+    "M08.B01.C01.S01.A01": {
+      "bookId": "M08.B01",
+      "status": "published",
+      "sha256": "809f6e89d47514cd14b7cc8a1d4f5a5baf696af2fec48c7b823cd7351526584f",
+      "sectionsCount": 3
+    },
+    "M08.B01.C01.S01.A02": {
+      "bookId": "M08.B01",
+      "status": "published",
+      "sha256": "3414637f1adaceba7e766ecaf2e93e671f39fca5d38b6886a2c6819856e63010",
+      "sectionsCount": 3
+    },
+    "M08.B01.C01.S01.A03": {
+      "bookId": "M08.B01",
+      "status": "published",
+      "sha256": "ed9b6e58c3be49ca959006891896ad66856614c8c95c65645d77f273cf06751e",
+      "sectionsCount": 3
+    },
+    "M08.B01.C01.S01.A04": {
+      "bookId": "M08.B01",
+      "status": "published",
+      "sha256": "60efb095ee1170435443a288623fa37c0f0cb48ecfe9d8a75af990aca5d2b7fa",
+      "sectionsCount": 3
+    },
+    "M08.B01.C01.S01.A05": {
+      "bookId": "M08.B01",
+      "status": "published",
+      "sha256": "f76f49e04c6603a0c7e2c58b838cfcc707ec5015f1ec6917b48c4bab50ffa1f1",
+      "sectionsCount": 3
+    },
+    "M08.B01.C01.S01.A06": {
+      "bookId": "M08.B01",
+      "status": "published",
+      "sha256": "20c0fd561f79f746f249a51709b689243790e71f0478d6c76d78cb741cdfc000",
+      "sectionsCount": 3
+    },
+    "M08.B01.C01.S01.A07": {
+      "bookId": "M08.B01",
+      "status": "published",
+      "sha256": "3bf6811e8d811fc560b86a6388f1375692a4440753ca9652f54278832641d465",
+      "sectionsCount": 3
+    },
+    "M08.B01.C01.S01.A08": {
+      "bookId": "M08.B01",
+      "status": "published",
+      "sha256": "474ff1c090d035096ff5a7f098ff29d193cfaa15fc35b8272b7b21742362d392",
+      "sectionsCount": 3
+    },
+    "M08.B01.C01.S01.A09": {
+      "bookId": "M08.B01",
+      "status": "published",
+      "sha256": "927d4fe932427712e2bdf40940496f80c3dd52ba80f757e49ed801f632ada21a",
+      "sectionsCount": 3
+    },
+    "M08.B01.C01.S01.A10": {
+      "bookId": "M08.B01",
+      "status": "published",
+      "sha256": "8d495d07cd26242022d9460efa4db774b736aa78a06996356d26ff7052217d45",
+      "sectionsCount": 3
+    },
+    "M08.B02.C01.S01.A01": {
+      "bookId": "M08.B02",
+      "status": "published",
+      "sha256": "6599da5ba4ee3b85e931a4fea6184e9f99b71237a9d4318015fd487badb5c8e1",
+      "sectionsCount": 10
+    }
+  }
+}

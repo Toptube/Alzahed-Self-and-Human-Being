@@ -33,6 +33,7 @@ import {
   ZUHD_PRINCIPLES,
 } from './ethicalCompass';
 import { ZAHED_QUALITY_STANDARD_V37 } from './qualityStandardV37';
+import { ZAHED_QUALITY_STANDARD_V39, MULTILINGUAL_READINESS_V39, EDITORIAL_LIFECYCLE_POLICY_V39 } from './qualityStandardV39';
 import {
   A01_DRAFT_EVALUATION,
   HEAVY_ENTRIES_AUDIT_14,
@@ -172,6 +173,7 @@ function buildEnrichedVolumes(): VolumeNode[] {
 
         if (isInternallyPublished && sampleEntry) {
           const pubDate = sampleEntry.internalPublishedAt || sampleEntry.lastRevisedAt || '2026-12-23';
+          const isPhase39DraftResolved = art.id === 'M08.B02.C01.S01.A01';
           const isPhase36 = book.id === 'M08.B01';
           const isPhase35 = book.id === 'M07.B05';
           const isPhase34 = book.id === 'M07.B04';
@@ -196,13 +198,15 @@ function buildEnrichedVolumes(): VolumeNode[] {
           const isPhase12 = book.id === 'M03.B04' || book.id === 'M03.B05';
           const isPhase11 = book.id === 'M03.B02' || book.id === 'M03.B03';
           const isPhase10 = book.id === 'M03.B01';
-          const isPhase8 = !isPhase36 && !isPhase35 && !isPhase34 && !isPhase33 && !isPhase32 && !isPhase31 && !isPhase29 && !isPhase28 && !isPhase27 && !isPhase26 && !isPhase23 && !isPhase22 && !isPhase21 && !isPhase20 && !isPhase19 && !isPhase18 && !isPhase17 && !isPhase16 && !isPhase15 && !isPhase14 && !isPhase13 && !isPhase12 && !isPhase11 && !isPhase10 && pubDate >= '2026-12-24';
+          const isPhase8 = !isPhase39DraftResolved && !isPhase36 && !isPhase35 && !isPhase34 && !isPhase33 && !isPhase32 && !isPhase31 && !isPhase29 && !isPhase28 && !isPhase27 && !isPhase26 && !isPhase23 && !isPhase22 && !isPhase21 && !isPhase20 && !isPhase19 && !isPhase18 && !isPhase17 && !isPhase16 && !isPhase15 && !isPhase14 && !isPhase13 && !isPhase12 && !isPhase11 && !isPhase10 && pubDate >= '2026-12-24';
           statusHistory = [
             ...statusHistory,
             {
               status: 'published' as const,
               date: pubDate,
-              noteAr: isPhase36
+              noteAr: isPhase39DraftResolved
+                ? 'المرحلة التاسعة والثلاثون: إغلاق المسودة الوحيدة «الصدق» وترقيتها إلى نشر تحريري داخلي بعد إتمام دورة الـ 16 خطوة واستيفاء معيار المدخل التأسيسي المرن وإضافة مرجع محكم موثق رقميًا (دون بدء بقية مقالات M08.B02 المخططة). المراجعة البشرية المتخصصة لم تبدأ بعد.'
+                : isPhase36
                 ? 'المرحلة السادسة والثلاثون: نشر تحريري داخلي بعد إتمام دورة الـ 16 خطوة والمراجعة الداخلية الثانية، افتتاحًا للمجلد الثامن (الكتاب الأول فقط: العلاقات الإنسانية — 10/10). المراجعة البشرية المتخصصة لم تبدأ بعد.'
                 : isPhase35
                 ? 'المرحلة الخامسة والثلاثون: نشر تحريري داخلي بعد إتمام دورة الـ 16 خطوة والمراجعة الداخلية الثانية، استكمالًا للكتاب الخامس والأخير من المجلد السابع (الأزمات الأسرية — 8/8) وإغلاق المجلد السابع تأليفيًا داخليًا (45/45). المراجعة البشرية المتخصصة لم تبدأ بعد.'
@@ -603,11 +607,14 @@ export const ARTICLE_GOVERNANCE_BY_ID = Object.fromEntries(
 export function exportTaxonomySchemaJson(): string {
   return JSON.stringify(
     {
-      schemaVersion: '38.0.0',
+      schemaVersion: '41.0.0',
       project: 'ZAHED – Human & Psychology Encyclopedia in Islam',
       parentProject: 'Zahed Comprehensive Islamic Encyclopedia',
       exportedAt: new Date().toISOString(),
       qualityStandardV37: ZAHED_QUALITY_STANDARD_V37,
+      qualityStandardV39: ZAHED_QUALITY_STANDARD_V39,
+      multilingualReadinessV39: MULTILINGUAL_READINESS_V39,
+      editorialLifecyclePolicyV39: EDITORIAL_LIFECYCLE_POLICY_V39,
       stats: computeEncyclopediaStats(),
       governance: computeGovernanceStats(ALL_ARTICLES),
       articleGovernanceRegistry: ARTICLE_GOVERNANCE_REGISTRY,
