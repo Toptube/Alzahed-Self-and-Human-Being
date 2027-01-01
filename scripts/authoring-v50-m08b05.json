@@ -1,0 +1,278 @@
+{
+  "phase": 50,
+  "version": "50.0.0",
+  "parentVersion": "49.0.0",
+  "parentBaseline": "scripts/locked-baseline-v49.json",
+  "scope": "M08.B05",
+  "scopeTitleAr": "المجتمع المتصالح",
+  "scopeTitleEn": "The Reconciled Society",
+  "newlyAuthoredCount": 9,
+  "priorPublishedUntouchedCount": 365,
+  "priorPublishedDriftCount": 0,
+  "untouchedPlannedCount": 93,
+  "addedReferences": [
+    "REF-P-123",
+    "REF-P-124",
+    "REF-P-125",
+    "REF-P-126",
+    "REF-P-127"
+  ],
+  "addedCrossLinksCount": 18,
+  "preservedPreExistingPlannedLinks": [
+    "M08.B05.C01.S01.A03 -> M08.B06.C03.S01.A02"
+  ],
+  "resolvedInboundLinks": [
+    "M07.B05.C02.S01.A01 -> M08.B05.C01.S01.A07"
+  ],
+  "deltaWordsAr": 7794,
+  "deltaWordsEn": 7705,
+  "sumPureProseWordsAr": 5681,
+  "sumPureProseWordsEn": 5607,
+  "sumFullWordsAr": 7794,
+  "sumFullWordsEn": 7705,
+  "entries": [
+    {
+      "articleId": "M08.B05.C01.S01.A01",
+      "titleAr": "التكافل",
+      "titleEn": "Social Solidarity",
+      "sensitivityLevel": "standard",
+      "sectionsCount": 6,
+      "pureProseWordsAr": 643,
+      "pureProseWordsEn": 633,
+      "fullWordsAr": 868,
+      "fullWordsEn": 870,
+      "refIds": [
+        "REF-Q-001",
+        "REF-S-001",
+        "REF-S-002",
+        "REF-T-005",
+        "REF-T-009",
+        "REF-T-014",
+        "REF-P-046",
+        "REF-P-123",
+        "REF-I-001"
+      ],
+      "relatedIds": [
+        "M08.B03.C01.S01.A07",
+        "M08.B04.C01.S01.A09"
+      ],
+      "sha256": "8e16a88db25ecc5fcb570ce9e949bbda75b74b599860c4e7813ed71d98a49129"
+    },
+    {
+      "articleId": "M08.B05.C01.S01.A02",
+      "titleAr": "التعاون",
+      "titleEn": "Cooperation",
+      "sensitivityLevel": "standard",
+      "sectionsCount": 6,
+      "pureProseWordsAr": 643,
+      "pureProseWordsEn": 625,
+      "fullWordsAr": 878,
+      "fullWordsEn": 849,
+      "refIds": [
+        "REF-Q-001",
+        "REF-S-001",
+        "REF-S-002",
+        "REF-T-003",
+        "REF-T-010",
+        "REF-T-014",
+        "REF-P-116",
+        "REF-P-124",
+        "REF-I-001"
+      ],
+      "relatedIds": [
+        "M08.B04.C01.S01.A10",
+        "M08.B01.C01.S01.A01"
+      ],
+      "sha256": "7b253aae7e3b3e9df88f0efc596e6604b75f773d870e2a6b4fb0d986f327d3cb"
+    },
+    {
+      "articleId": "M08.B05.C01.S01.A03",
+      "titleAr": "جبر الخواطر",
+      "titleEn": "Consoling & Lifting Hearts",
+      "sensitivityLevel": "standard",
+      "sectionsCount": 6,
+      "pureProseWordsAr": 634,
+      "pureProseWordsEn": 618,
+      "fullWordsAr": 880,
+      "fullWordsEn": 861,
+      "refIds": [
+        "REF-Q-001",
+        "REF-S-001",
+        "REF-S-002",
+        "REF-T-003",
+        "REF-T-004",
+        "REF-T-005",
+        "REF-P-115",
+        "REF-P-116",
+        "REF-I-001"
+      ],
+      "relatedIds": [
+        "M08.B06.C03.S01.A02",
+        "M08.B02.C01.S01.A06",
+        "M08.B03.C02.S01.A01"
+      ],
+      "sha256": "9bfd0a14cbb145a3039a6133ea4763c51be7771193a6c4cdfa86d61bc0756ec1"
+    },
+    {
+      "articleId": "M08.B05.C01.S01.A04",
+      "titleAr": "العدالة",
+      "titleEn": "Social Justice",
+      "sensitivityLevel": "standard",
+      "sectionsCount": 6,
+      "pureProseWordsAr": 634,
+      "pureProseWordsEn": 614,
+      "fullWordsAr": 866,
+      "fullWordsEn": 854,
+      "refIds": [
+        "REF-Q-001",
+        "REF-S-002",
+        "REF-T-003",
+        "REF-T-009",
+        "REF-T-014",
+        "REF-P-104",
+        "REF-P-125",
+        "REF-I-001"
+      ],
+      "relatedIds": [
+        "M08.B02.C01.S01.A05",
+        "M08.B04.C01.S01.A05"
+      ],
+      "sha256": "2a409e8b7d34f534ad4551d4939e9626821bdfceb4e85e6a8bf04e5bd0a62177"
+    },
+    {
+      "articleId": "M08.B05.C01.S01.A05",
+      "titleAr": "حفظ الحقوق",
+      "titleEn": "Protection of Rights",
+      "sensitivityLevel": "standard",
+      "sectionsCount": 6,
+      "pureProseWordsAr": 618,
+      "pureProseWordsEn": 630,
+      "fullWordsAr": 847,
+      "fullWordsEn": 863,
+      "refIds": [
+        "REF-Q-001",
+        "REF-S-001",
+        "REF-S-002",
+        "REF-T-004",
+        "REF-T-009",
+        "REF-P-104",
+        "REF-P-125",
+        "REF-I-001"
+      ],
+      "relatedIds": [
+        "M08.B02.C01.S01.A11",
+        "M08.B03.C01.S01.A02"
+      ],
+      "sha256": "d64bc0ec4c51eab0a20ee7ba5fb16da24d243520a1d5581957daddd6bd30d401"
+    },
+    {
+      "articleId": "M08.B05.C01.S01.A06",
+      "titleAr": "الإنصاف",
+      "titleEn": "Equity & Fairness",
+      "sensitivityLevel": "standard",
+      "sectionsCount": 6,
+      "pureProseWordsAr": 645,
+      "pureProseWordsEn": 618,
+      "fullWordsAr": 874,
+      "fullWordsEn": 855,
+      "refIds": [
+        "REF-Q-001",
+        "REF-S-001",
+        "REF-S-002",
+        "REF-T-001",
+        "REF-T-003",
+        "REF-T-004",
+        "REF-P-104",
+        "REF-P-125",
+        "REF-I-001"
+      ],
+      "relatedIds": [
+        "M08.B03.C01.S01.A05",
+        "M08.B04.C01.S01.A06"
+      ],
+      "sha256": "6ec5fc9428ff4c821be66dd3ceed7517479c4facb213edbcc9ebd9220545f2c7"
+    },
+    {
+      "articleId": "M08.B05.C01.S01.A07",
+      "titleAr": "الإصلاح بين الناس",
+      "titleEn": "Peacemaking & Mediation",
+      "sensitivityLevel": "elevated",
+      "sectionsCount": 6,
+      "pureProseWordsAr": 620,
+      "pureProseWordsEn": 618,
+      "fullWordsAr": 868,
+      "fullWordsEn": 845,
+      "refIds": [
+        "REF-Q-001",
+        "REF-S-001",
+        "REF-S-002",
+        "REF-T-003",
+        "REF-T-005",
+        "REF-T-009",
+        "REF-P-108",
+        "REF-P-125",
+        "REF-I-001"
+      ],
+      "relatedIds": [
+        "M08.B01.C01.S01.A10",
+        "M07.B05.C02.S01.A01"
+      ],
+      "sha256": "9371bffeba428b7b6256b70340d5bfd35528f56f96ca39002635c2401863965e"
+    },
+    {
+      "articleId": "M08.B05.C01.S01.A08",
+      "titleAr": "المسؤولية المشتركة",
+      "titleEn": "Shared Stewardship",
+      "sensitivityLevel": "standard",
+      "sectionsCount": 6,
+      "pureProseWordsAr": 613,
+      "pureProseWordsEn": 613,
+      "fullWordsAr": 841,
+      "fullWordsEn": 825,
+      "refIds": [
+        "REF-Q-001",
+        "REF-S-001",
+        "REF-S-002",
+        "REF-T-009",
+        "REF-T-010",
+        "REF-T-014",
+        "REF-P-123",
+        "REF-P-126",
+        "REF-I-001"
+      ],
+      "relatedIds": [
+        "M08.B04.C01.S01.A10",
+        "M08.B03.C01.S01.A06"
+      ],
+      "sha256": "8fd644135cf0bbcfa13ce6e36323277bd0063d529b1043a0d4748d375a8cd7f8"
+    },
+    {
+      "articleId": "M08.B05.C01.S01.A09",
+      "titleAr": "أثر الأخلاق في ازدهار المجتمعات",
+      "titleEn": "Ethics & Societal Flourishing",
+      "sensitivityLevel": "standard",
+      "sectionsCount": 6,
+      "pureProseWordsAr": 631,
+      "pureProseWordsEn": 638,
+      "fullWordsAr": 872,
+      "fullWordsEn": 883,
+      "refIds": [
+        "REF-Q-001",
+        "REF-S-001",
+        "REF-S-002",
+        "REF-T-003",
+        "REF-T-009",
+        "REF-T-014",
+        "REF-P-124",
+        "REF-P-126",
+        "REF-P-127",
+        "REF-I-001"
+      ],
+      "relatedIds": [
+        "M08.B02.C01.S01.A01",
+        "M08.B02.C01.S01.A02"
+      ],
+      "sha256": "5c8601b06c876885947fd5bd60470019ac51b716688de797f376c035385dc5a3"
+    }
+  ]
+}

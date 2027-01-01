@@ -121,7 +121,22 @@ function classifySensitivity(articleId: string, volumeId: string): SensitivityLe
     articleId === 'M07.B05.C01.S01.A06' || // Rebuilding relationships (no forced reconciliation after harm)
     articleId === 'M08.B01.C01.S01.A05' || // Kinship ties (anti-abuse / healthy boundary nuances)
     articleId === 'M08.B01.C01.S01.A08' || // Forgiveness (distinguishing internal release from justice/safety)
-    articleId === 'M08.B01.C01.S01.A10' // Reconciliation (safety exclusions & no forced truce under harm)
+    articleId === 'M08.B01.C01.S01.A10' || // Reconciliation (safety exclusions & no forced truce under harm)
+    articleId === 'M08.B02.C01.S01.A08' || // Guarding speech (defamation, privacy, lawful reporting exception)
+    articleId === 'M08.B02.C01.S01.A09' || // Non-treachery (abuse of trust, safe transparent exit rules)
+    articleId === 'M08.B02.C01.S01.A10' || // Non-aggression (verbal/digital/physical harm & lawful self-defense limits)
+    articleId === 'M08.B02.C01.S01.A11' || // Restoring rights (non-waiver of third-party rights & safe restorative conditions)
+    articleId === 'M08.B02.C01.S01.A12' || // Defending the oppressed (vigilantism, defamation, informed consent safeguards)
+    articleId === 'M08.B03.C01.S01.A01' || // Relations with non-Muslims (religious freedom, anti-coercion, non-generalization safeguards)
+    articleId === 'M08.B03.C01.S01.A02' || // Rights of those who differ (legal/civic rights, non-discrimination safeguards)
+    articleId === 'M08.B03.C01.S01.A05' || // Justice in conflict (anti-defamation, fair verification, safe dispute limits)
+    articleId === 'M08.B03.C01.S01.A08' || // Wisdom in outreach (anti-coercion, power-imbalance & manipulation safeguards)
+    articleId === 'M08.B03.C01.S01.A09' || // Rejecting hatred & aggression (dehumanization, incitement & lawful reporting safeguards)
+    articleId === 'M08.B04.C01.S01.A01' || // Bullying (dignity, power imbalance, digital safety & safe reporting safeguards)
+    articleId === 'M08.B04.C01.S01.A04' || // Violence (immediate safety, no unsafe mediation & lawful protection safeguards)
+    articleId === 'M08.B04.C01.S01.A05' || // Discrimination (equal rights, anti-bias & grievance channel safeguards)
+    articleId === 'M08.B04.C01.S01.A06' || // Fanaticism & bias (extremism, polarization & anti-dehumanization safeguards)
+    articleId === 'M08.B05.C01.S01.A07' // Peacemaking & mediation (active violence/coercion exclusion & no forced truce safeguards)
   ) {
     return 'elevated';
   }
@@ -242,10 +257,18 @@ export function buildArticleGovernanceRegistry(
     const revisionHistory: ArticleReviewGovernanceRecord['revisionHistory'] = [
       {
         version: internalPassed
-          ? art.bookId === 'M08.B02'
-            ? '39.0.0'
-            : art.bookId === 'M08.B01'
-            ? '36.0.0'
+          ? art.bookId === 'M08.B05'
+            ? '50.0.0'
+            : art.bookId === 'M08.B04'
+              ? '49.0.0'
+            : art.bookId === 'M08.B03'
+              ? '48.0.0'
+              : art.bookId === 'M08.B02'
+              ? art.id === 'M08.B02.C01.S01.A01'
+                ? '39.0.0'
+                : '47.0.0'
+              : art.bookId === 'M08.B01'
+                ? '36.0.0'
             : art.bookId === 'M07.B05'
             ? '35.0.0'
             : art.bookId === 'M07.B04'
@@ -270,10 +293,18 @@ export function buildArticleGovernanceRegistry(
             : 'blueprint',
         date: audit?.cycleCompletedAt || sample?.lastRevisedAt || art.createdAt || '2026-12-23',
         reasonAr: internalPassed
-          ? art.bookId === 'M08.B02'
-            ? 'المرحلة التاسعة والثلاثون: إغلاق المسودة الوحيدة «الصدق» وإتمام دورة الـ 16 خطوة والمراجعة الداخلية الثانية دون بدء بقية مقالات الكتاب.'
-            : art.bookId === 'M08.B01'
-              ? 'إتمام دورة التأليف والمراجعة الداخلية الثانية ضمن المرحلة السادسة والثلاثين (M08.B01).'
+          ? art.bookId === 'M08.B05'
+            ? 'المرحلة الخمسون: تأليف ونشر تحريري داخلي للكتاب الخامس من المجلد الثامن (المجتمع المتصالح — 9/9) بعد إتمام دورة الـ 16 خطوة والمراجعة الداخلية الثانية.'
+            : art.bookId === 'M08.B04'
+              ? 'المرحلة التاسعة والأربعون: تأليف ونشر تحريري داخلي للكتاب الرابع من المجلد الثامن (السلوك الاجتماعي — 10/10) بعد إتمام دورة الـ 16 خطوة والمراجعة الداخلية الثانية.'
+            : art.bookId === 'M08.B03'
+              ? 'المرحلة الثامنة والأربعون: تأليف ونشر تحريري داخلي للكتاب الثالث من المجلد الثامن (السماحة والتعايش — 10/10) بعد إتمام دورة الـ 16 خطوة والمراجعة الداخلية الثانية.'
+              : art.bookId === 'M08.B02'
+              ? art.id === 'M08.B02.C01.S01.A01'
+                ? 'المرحلة التاسعة والثلاثون: إغلاق المسودة الوحيدة «الصدق» وإتمام دورة الـ 16 خطوة والمراجعة الداخلية الثانية دون بدء بقية مقالات الكتاب.'
+                : 'المرحلة السابعة والأربعون: تأليف ونشر تحريري داخلي ضمن الكتاب الثاني من المجلد الثامن (أخلاق الفارس — 13 مقالة جديدة).'
+              : art.bookId === 'M08.B01'
+                ? 'إتمام دورة التأليف والمراجعة الداخلية الثانية ضمن المرحلة السادسة والثلاثين (M08.B01).'
               : art.bookId === 'M07.B05'
             ? 'إتمام دورة التأليف والمراجعة الداخلية الثانية ضمن المرحلة الخامسة والثلاثين (M07.B05) وإغلاق المجلد السابع داخليًا (45/45).'
             : art.bookId === 'M07.B04'
@@ -488,7 +519,7 @@ export function computeGovernanceStats(articles: ArticleBlueprint[]) {
   const ownerApproved = registry.filter((r) => r.ownerFinalDecision === 'passed').length;
 
   return {
-    governanceVersion: '44.0.0',
+    governanceVersion: '50.0.0',
     totalTrackedEntries: total,
     internalPublished,
     drafts,

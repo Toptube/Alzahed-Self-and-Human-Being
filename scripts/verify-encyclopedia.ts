@@ -67,6 +67,14 @@ const BASELINE_V43_PATH = 'scripts/locked-baseline-v43.json';
 const MIGRATION_V43_PATH = 'scripts/reauthor-migration-v43.json';
 const BASELINE_V44_PATH = 'scripts/locked-baseline-v44.json';
 const REVIEW_V44_PATH = 'scripts/editorial-review-v44.json';
+const BASELINE_V47_PATH = 'scripts/locked-baseline-v47.json';
+const AUTHORING_V47_PATH = 'scripts/authoring-v47-m08b02.json';
+const BASELINE_V48_PATH = 'scripts/locked-baseline-v48.json';
+const AUTHORING_V48_PATH = 'scripts/authoring-v48-m08b03.json';
+const BASELINE_V49_PATH = 'scripts/locked-baseline-v49.json';
+const AUTHORING_V49_PATH = 'scripts/authoring-v49-m08b04.json';
+const BASELINE_V50_PATH = 'scripts/locked-baseline-v50.json';
+const AUTHORING_V50_PATH = 'scripts/authoring-v50-m08b05.json';
 const AUTHORIZED_V39_DRAFT_MIGRATION = 'M08.B02.C01.S01.A01';
 
 const LOCKED_V29: LockedBaselineFile = JSON.parse(fs.readFileSync(BASELINE_V29_PATH, 'utf8'));
@@ -143,6 +151,69 @@ const REVIEW_V44: {
   untouchedPlannedCount: number;
   records: Array<{ articleId: string; oldSha256V43: string; newSha256V44: string; canonicalHashChanged: boolean }>;
 } = JSON.parse(fs.readFileSync(REVIEW_V44_PATH, 'utf8'));
+const LOCKED_V47: LockedBaselineFile = JSON.parse(fs.readFileSync(BASELINE_V47_PATH, 'utf8'));
+const AUTHORING_V47: {
+  phase: number;
+  version: string;
+  scope: string;
+  alreadyPublishedUntouchedId: string;
+  newlyAuthoredCount: number;
+  priorPublishedUntouchedCount: number;
+  priorPublishedDriftCount: number;
+  untouchedPlannedCount: number;
+  addedReferences: string[];
+  addedCrossLinksCount: number;
+  deltaWordsAr: number;
+  deltaWordsEn: number;
+  entries: Array<{ articleId: string; sha256V47: string; sensitivityLevel: string }>;
+} = JSON.parse(fs.readFileSync(AUTHORING_V47_PATH, 'utf8'));
+const LOCKED_V48: LockedBaselineFile = JSON.parse(fs.readFileSync(BASELINE_V48_PATH, 'utf8'));
+const AUTHORING_V48: {
+  phase: number;
+  version: string;
+  scope: string;
+  newlyAuthoredCount: number;
+  priorPublishedUntouchedCount: number;
+  priorPublishedDriftCount: number;
+  untouchedPlannedCount: number;
+  addedReferences: string[];
+  addedCrossLinksCount: number;
+  deltaWordsAr: number;
+  deltaWordsEn: number;
+  entries: Array<{ articleId: string; sha256V48: string; sensitivityLevel: string }>;
+} = JSON.parse(fs.readFileSync(AUTHORING_V48_PATH, 'utf8'));
+const LOCKED_V49: LockedBaselineFile = JSON.parse(fs.readFileSync(BASELINE_V49_PATH, 'utf8'));
+const AUTHORING_V49: {
+  phase: number;
+  version: string;
+  scope: string;
+  newlyAuthoredCount: number;
+  priorPublishedUntouchedCount: number;
+  priorPublishedDriftCount: number;
+  untouchedPlannedCount: number;
+  addedReferences: string[];
+  addedCrossLinksCount: number;
+  deltaWordsAr: number;
+  deltaWordsEn: number;
+  entries: Array<{ articleId: string; sha256: string; sensitivityLevel: string }>;
+} = JSON.parse(fs.readFileSync(AUTHORING_V49_PATH, 'utf8'));
+const LOCKED_V50: LockedBaselineFile = JSON.parse(fs.readFileSync(BASELINE_V50_PATH, 'utf8'));
+const AUTHORING_V50: {
+  phase: number;
+  version: string;
+  scope: string;
+  newlyAuthoredCount: number;
+  priorPublishedUntouchedCount: number;
+  priorPublishedDriftCount: number;
+  untouchedPlannedCount: number;
+  addedReferences: string[];
+  addedCrossLinksCount: number;
+  preservedPreExistingPlannedLinks: string[];
+  resolvedInboundLinks: string[];
+  deltaWordsAr: number;
+  deltaWordsEn: number;
+  entries: Array<{ articleId: string; sha256: string; sensitivityLevel: string }>;
+} = JSON.parse(fs.readFileSync(AUTHORING_V50_PATH, 'utf8'));
 const AUTHORIZED_V41_MIGRATION_SET = new Set(MIGRATION_V41.entries.map((e) => e.articleId));
 const AUTHORIZED_V43_V41_LOCKED_SET = new Set(MIGRATION_V43.lockedV41TargetIds);
 const AUTHORIZED_V44_CONTENT_SET = new Set(REVIEW_V44.canonicalContentChangedIds);
@@ -254,19 +325,61 @@ describe('A. Structural Integrity & Unique Identifiers', () => {
     assert.equal(m08b01.filter((a) => a.status === 'draft').length, 0);
     assert.equal(m08b01.filter((a) => a.status === 'planned').length, 0);
 
-    // Phase 39 scope guard: sole draft M08.B02.C01.S01.A01 promoted to internal_editorial_published;
-    // all remaining 135 planned entries across M08.B02–M10 remain strictly untouched & planned.
+    // Phase 47 scope guard: M08.B02 completed internally (14/14: locked A01 + 13 newly authored);
+    // all remaining 122 planned entries across M08.B03–M10 remain strictly untouched & planned.
+    const m08b02 = ALL_ARTICLES.filter((a) => a.bookId === 'M08.B02');
+    assert.equal(m08b02.length, 14);
+    assert.equal(m08b02.filter((a) => a.status === 'published').length, 14);
+    assert.equal(m08b02.filter((a) => a.status === 'draft').length, 0);
+    assert.equal(m08b02.filter((a) => a.status === 'planned').length, 0);
     assert.equal(ARTICLE_BY_ID['M08.B02.C01.S01.A01']?.status, 'published');
+
+    // Phase 48 scope guard: M08.B03 completed internally (10/10 newly authored);
+    // all remaining 112 planned entries across M08.B04–M10 remain strictly untouched & planned.
+    const m08b03 = ALL_ARTICLES.filter((a) => a.bookId === 'M08.B03');
+    assert.equal(m08b03.length, 10);
+    assert.equal(m08b03.filter((a) => a.status === 'published').length, 10);
+    assert.equal(m08b03.filter((a) => a.status === 'draft').length, 0);
+    assert.equal(m08b03.filter((a) => a.status === 'planned').length, 0);
+
+    // Phase 49 scope guard: M08.B04 completed internally (10/10 newly authored);
+    // all remaining 102 planned entries across M08.B05–M10 remain strictly untouched & planned.
+    const m08b04 = ALL_ARTICLES.filter((a) => a.bookId === 'M08.B04');
+    assert.equal(m08b04.length, 10);
+    assert.equal(m08b04.filter((a) => a.status === 'published').length, 10);
+    assert.equal(m08b04.filter((a) => a.status === 'draft').length, 0);
+    assert.equal(m08b04.filter((a) => a.status === 'planned').length, 0);
+
+    // Phase 50 scope guard: M08.B05 completed internally (9/9 newly authored);
+    // all remaining 93 planned entries across M08.B06–M10 remain strictly untouched & planned.
+    const m08b05 = ALL_ARTICLES.filter((a) => a.bookId === 'M08.B05');
+    assert.equal(m08b05.length, 9);
+    assert.equal(m08b05.filter((a) => a.status === 'published').length, 9);
+    assert.equal(m08b05.filter((a) => a.status === 'draft').length, 0);
+    assert.equal(m08b05.filter((a) => a.status === 'planned').length, 0);
 
     const untouchedTail = ALL_ARTICLES.filter(
       (a) => (a.volumeId === 'M08' && a.bookId !== 'M08.B01') || a.volumeId === 'M09' || a.volumeId === 'M10'
     );
-    assert.equal(untouchedTail.filter((a) => a.status === 'published').length, 1);
+    assert.equal(untouchedTail.filter((a) => a.status === 'published').length, 43);
     assert.equal(untouchedTail.filter((a) => a.status === 'draft').length, 0);
-    assert.equal(untouchedTail.filter((a) => a.status === 'planned').length, 135);
+    assert.equal(untouchedTail.filter((a) => a.status === 'planned').length, 93);
+    const m08b06ToM10 = ALL_ARTICLES.filter(
+      (a) =>
+        (a.volumeId === 'M08' &&
+          a.bookId !== 'M08.B01' &&
+          a.bookId !== 'M08.B02' &&
+          a.bookId !== 'M08.B03' &&
+          a.bookId !== 'M08.B04' &&
+          a.bookId !== 'M08.B05') ||
+        a.volumeId === 'M09' ||
+        a.volumeId === 'M10'
+    );
+    assert.equal(m08b06ToM10.filter((a) => a.status === 'planned').length, 93);
+    assert.equal(m08b06ToM10.filter((a) => a.status === 'published').length, 0);
   });
 
-  it('tracks exact Phase 44 delta above untouched v29–v43 baselines (+5 AR, +25 EN minimal precision edits over v43)', () => {
+  it('tracks exact Phase 50 delta above untouched v29–v49 baselines (+9 M08.B05, +5 verified refs, +18 crossLinks)', () => {
     assert.ok(
       LOCKED_V29.v29Totals &&
         LOCKED_V31.totals &&
@@ -280,22 +393,37 @@ describe('A. Structural Integrity & Unique Identifiers', () => {
         LOCKED_V39.totals &&
         LOCKED_V40.totals &&
         LOCKED_V41.totals &&
-        LOCKED_V43.totals
+        LOCKED_V43.totals &&
+        LOCKED_V44.totals &&
+        LOCKED_V47.totals &&
+        LOCKED_V48.totals &&
+        LOCKED_V49.totals &&
+        LOCKED_V50.totals
     );
-    assert.equal(ENCYCLOPEDIA_STATS.articles, LOCKED_V43.totals.articles);
-    assert.equal(ENCYCLOPEDIA_STATS.published, LOCKED_V43.totals.published);
+    assert.equal(ENCYCLOPEDIA_STATS.articles, LOCKED_V49.totals.articles);
+    assert.equal(ENCYCLOPEDIA_STATS.published, LOCKED_V49.totals.published + 9);
+    assert.equal(ENCYCLOPEDIA_STATS.published, 374);
     assert.equal(ENCYCLOPEDIA_STATS.drafted, 0);
-    assert.equal(ENCYCLOPEDIA_STATS.blueprintOnly, LOCKED_V43.totals.blueprintOnly);
+    assert.equal(ENCYCLOPEDIA_STATS.blueprintOnly, LOCKED_V49.totals.blueprintOnly - 9);
+    assert.equal(ENCYCLOPEDIA_STATS.blueprintOnly, 93);
     assert.equal(LOCKED_V41.totals.totalWordsAr, LOCKED_V40.totals.totalWordsAr + 37234);
     assert.equal(LOCKED_V41.totals.totalWordsEn, LOCKED_V40.totals.totalWordsEn + 37292);
     assert.equal(LOCKED_V43.totals.totalWordsAr, LOCKED_V41.totals.totalWordsAr + 10492);
     assert.equal(LOCKED_V43.totals.totalWordsEn, LOCKED_V41.totals.totalWordsEn + 11498);
-    assert.equal(ENCYCLOPEDIA_STATS.totalWordsAr, LOCKED_V43.totals.totalWordsAr + 5);
-    assert.equal(ENCYCLOPEDIA_STATS.totalWordsEn, LOCKED_V43.totals.totalWordsEn + 25);
-    assert.equal(ENCYCLOPEDIA_STATS.references, LOCKED_V43.totals.references);
-    assert.equal(ENCYCLOPEDIA_STATS.verifiedReferences, LOCKED_V43.totals.verifiedReferences);
-    assert.equal(ENCYCLOPEDIA_STATS.partiallyVerifiedReferences, LOCKED_V43.totals.partiallyVerifiedReferences);
-    assert.equal(ENCYCLOPEDIA_STATS.published, LOCKED_V29.v29Totals.published + 56);
+    assert.equal(LOCKED_V44.totals.totalWordsAr, LOCKED_V43.totals.totalWordsAr + 5);
+    assert.equal(LOCKED_V44.totals.totalWordsEn, LOCKED_V43.totals.totalWordsEn + 25);
+    assert.equal(LOCKED_V47.totals.totalWordsAr, LOCKED_V44.totals.totalWordsAr + AUTHORING_V47.deltaWordsAr);
+    assert.equal(LOCKED_V47.totals.totalWordsEn, LOCKED_V44.totals.totalWordsEn + AUTHORING_V47.deltaWordsEn);
+    assert.equal(LOCKED_V48.totals.totalWordsAr, LOCKED_V47.totals.totalWordsAr + AUTHORING_V48.deltaWordsAr);
+    assert.equal(LOCKED_V48.totals.totalWordsEn, LOCKED_V47.totals.totalWordsEn + AUTHORING_V48.deltaWordsEn);
+    assert.equal(LOCKED_V49.totals.totalWordsAr, LOCKED_V48.totals.totalWordsAr + AUTHORING_V49.deltaWordsAr);
+    assert.equal(LOCKED_V49.totals.totalWordsEn, LOCKED_V48.totals.totalWordsEn + AUTHORING_V49.deltaWordsEn);
+    assert.equal(ENCYCLOPEDIA_STATS.totalWordsAr, LOCKED_V49.totals.totalWordsAr + AUTHORING_V50.deltaWordsAr);
+    assert.equal(ENCYCLOPEDIA_STATS.totalWordsEn, LOCKED_V49.totals.totalWordsEn + AUTHORING_V50.deltaWordsEn);
+    assert.equal(ENCYCLOPEDIA_STATS.references, LOCKED_V49.totals.references + 5);
+    assert.equal(ENCYCLOPEDIA_STATS.verifiedReferences, LOCKED_V49.totals.verifiedReferences + 5);
+    assert.equal(ENCYCLOPEDIA_STATS.partiallyVerifiedReferences, LOCKED_V49.totals.partiallyVerifiedReferences);
+    assert.equal(ENCYCLOPEDIA_STATS.published, LOCKED_V29.v29Totals.published + 98);
   });
 });
 
@@ -361,20 +489,40 @@ describe('B. References, Citations & Linked Works Integrity', () => {
     );
   });
 
-  it('only adds verified peer-reviewed references (+12 P40 over v39 -> 133 total: 97 verified, 36 partially_verified) and never inflates partially_verified records', () => {
+  it('only adds verified peer-reviewed references (+12 P40 + +9 P47 + +6 P48 + +6 P49 + +5 P50 over v39 -> 159 total: 123 verified, 36 partially_verified) and never inflates partially_verified records', () => {
     const verified = REFERENCES_DB.filter((r) => r.verificationStatus === 'verified').length;
     const partial = REFERENCES_DB.filter((r) => r.verificationStatus === 'partially_verified').length;
     const catalog = REFERENCES_DB.filter((r) => Boolean(r.catalogUrl)).length;
 
     assert.ok(LOCKED_V29.v29Totals && LOCKED_V36.totals && LOCKED_V38.totals && LOCKED_V39.totals);
-    assert.equal(REFERENCES_DB.length, LOCKED_V39.totals.references + 12);
-    assert.equal(REFERENCES_DB.length, 133);
-    assert.equal(verified, LOCKED_V39.totals.verifiedReferences + 12);
-    assert.equal(verified, 97);
+    assert.equal(REFERENCES_DB.length, LOCKED_V39.totals.references + 38);
+    assert.equal(REFERENCES_DB.length, 159);
+    assert.equal(verified, LOCKED_V39.totals.verifiedReferences + 38);
+    assert.equal(verified, 123);
     assert.equal(partial, LOCKED_V39.totals.partiallyVerifiedReferences);
     assert.equal(partial, LOCKED_V29.v29Totals.partiallyVerifiedReferences);
     assert.equal(partial, 36);
     assert.equal(catalog, 6);
+    for (const rid of AUTHORING_V47.addedReferences) {
+      const ref = REFERENCES_DB.find((r) => r.id === rid);
+      assert.ok(ref, `Missing Phase 47 reference ${rid}`);
+      assert.equal(ref.verificationStatus, 'verified', `Phase 47 ref ${rid} must be verified`);
+    }
+    for (const rid of AUTHORING_V48.addedReferences) {
+      const ref = REFERENCES_DB.find((r) => r.id === rid);
+      assert.ok(ref, `Missing Phase 48 reference ${rid}`);
+      assert.equal(ref.verificationStatus, 'verified', `Phase 48 ref ${rid} must be verified`);
+    }
+    for (const rid of AUTHORING_V49.addedReferences) {
+      const ref = REFERENCES_DB.find((r) => r.id === rid);
+      assert.ok(ref, `Missing Phase 49 reference ${rid}`);
+      assert.equal(ref.verificationStatus, 'verified', `Phase 49 ref ${rid} must be verified`);
+    }
+    for (const rid of AUTHORING_V50.addedReferences) {
+      const ref = REFERENCES_DB.find((r) => r.id === rid);
+      assert.ok(ref, `Missing Phase 50 reference ${rid}`);
+      assert.equal(ref.verificationStatus, 'verified', `Phase 50 ref ${rid} must be verified`);
+    }
   });
 });
 
@@ -405,11 +553,11 @@ describe('C. Cross-Links Integrity', () => {
     assert.deepEqual(duplicateLinks, [], `Duplicate cross-links: ${duplicateLinks.join(', ')}`);
     assert.deepEqual(plannedLinksFromB04, [], `M07.B04 must not link to planned articles: ${plannedLinksFromB04.join(', ')}`);
     assert.equal(total, ENCYCLOPEDIA_STATS.crossLinks);
-    assert.equal(total, 304);
+    assert.equal(total, 388);
 
-    // Pre-existing planned blueprint link preserved intentionally until M08.B05
+    // Pre-existing inbound link from M07.B05 now resolves cleanly to published M08.B05.A07
     assert.ok(ARTICLE_BY_ID['M07.B05.C02.S01.A01'].relatedIds.includes('M08.B05.C01.S01.A07'));
-    assert.equal(ARTICLE_BY_ID['M08.B05.C01.S01.A07'].status, 'planned');
+    assert.equal(ARTICLE_BY_ID['M08.B05.C01.S01.A07'].status, 'published');
 
     // Verify all 20 newly added Phase 36 M08.B01 cross-links target published readable entries
     const phase36NewTargets: Array<[string, string]> = [
@@ -438,6 +586,36 @@ describe('C. Cross-Links Integrity', () => {
       assert.ok(ARTICLE_BY_ID[src].relatedIds.includes(tgt), `Missing Phase 36 link ${src}->${tgt}`);
       assert.equal(ARTICLE_BY_ID[tgt]?.status, 'published', `Phase 36 target ${tgt} must be published`);
     }
+
+    // Verify all Phase 48 M08.B03 links target published readable entries
+    for (const art of ALL_ARTICLES.filter((a) => a.bookId === 'M08.B03')) {
+      for (const tgt of art.relatedIds) {
+        assert.equal(ARTICLE_BY_ID[tgt]?.status, 'published', `Phase 48 M08.B03 link ${art.id}->${tgt} must target published`);
+      }
+    }
+
+    // Verify all Phase 49 M08.B04 links target published readable entries (20 total)
+    let p49Links = 0;
+    for (const art of ALL_ARTICLES.filter((a) => a.bookId === 'M08.B04')) {
+      for (const tgt of art.relatedIds) {
+        p49Links++;
+        assert.equal(ARTICLE_BY_ID[tgt]?.status, 'published', `Phase 49 M08.B04 link ${art.id}->${tgt} must target published`);
+      }
+    }
+    assert.equal(p49Links, 20);
+
+    // Verify Phase 50 M08.B05 preserves pre-existing planned link A03->M08.B06.C03.S01.A02 and adds 18 published-only links
+    assert.ok(ARTICLE_BY_ID['M08.B05.C01.S01.A03'].relatedIds.includes('M08.B06.C03.S01.A02'));
+    assert.equal(ARTICLE_BY_ID['M08.B06.C03.S01.A02'].status, 'planned');
+    let p50Links = 0;
+    for (const art of ALL_ARTICLES.filter((a) => a.bookId === 'M08.B05')) {
+      for (const tgt of art.relatedIds) {
+        if (art.id === 'M08.B05.C01.S01.A03' && tgt === 'M08.B06.C03.S01.A02') continue;
+        p50Links++;
+        assert.equal(ARTICLE_BY_ID[tgt]?.status, 'published', `Phase 50 M08.B05 link ${art.id}->${tgt} must target published`);
+      }
+    }
+    assert.equal(p50Links, 18);
   });
 });
 
@@ -792,7 +970,7 @@ describe('D. Language Boundaries & Anti-Misrepresentation', () => {
     assert.equal(globalEnLt300.length, 0, `Expected 0 global EN <300 entries, found: ${globalEnLt300.map((x) => x.id).join(', ')}`);
   });
 
-  it('enforces Phase 43 completion: 332/332 published articles >=600 pure prose words in AR & EN, 0 inline bullets, and 0 missing verified REF-P-*', () => {
+  it('enforces Phase 50 global compliance: 374/374 published articles >=600 pure prose words in AR & EN, 0 inline bullets, and 0 missing verified REF-P-*', () => {
     const refMap = new Map(REFERENCES_DB.map((r) => [r.id, r]));
     const inlineBulletRe = /(?:^|\n)\s*[•▪◦‣●■]\s+/;
     const issues: string[] = [];
@@ -1205,6 +1383,126 @@ describe('F. Locked Content Protection (v29–v40 preserved untouched + authoriz
     assert.deepEqual(cleanMetaRes.missing, []);
     assert.deepEqual(cleanMetaRes.metaMismatches, []);
     assert.deepEqual(cleanMetaRes.hashMismatches, []);
+
+    // Phase 47 baseline seal: ALL 345 published articles match exactly; v44 prior 332 unchanged
+    assert.equal(Object.keys(LOCKED_V47.entries).length, 345);
+    assert.equal(AUTHORING_V47.newlyAuthoredCount, 13);
+    assert.equal(AUTHORING_V47.priorPublishedUntouchedCount, 332);
+    assert.equal(AUTHORING_V47.priorPublishedDriftCount, 0);
+    assert.equal(AUTHORING_V47.untouchedPlannedCount, 122);
+    assert.equal(AUTHORING_V47.addedCrossLinksCount, 26);
+    const resV47 = verifyLockedEntries(LOCKED_V47, ARTICLE_BY_ID, SAMPLE_ARTICLES);
+    assert.deepEqual(resV47.missing, []);
+    assert.deepEqual(resV47.metaMismatches, []);
+    assert.deepEqual(resV47.hashMismatches, []);
+
+    // Tamper & non-false-positive metadata test on newly authored M08.B02 entries
+    const p47TamperId = 'M08.B02.C01.S01.A06';
+    const p47Tampered = {
+      ...SAMPLE_ARTICLES,
+      [p47TamperId]: {
+        ...SAMPLE_ARTICLES[p47TamperId],
+        sections: SAMPLE_ARTICLES[p47TamperId].sections.map((sec, idx) =>
+          idx === 0 ? { ...sec, bodyEn: `${sec.bodyEn} tamper` } : sec
+        ),
+      },
+    };
+    assert.deepEqual(verifyLockedEntries(LOCKED_V47, ARTICLE_BY_ID, p47Tampered).hashMismatches, [p47TamperId]);
+    const p47MetaById = {
+      ...ARTICLE_BY_ID,
+      [p47TamperId]: { ...ARTICLE_BY_ID[p47TamperId], updatedAt: '2099-05-05' },
+    };
+    assert.deepEqual(verifyLockedEntries(LOCKED_V47, p47MetaById, SAMPLE_ARTICLES).hashMismatches, []);
+
+    // Phase 48 baseline seal: ALL 355 published articles match exactly; v47 prior 345 unchanged
+    assert.equal(Object.keys(LOCKED_V48.entries).length, 355);
+    assert.equal(AUTHORING_V48.newlyAuthoredCount, 10);
+    assert.equal(AUTHORING_V48.priorPublishedUntouchedCount, 345);
+    assert.equal(AUTHORING_V48.priorPublishedDriftCount, 0);
+    assert.equal(AUTHORING_V48.untouchedPlannedCount, 112);
+    assert.equal(AUTHORING_V48.addedCrossLinksCount, 20);
+    const resV48 = verifyLockedEntries(LOCKED_V48, ARTICLE_BY_ID, SAMPLE_ARTICLES);
+    assert.deepEqual(resV48.missing, []);
+    assert.deepEqual(resV48.metaMismatches, []);
+    assert.deepEqual(resV48.hashMismatches, []);
+
+    // Tamper & non-false-positive metadata test on newly authored M08.B03 entries
+    const p48TamperId = 'M08.B03.C01.S01.A01';
+    const p48Tampered = {
+      ...SAMPLE_ARTICLES,
+      [p48TamperId]: {
+        ...SAMPLE_ARTICLES[p48TamperId],
+        sections: SAMPLE_ARTICLES[p48TamperId].sections.map((sec, idx) =>
+          idx === 0 ? { ...sec, bodyEn: `${sec.bodyEn} tamper` } : sec
+        ),
+      },
+    };
+    assert.deepEqual(verifyLockedEntries(LOCKED_V48, ARTICLE_BY_ID, p48Tampered).hashMismatches, [p48TamperId]);
+    const p48MetaById = {
+      ...ARTICLE_BY_ID,
+      [p48TamperId]: { ...ARTICLE_BY_ID[p48TamperId], updatedAt: '2099-06-06' },
+    };
+    assert.deepEqual(verifyLockedEntries(LOCKED_V48, p48MetaById, SAMPLE_ARTICLES).hashMismatches, []);
+
+    // Phase 49 baseline seal: ALL 365 published articles match exactly; v48 prior 355 unchanged
+    assert.equal(Object.keys(LOCKED_V49.entries).length, 365);
+    assert.equal(AUTHORING_V49.newlyAuthoredCount, 10);
+    assert.equal(AUTHORING_V49.priorPublishedUntouchedCount, 355);
+    assert.equal(AUTHORING_V49.priorPublishedDriftCount, 0);
+    assert.equal(AUTHORING_V49.untouchedPlannedCount, 102);
+    assert.equal(AUTHORING_V49.addedCrossLinksCount, 20);
+    const resV49 = verifyLockedEntries(LOCKED_V49, ARTICLE_BY_ID, SAMPLE_ARTICLES);
+    assert.deepEqual(resV49.missing, []);
+    assert.deepEqual(resV49.metaMismatches, []);
+    assert.deepEqual(resV49.hashMismatches, []);
+
+    // Tamper & non-false-positive metadata test on newly authored M08.B04 entries
+    const p49TamperId = 'M08.B04.C01.S01.A01';
+    const p49Tampered = {
+      ...SAMPLE_ARTICLES,
+      [p49TamperId]: {
+        ...SAMPLE_ARTICLES[p49TamperId],
+        sections: SAMPLE_ARTICLES[p49TamperId].sections.map((sec, idx) =>
+          idx === 0 ? { ...sec, bodyEn: `${sec.bodyEn} tamper` } : sec
+        ),
+      },
+    };
+    assert.deepEqual(verifyLockedEntries(LOCKED_V49, ARTICLE_BY_ID, p49Tampered).hashMismatches, [p49TamperId]);
+    const p49MetaById = {
+      ...ARTICLE_BY_ID,
+      [p49TamperId]: { ...ARTICLE_BY_ID[p49TamperId], updatedAt: '2099-07-07' },
+    };
+    assert.deepEqual(verifyLockedEntries(LOCKED_V49, p49MetaById, SAMPLE_ARTICLES).hashMismatches, []);
+
+    // Phase 50 baseline seal: ALL 374 published articles match exactly; v49 prior 365 unchanged
+    assert.equal(Object.keys(LOCKED_V50.entries).length, 374);
+    assert.equal(AUTHORING_V50.newlyAuthoredCount, 9);
+    assert.equal(AUTHORING_V50.priorPublishedUntouchedCount, 365);
+    assert.equal(AUTHORING_V50.priorPublishedDriftCount, 0);
+    assert.equal(AUTHORING_V50.untouchedPlannedCount, 93);
+    assert.equal(AUTHORING_V50.addedCrossLinksCount, 18);
+    const resV50 = verifyLockedEntries(LOCKED_V50, ARTICLE_BY_ID, SAMPLE_ARTICLES);
+    assert.deepEqual(resV50.missing, []);
+    assert.deepEqual(resV50.metaMismatches, []);
+    assert.deepEqual(resV50.hashMismatches, []);
+
+    // Tamper & non-false-positive metadata test on newly authored M08.B05 entries
+    const p50TamperId = 'M08.B05.C01.S01.A07';
+    const p50Tampered = {
+      ...SAMPLE_ARTICLES,
+      [p50TamperId]: {
+        ...SAMPLE_ARTICLES[p50TamperId],
+        sections: SAMPLE_ARTICLES[p50TamperId].sections.map((sec, idx) =>
+          idx === 0 ? { ...sec, bodyEn: `${sec.bodyEn} tamper` } : sec
+        ),
+      },
+    };
+    assert.deepEqual(verifyLockedEntries(LOCKED_V50, ARTICLE_BY_ID, p50Tampered).hashMismatches, [p50TamperId]);
+    const p50MetaById = {
+      ...ARTICLE_BY_ID,
+      [p50TamperId]: { ...ARTICLE_BY_ID[p50TamperId], updatedAt: '2099-08-08' },
+    };
+    assert.deepEqual(verifyLockedEntries(LOCKED_V50, p50MetaById, SAMPLE_ARTICLES).hashMismatches, []);
   });
 });
 
@@ -1244,9 +1542,49 @@ describe('G. Governance, Sensitivity & Safety Banner Gating', () => {
     const totalElevated = ARTICLE_GOVERNANCE_REGISTRY.filter((r) => r.sensitivityLevel === 'elevated').length;
     const totalStandard = ARTICLE_GOVERNANCE_REGISTRY.filter((r) => r.sensitivityLevel === 'standard').length;
     assert.equal(totalHS, 41);
-    assert.equal(totalElevated, 68);
-    assert.equal(totalStandard, 358);
+    assert.equal(totalElevated, 83);
+    assert.equal(totalStandard, 343);
     assert.equal(bannerShownIds.length, 41);
+    for (const elevId of [
+      'M08.B02.C01.S01.A08',
+      'M08.B02.C01.S01.A09',
+      'M08.B02.C01.S01.A10',
+      'M08.B02.C01.S01.A11',
+      'M08.B02.C01.S01.A12',
+      'M08.B03.C01.S01.A01',
+      'M08.B03.C01.S01.A02',
+      'M08.B03.C01.S01.A05',
+      'M08.B03.C01.S01.A08',
+      'M08.B03.C01.S01.A09',
+      'M08.B04.C01.S01.A01',
+      'M08.B04.C01.S01.A04',
+      'M08.B04.C01.S01.A05',
+      'M08.B04.C01.S01.A06',
+      'M08.B05.C01.S01.A07',
+    ]) {
+      assert.equal(ARTICLE_GOVERNANCE_BY_ID[elevId].sensitivityLevel, 'elevated', `${elevId} must be elevated`);
+      assert.equal(shouldShowClinicalSafetyBanner(elevId, true), false, `Elevated ${elevId} must NOT show clinical safety banner`);
+    }
+    assert.equal(shouldShowClinicalSafetyBanner('M08.B05.C01.S01.A01', true), false, 'Standard M08.B05.A01 must NOT show clinical safety banner');
+    assert.equal(shouldShowClinicalSafetyBanner('M08.B05.C01.S01.A02', true), false, 'Standard M08.B05.A02 must NOT show clinical safety banner');
+    assert.equal(shouldShowClinicalSafetyBanner('M08.B05.C01.S01.A03', true), false, 'Standard M08.B05.A03 must NOT show clinical safety banner');
+    assert.equal(shouldShowClinicalSafetyBanner('M08.B05.C01.S01.A04', true), false, 'Standard M08.B05.A04 must NOT show clinical safety banner');
+    assert.equal(shouldShowClinicalSafetyBanner('M08.B05.C01.S01.A05', true), false, 'Standard M08.B05.A05 must NOT show clinical safety banner');
+    assert.equal(shouldShowClinicalSafetyBanner('M08.B05.C01.S01.A06', true), false, 'Standard M08.B05.A06 must NOT show clinical safety banner');
+    assert.equal(shouldShowClinicalSafetyBanner('M08.B05.C01.S01.A08', true), false, 'Standard M08.B05.A08 must NOT show clinical safety banner');
+    assert.equal(shouldShowClinicalSafetyBanner('M08.B05.C01.S01.A09', true), false, 'Standard M08.B05.A09 must NOT show clinical safety banner');
+    assert.equal(shouldShowClinicalSafetyBanner('M08.B04.C01.S01.A02', true), false, 'Standard M08.B04.A02 must NOT show clinical safety banner');
+    assert.equal(shouldShowClinicalSafetyBanner('M08.B04.C01.S01.A03', true), false, 'Standard M08.B04.A03 must NOT show clinical safety banner');
+    assert.equal(shouldShowClinicalSafetyBanner('M08.B04.C01.S01.A07', true), false, 'Standard M08.B04.A07 must NOT show clinical safety banner');
+    assert.equal(shouldShowClinicalSafetyBanner('M08.B04.C01.S01.A08', true), false, 'Standard M08.B04.A08 must NOT show clinical safety banner');
+    assert.equal(shouldShowClinicalSafetyBanner('M08.B04.C01.S01.A09', true), false, 'Standard M08.B04.A09 must NOT show clinical safety banner');
+    assert.equal(shouldShowClinicalSafetyBanner('M08.B04.C01.S01.A10', true), false, 'Standard M08.B04.A10 must NOT show clinical safety banner');
+    assert.equal(shouldShowClinicalSafetyBanner('M08.B03.C01.S01.A03', true), false, 'Standard M08.B03.A03 must NOT show clinical safety banner');
+    assert.equal(shouldShowClinicalSafetyBanner('M08.B03.C01.S01.A06', true), false, 'Standard M08.B03.A06 must NOT show clinical safety banner');
+    assert.equal(shouldShowClinicalSafetyBanner('M08.B03.C02.S01.A01', true), false, 'Standard M08.B03.C02.A01 must NOT show clinical safety banner');
+    assert.equal(shouldShowClinicalSafetyBanner('M08.B02.C01.S01.A02', true), false, 'Standard M08.B02.A02 must NOT show clinical safety banner');
+    assert.equal(shouldShowClinicalSafetyBanner('M08.B02.C01.S01.A06', true), false, 'Standard M08.B02.A06 must NOT show clinical safety banner');
+    assert.equal(shouldShowClinicalSafetyBanner('M08.B02.C02.S01.A01', true), false, 'Standard M08.B02.C02.A01 must NOT show clinical safety banner');
     assert.equal(shouldShowClinicalSafetyBanner('M08.B01.C01.S01.A05', true), false, 'Elevated M08.B01.A05 must NOT show clinical safety banner');
     assert.equal(shouldShowClinicalSafetyBanner('M08.B01.C01.S01.A08', true), false, 'Elevated M08.B01.A08 must NOT show clinical safety banner');
     assert.equal(shouldShowClinicalSafetyBanner('M08.B01.C01.S01.A10', true), false, 'Elevated M08.B01.A10 must NOT show clinical safety banner');
@@ -1409,6 +1747,23 @@ describe('H. Dual-Reader Clinical Safety Banner SSR Parity (ArticleReader & Zahe
       { vol: 'M08', id: 'M08.B01.C01.S01.A05', lang: 'ar' }, // M08.B01 elevated
       { vol: 'M08', id: 'M08.B01.C01.S01.A08', lang: 'en' }, // M08.B01 elevated
       { vol: 'M08', id: 'M08.B01.C01.S01.A10', lang: 'en' }, // M08.B01 elevated
+      { vol: 'M08', id: 'M08.B02.C01.S01.A02', lang: 'ar' }, // M08.B02 standard
+      { vol: 'M08', id: 'M08.B02.C01.S01.A06', lang: 'en' }, // M08.B02 standard (OVL-01)
+      { vol: 'M08', id: 'M08.B02.C01.S01.A08', lang: 'ar' }, // M08.B02 elevated
+      { vol: 'M08', id: 'M08.B02.C01.S01.A12', lang: 'en' }, // M08.B02 elevated
+      { vol: 'M08', id: 'M08.B02.C02.S01.A01', lang: 'ar' }, // M08.B02 standard (Chapter 2)
+      { vol: 'M08', id: 'M08.B03.C01.S01.A01', lang: 'ar' }, // M08.B03 elevated
+      { vol: 'M08', id: 'M08.B03.C01.S01.A03', lang: 'en' }, // M08.B03 standard
+      { vol: 'M08', id: 'M08.B03.C01.S01.A09', lang: 'ar' }, // M08.B03 elevated
+      { vol: 'M08', id: 'M08.B03.C02.S01.A01', lang: 'en' }, // M08.B03 standard (Chapter 2)
+      { vol: 'M08', id: 'M08.B04.C01.S01.A01', lang: 'ar' }, // M08.B04 elevated (Bullying)
+      { vol: 'M08', id: 'M08.B04.C01.S01.A03', lang: 'en' }, // M08.B04 standard (Rumors)
+      { vol: 'M08', id: 'M08.B04.C01.S01.A04', lang: 'ar' }, // M08.B04 elevated (Violence)
+      { vol: 'M08', id: 'M08.B04.C01.S01.A10', lang: 'en' }, // M08.B04 standard (Civic Responsibility)
+      { vol: 'M08', id: 'M08.B05.C01.S01.A01', lang: 'ar' }, // M08.B05 standard (Solidarity)
+      { vol: 'M08', id: 'M08.B05.C01.S01.A04', lang: 'en' }, // M08.B05 standard (Social Justice)
+      { vol: 'M08', id: 'M08.B05.C01.S01.A07', lang: 'ar' }, // M08.B05 elevated (Peacemaking & Mediation)
+      { vol: 'M08', id: 'M08.B05.C01.S01.A09', lang: 'en' }, // M08.B05 standard (Ethics & Flourishing)
     ];
     for (const c of negCases) {
       assert.equal(countBanners(renderArticle(c.id, c.lang)), 0, `ArticleReader must show 0 banners for ${c.id}`);

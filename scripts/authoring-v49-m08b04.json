@@ -1,0 +1,298 @@
+{
+  "phase": 49,
+  "version": "49.0.0",
+  "parentVersion": "48.0.0",
+  "parentBaseline": "scripts/locked-baseline-v48.json",
+  "scope": "M08.B04",
+  "scopeTitleAr": "السلوك الاجتماعي",
+  "scopeTitleEn": "Social Behavior",
+  "newlyAuthoredCount": 10,
+  "priorPublishedUntouchedCount": 355,
+  "priorPublishedDriftCount": 0,
+  "untouchedPlannedCount": 102,
+  "addedReferences": [
+    "REF-P-117",
+    "REF-P-118",
+    "REF-P-119",
+    "REF-P-120",
+    "REF-P-121",
+    "REF-P-122"
+  ],
+  "addedCrossLinksCount": 20,
+  "deltaWordsAr": 8781,
+  "deltaWordsEn": 8995,
+  "sumPureProseWordsAr": 6348,
+  "sumPureProseWordsEn": 6511,
+  "sumFullWordsAr": 8781,
+  "sumFullWordsEn": 8995,
+  "entries": [
+    {
+      "articleId": "M08.B04.C01.S01.A01",
+      "titleAr": "التنمر",
+      "titleEn": "Bullying",
+      "sensitivityLevel": "elevated",
+      "sectionsCount": 6,
+      "pureProseWordsAr": 722,
+      "pureProseWordsEn": 767,
+      "fullWordsAr": 978,
+      "fullWordsEn": 1041,
+      "refIds": [
+        "REF-Q-001",
+        "REF-S-001",
+        "REF-S-002",
+        "REF-T-004",
+        "REF-T-005",
+        "REF-T-010",
+        "REF-P-109",
+        "REF-P-117",
+        "REF-I-001"
+      ],
+      "relatedIds": [
+        "M08.B02.C01.S01.A10",
+        "M08.B02.C01.S01.A12"
+      ],
+      "sha256": "6aad23b7e5ed80ea2e80103d072611c1991d6a7edf7897f62d4d7f0e7a943c18"
+    },
+    {
+      "articleId": "M08.B04.C01.S01.A02",
+      "titleAr": "الغيبة والنميمة",
+      "titleEn": "Backbiting & Gossip",
+      "sensitivityLevel": "standard",
+      "sectionsCount": 6,
+      "pureProseWordsAr": 657,
+      "pureProseWordsEn": 708,
+      "fullWordsAr": 919,
+      "fullWordsEn": 972,
+      "refIds": [
+        "REF-Q-001",
+        "REF-S-001",
+        "REF-S-002",
+        "REF-T-001",
+        "REF-T-003",
+        "REF-T-005",
+        "REF-P-106",
+        "REF-P-122",
+        "REF-I-001"
+      ],
+      "relatedIds": [
+        "M08.B02.C01.S01.A08",
+        "M08.B01.C01.S01.A07"
+      ],
+      "sha256": "914d6fedff20750596af368db743d79fc8045e0b221c736f634dc536bd50bb41"
+    },
+    {
+      "articleId": "M08.B04.C01.S01.A03",
+      "titleAr": "الشائعات",
+      "titleEn": "Rumors & Misinformation",
+      "sensitivityLevel": "standard",
+      "sectionsCount": 6,
+      "pureProseWordsAr": 644,
+      "pureProseWordsEn": 676,
+      "fullWordsAr": 890,
+      "fullWordsEn": 938,
+      "refIds": [
+        "REF-Q-001",
+        "REF-S-002",
+        "REF-T-005",
+        "REF-T-014",
+        "REF-P-118",
+        "REF-P-120",
+        "REF-I-001"
+      ],
+      "relatedIds": [
+        "M08.B02.C01.S01.A01",
+        "M08.B02.C01.S01.A08"
+      ],
+      "sha256": "da8eaa281fe7d430438b8aef31020a711a7b6ba5b562327c59dfc482b8ed719d"
+    },
+    {
+      "articleId": "M08.B04.C01.S01.A04",
+      "titleAr": "العنف",
+      "titleEn": "Violence",
+      "sensitivityLevel": "elevated",
+      "sectionsCount": 6,
+      "pureProseWordsAr": 629,
+      "pureProseWordsEn": 648,
+      "fullWordsAr": 871,
+      "fullWordsEn": 894,
+      "refIds": [
+        "REF-Q-001",
+        "REF-S-001",
+        "REF-S-002",
+        "REF-T-003",
+        "REF-T-009",
+        "REF-T-014",
+        "REF-P-107",
+        "REF-P-114",
+        "REF-I-001"
+      ],
+      "relatedIds": [
+        "M08.B02.C01.S01.A10",
+        "M08.B03.C01.S01.A09"
+      ],
+      "sha256": "e94d7a3206c22d6b7f67828a38e5a5ce5f50ab5920f00ae3bf1073258b92a736"
+    },
+    {
+      "articleId": "M08.B04.C01.S01.A05",
+      "titleAr": "التمييز",
+      "titleEn": "Discrimination",
+      "sensitivityLevel": "elevated",
+      "sectionsCount": 6,
+      "pureProseWordsAr": 629,
+      "pureProseWordsEn": 626,
+      "fullWordsAr": 868,
+      "fullWordsEn": 854,
+      "refIds": [
+        "REF-Q-001",
+        "REF-S-001",
+        "REF-S-002",
+        "REF-T-004",
+        "REF-T-009",
+        "REF-T-014",
+        "REF-P-104",
+        "REF-P-119",
+        "REF-I-001"
+      ],
+      "relatedIds": [
+        "M08.B02.C01.S01.A05",
+        "M08.B03.C01.S01.A02"
+      ],
+      "sha256": "2756ee0ce58e4ae3ac8526545f3f6ebbc108210fe18c3de50d6e017d4929f797"
+    },
+    {
+      "articleId": "M08.B04.C01.S01.A06",
+      "titleAr": "التعصب",
+      "titleEn": "Fanaticism & Bias",
+      "sensitivityLevel": "elevated",
+      "sectionsCount": 6,
+      "pureProseWordsAr": 620,
+      "pureProseWordsEn": 621,
+      "fullWordsAr": 850,
+      "fullWordsEn": 859,
+      "refIds": [
+        "REF-Q-001",
+        "REF-S-001",
+        "REF-S-002",
+        "REF-T-004",
+        "REF-T-005",
+        "REF-T-014",
+        "REF-P-045",
+        "REF-P-112",
+        "REF-P-114",
+        "REF-I-001"
+      ],
+      "relatedIds": [
+        "M08.B03.C01.S01.A04",
+        "M08.B03.C01.S01.A05"
+      ],
+      "sha256": "af65426697bf0ef0e4173f4e3053123f15e2d022b7a39f9b896afba58a2bf942"
+    },
+    {
+      "articleId": "M08.B04.C01.S01.A07",
+      "titleAr": "التأثير الاجتماعي",
+      "titleEn": "Social Influence",
+      "sensitivityLevel": "standard",
+      "sectionsCount": 6,
+      "pureProseWordsAr": 612,
+      "pureProseWordsEn": 613,
+      "fullWordsAr": 847,
+      "fullWordsEn": 850,
+      "refIds": [
+        "REF-Q-001",
+        "REF-S-001",
+        "REF-S-002",
+        "REF-T-001",
+        "REF-T-003",
+        "REF-T-014",
+        "REF-P-120",
+        "REF-I-001"
+      ],
+      "relatedIds": [
+        "M08.B01.C01.S01.A02",
+        "M08.B01.C01.S01.A03"
+      ],
+      "sha256": "77f6bfcddbbd3bd9213b6fbb51aef54f5c52aae7bc0a0110dce12a6fcca10d48"
+    },
+    {
+      "articleId": "M08.B04.C01.S01.A08",
+      "titleAr": "ضغط الجماعة",
+      "titleEn": "Conformity & Group Pressure",
+      "sensitivityLevel": "standard",
+      "sectionsCount": 6,
+      "pureProseWordsAr": 629,
+      "pureProseWordsEn": 625,
+      "fullWordsAr": 873,
+      "fullWordsEn": 874,
+      "refIds": [
+        "REF-Q-001",
+        "REF-S-001",
+        "REF-T-001",
+        "REF-T-003",
+        "REF-T-004",
+        "REF-P-120",
+        "REF-P-121",
+        "REF-I-001"
+      ],
+      "relatedIds": [
+        "M08.B02.C01.S01.A03",
+        "M08.B02.C01.S01.A05"
+      ],
+      "sha256": "e2b900bc3eed25238cfa3c0ab4ba8a051df0403335fdbd96b4473b1ebb613bcb"
+    },
+    {
+      "articleId": "M08.B04.C01.S01.A09",
+      "titleAr": "الانتماء",
+      "titleEn": "Belonging",
+      "sensitivityLevel": "standard",
+      "sectionsCount": 6,
+      "pureProseWordsAr": 603,
+      "pureProseWordsEn": 604,
+      "fullWordsAr": 845,
+      "fullWordsEn": 839,
+      "refIds": [
+        "REF-Q-001",
+        "REF-S-001",
+        "REF-S-002",
+        "REF-T-003",
+        "REF-T-010",
+        "REF-T-014",
+        "REF-P-046",
+        "REF-P-122",
+        "REF-I-001"
+      ],
+      "relatedIds": [
+        "M08.B01.C01.S01.A01",
+        "M08.B01.C01.S01.A04"
+      ],
+      "sha256": "393358cce0a63aa83fd5fe2635853a738085c423bf9bd1edceb7b1277a20c369"
+    },
+    {
+      "articleId": "M08.B04.C01.S01.A10",
+      "titleAr": "المسؤولية المجتمعية",
+      "titleEn": "Civic Responsibility",
+      "sensitivityLevel": "standard",
+      "sectionsCount": 6,
+      "pureProseWordsAr": 603,
+      "pureProseWordsEn": 623,
+      "fullWordsAr": 840,
+      "fullWordsEn": 874,
+      "refIds": [
+        "REF-Q-001",
+        "REF-S-001",
+        "REF-S-002",
+        "REF-T-003",
+        "REF-T-009",
+        "REF-T-014",
+        "REF-P-104",
+        "REF-P-109",
+        "REF-P-116",
+        "REF-I-001"
+      ],
+      "relatedIds": [
+        "M08.B03.C01.S01.A06",
+        "M08.B03.C01.S01.A07"
+      ],
+      "sha256": "53a7fa094abe80d20d202d8c5f648792db997ed2adf2befa01920500e5512de7"
+    }
+  ]
+}

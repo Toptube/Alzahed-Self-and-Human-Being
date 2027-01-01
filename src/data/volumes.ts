@@ -173,6 +173,10 @@ function buildEnrichedVolumes(): VolumeNode[] {
 
         if (isInternallyPublished && sampleEntry) {
           const pubDate = sampleEntry.internalPublishedAt || sampleEntry.lastRevisedAt || '2026-12-23';
+          const isPhase50 = book.id === 'M08.B05';
+          const isPhase49 = book.id === 'M08.B04';
+          const isPhase48 = book.id === 'M08.B03';
+          const isPhase47 = book.id === 'M08.B02' && art.id !== 'M08.B02.C01.S01.A01';
           const isPhase39DraftResolved = art.id === 'M08.B02.C01.S01.A01';
           const isPhase36 = book.id === 'M08.B01';
           const isPhase35 = book.id === 'M07.B05';
@@ -198,13 +202,21 @@ function buildEnrichedVolumes(): VolumeNode[] {
           const isPhase12 = book.id === 'M03.B04' || book.id === 'M03.B05';
           const isPhase11 = book.id === 'M03.B02' || book.id === 'M03.B03';
           const isPhase10 = book.id === 'M03.B01';
-          const isPhase8 = !isPhase39DraftResolved && !isPhase36 && !isPhase35 && !isPhase34 && !isPhase33 && !isPhase32 && !isPhase31 && !isPhase29 && !isPhase28 && !isPhase27 && !isPhase26 && !isPhase23 && !isPhase22 && !isPhase21 && !isPhase20 && !isPhase19 && !isPhase18 && !isPhase17 && !isPhase16 && !isPhase15 && !isPhase14 && !isPhase13 && !isPhase12 && !isPhase11 && !isPhase10 && pubDate >= '2026-12-24';
+          const isPhase8 = !isPhase50 && !isPhase49 && !isPhase48 && !isPhase47 && !isPhase39DraftResolved && !isPhase36 && !isPhase35 && !isPhase34 && !isPhase33 && !isPhase32 && !isPhase31 && !isPhase29 && !isPhase28 && !isPhase27 && !isPhase26 && !isPhase23 && !isPhase22 && !isPhase21 && !isPhase20 && !isPhase19 && !isPhase18 && !isPhase17 && !isPhase16 && !isPhase15 && !isPhase14 && !isPhase13 && !isPhase12 && !isPhase11 && !isPhase10 && pubDate >= '2026-12-24';
           statusHistory = [
             ...statusHistory,
             {
               status: 'published' as const,
               date: pubDate,
-              noteAr: isPhase39DraftResolved
+              noteAr: isPhase50
+                ? 'المرحلة الخمسون: نشر تحريري داخلي بعد إتمام دورة الـ 16 خطوة والمراجعة الداخلية الثانية، استكمالًا للكتاب الخامس فقط من المجلد الثامن (المجتمع المتصالح — 9/9). المراجعة البشرية المتخصصة لم تبدأ بعد.'
+                : isPhase49
+                ? 'المرحلة التاسعة والأربعون: نشر تحريري داخلي بعد إتمام دورة الـ 16 خطوة والمراجعة الداخلية الثانية، استكمالًا للكتاب الرابع فقط من المجلد الثامن (السلوك الاجتماعي — 10/10). المراجعة البشرية المتخصصة لم تبدأ بعد.'
+                : isPhase48
+                ? 'المرحلة الثامنة والأربعون: نشر تحريري داخلي بعد إتمام دورة الـ 16 خطوة والمراجعة الداخلية الثانية، استكمالًا للكتاب الثالث فقط من المجلد الثامن (السماحة والتعايش — 10/10). المراجعة البشرية المتخصصة لم تبدأ بعد.'
+                : isPhase47
+                ? 'المرحلة السابعة والأربعون: نشر تحريري داخلي بعد إتمام دورة الـ 16 خطوة والمراجعة الداخلية الثانية، استكمالًا للكتاب الثاني فقط من المجلد الثامن (أخلاق الفارس — 13 مقالة جديدة + الصدق السابق = 14/14). المراجعة البشرية المتخصصة لم تبدأ بعد.'
+                : isPhase39DraftResolved
                 ? 'المرحلة التاسعة والثلاثون: إغلاق المسودة الوحيدة «الصدق» وترقيتها إلى نشر تحريري داخلي بعد إتمام دورة الـ 16 خطوة واستيفاء معيار المدخل التأسيسي المرن وإضافة مرجع محكم موثق رقميًا (دون بدء بقية مقالات M08.B02 المخططة). المراجعة البشرية المتخصصة لم تبدأ بعد.'
                 : isPhase36
                 ? 'المرحلة السادسة والثلاثون: نشر تحريري داخلي بعد إتمام دورة الـ 16 خطوة والمراجعة الداخلية الثانية، افتتاحًا للمجلد الثامن (الكتاب الأول فقط: العلاقات الإنسانية — 10/10). المراجعة البشرية المتخصصة لم تبدأ بعد.'
@@ -257,7 +269,17 @@ function buildEnrichedVolumes(): VolumeNode[] {
                                     : isPhase8
                                       ? 'المرحلة الثامنة: نشر تحريري داخلي بعد إتمام دورة الـ 16 خطوة والمراجعة الداخلية الثانية. المراجعة البشرية المتخصصة لم تبدأ بعد.'
                                       : 'المرحلة السادسة: نشر تحريري داخلي بعد إتمام دورة الـ 16 خطوة والمراجعة الداخلية الثانية. المراجعة البشرية المتخصصة لم تبدأ بعد.',
-              noteEn: isPhase36
+              noteEn: isPhase50
+                ? 'Phase 50: internal editorial publication after 16-step cycle and 2nd internal review, completing Volume 8 Book 5 only (The Reconciled Society — 9/9). Human specialist review has not started yet.'
+                : isPhase49
+                ? 'Phase 49: internal editorial publication after 16-step cycle and 2nd internal review, completing Volume 8 Book 4 only (Social Behavior — 10/10). Human specialist review has not started yet.'
+                : isPhase48
+                ? 'Phase 48: internal editorial publication after 16-step cycle and 2nd internal review, completing Volume 8 Book 3 only (Tolerance & Coexistence — 10/10). Human specialist review has not started yet.'
+                : isPhase47
+                ? 'Phase 47: internal editorial publication after 16-step cycle and 2nd internal review, completing Volume 8 Book 2 only (Ethics of the Knight — 13 newly authored entries + prior Truthfulness = 14/14). Human specialist review has not started yet.'
+                : isPhase39DraftResolved
+                ? 'Phase 39: sole draft Truthfulness resolved and promoted to internal editorial publication after the 16-step cycle and peer-reviewed verification. Human specialist review has not started yet.'
+                : isPhase36
                 ? 'Phase 36: internal editorial publication after 16-step cycle and 2nd internal review, opening Volume 8 (Book 1 only: Human Relationships — 10/10). Human specialist review has not started yet.'
                 : isPhase35
                 ? 'Phase 35: internal editorial publication after 16-step cycle and 2nd internal review, completing Volume 7 Book 5 (Family Crises — 8/8) and closing Volume 7 internally (45/45). Human specialist review has not started yet.'
@@ -607,7 +629,7 @@ export const ARTICLE_GOVERNANCE_BY_ID = Object.fromEntries(
 export function exportTaxonomySchemaJson(): string {
   return JSON.stringify(
     {
-      schemaVersion: '44.0.0',
+      schemaVersion: '50.0.0',
       project: 'ZAHED – Human & Psychology Encyclopedia in Islam',
       parentProject: 'Zahed Comprehensive Islamic Encyclopedia',
       exportedAt: new Date().toISOString(),

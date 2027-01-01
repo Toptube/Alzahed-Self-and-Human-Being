@@ -35,6 +35,14 @@ import { AUTHORED_M07_B03 } from './authoredM07B03';
 import { AUTHORED_M07_B04 } from './authoredM07B04';
 import { AUTHORED_M07_B05 } from './authoredM07B05';
 import { AUTHORED_M08_B01 } from './authoredM08B01';
+import { AUTHORED_M08_B02_A } from './authoredM08B02A';
+import { AUTHORED_M08_B02_B } from './authoredM08B02B';
+import { AUTHORED_M08_B03_A } from './authoredM08B03A';
+import { AUTHORED_M08_B03_B } from './authoredM08B03B';
+import { AUTHORED_M08_B04_A } from './authoredM08B04A';
+import { AUTHORED_M08_B04_B } from './authoredM08B04B';
+import { AUTHORED_M08_B05_A } from './authoredM08B05A';
+import { AUTHORED_M08_B05_B } from './authoredM08B05B';
 import { REAUTHORED_V37_M01 } from './reauthoredV37M01';
 import { REAUTHORED_V37_M02A } from './reauthoredV37M02A';
 import { REAUTHORED_V37_M02B } from './reauthoredV37M02B';
@@ -397,6 +405,18 @@ const BASE_ARTICLES: Record<string, FullArticleContent> = {
   ...AUTHORED_M07_B04,
   ...AUTHORED_M07_B05,
   ...AUTHORED_M08_B01,
+  // Phase 47 (v47.0.0) — Volume VIII, Book 2 (M08.B02: Ethics of the Knight) — 13 newly authored entries (A01 remains untouched from v39/v44)
+  ...AUTHORED_M08_B02_A,
+  ...AUTHORED_M08_B02_B,
+  // Phase 48 (v48.0.0) — Volume VIII, Book 3 (M08.B03: Tolerance & Coexistence) — 10 newly authored entries
+  ...AUTHORED_M08_B03_A,
+  ...AUTHORED_M08_B03_B,
+  // Phase 49 (v49.0.0) — Volume VIII, Book 4 (M08.B04): السلوك الاجتماعي (10/10 entries)
+  ...AUTHORED_M08_B04_A,
+  ...AUTHORED_M08_B04_B,
+  // Phase 50 (v50.0.0) — Volume VIII, Book 5 (M08.B05): المجتمع المتصالح (9/9 entries)
+  ...AUTHORED_M08_B05_A,
+  ...AUTHORED_M08_B05_B,
   // Phase 37 (v37.0.0) Batch 1 re-authoring: 34 entries upgraded to >=600 body words/lang
   ...REAUTHORED_V37_M01,
   ...REAUTHORED_V37_M02A,

@@ -1,0 +1,391 @@
+{
+  "phase": 47,
+  "version": "47.0.0",
+  "parentVersion": "46.0.0",
+  "parentBaseline": "scripts/locked-baseline-v44.json",
+  "scope": "M08.B02",
+  "scopeTitleAr": "أخلاق الفارس",
+  "scopeTitleEn": "Ethics of the Knight",
+  "alreadyPublishedUntouchedId": "M08.B02.C01.S01.A01",
+  "newlyAuthoredCount": 13,
+  "priorPublishedUntouchedCount": 332,
+  "priorPublishedDriftCount": 0,
+  "untouchedPlannedCount": 122,
+  "addedReferences": [
+    "REF-P-102",
+    "REF-P-103",
+    "REF-P-104",
+    "REF-P-105",
+    "REF-P-106",
+    "REF-P-107",
+    "REF-P-108",
+    "REF-P-109",
+    "REF-P-110"
+  ],
+  "addedCrossLinksCount": 26,
+  "deltaWordsAr": 12360,
+  "deltaWordsEn": 12145,
+  "totals": {
+    "articles": 467,
+    "published": 345,
+    "drafted": 0,
+    "blueprintOnly": 122,
+    "totalWordsAr": 295875,
+    "totalWordsEn": 285743,
+    "references": 142,
+    "verifiedReferences": 106,
+    "partiallyVerifiedReferences": 36,
+    "crossLinks": 330
+  },
+  "sensitivityTotals": {
+    "high_sensitivity": 41,
+    "elevated": 73,
+    "standard": 353
+  },
+  "entries": [
+    {
+      "articleId": "M08.B02.C01.S01.A02",
+      "titleAr": "الأمانة",
+      "titleEn": "Trustworthiness",
+      "sensitivityLevel": "standard",
+      "sectionsCount": 4,
+      "pureProseWordsAr": 694,
+      "pureProseWordsEn": 708,
+      "fullWordsAr": 757,
+      "fullWordsEn": 769,
+      "refIds": [
+        "REF-Q-001",
+        "REF-S-001",
+        "REF-S-002",
+        "REF-T-003",
+        "REF-T-004",
+        "REF-P-047",
+        "REF-P-070",
+        "REF-I-001"
+      ],
+      "relatedIds": [
+        "M08.B01.C01.S01.A07",
+        "M07.B02.C01.S01.A09"
+      ],
+      "sha256V47": "7b073fc4b818fc7ab41aa80613b4a59348e4553cbd26b10f4465dd45847443b9"
+    },
+    {
+      "articleId": "M08.B02.C01.S01.A03",
+      "titleAr": "الشجاعة",
+      "titleEn": "Disciplined Courage",
+      "sensitivityLevel": "standard",
+      "sectionsCount": 4,
+      "pureProseWordsAr": 625,
+      "pureProseWordsEn": 675,
+      "fullWordsAr": 680,
+      "fullWordsEn": 731,
+      "refIds": [
+        "REF-Q-001",
+        "REF-S-001",
+        "REF-S-002",
+        "REF-T-003",
+        "REF-T-004",
+        "REF-P-102",
+        "REF-P-070",
+        "REF-I-001"
+      ],
+      "relatedIds": [
+        "M04.B05.C01.S01.A05",
+        "M04.B05.C01.S01.A06"
+      ],
+      "sha256V47": "dbef55009ec7d14b1b020462897a9a6ee6761759373a33e2da1eb3d8ab7a94cf"
+    },
+    {
+      "articleId": "M08.B02.C01.S01.A04",
+      "titleAr": "الوفاء",
+      "titleEn": "Loyalty & Fidelity",
+      "sensitivityLevel": "standard",
+      "sectionsCount": 4,
+      "pureProseWordsAr": 625,
+      "pureProseWordsEn": 627,
+      "fullWordsAr": 686,
+      "fullWordsEn": 686,
+      "refIds": [
+        "REF-Q-001",
+        "REF-S-001",
+        "REF-S-002",
+        "REF-T-003",
+        "REF-T-004",
+        "REF-P-103",
+        "REF-P-047",
+        "REF-I-001"
+      ],
+      "relatedIds": [
+        "M08.B01.C01.S01.A07",
+        "M03.B03.C01.S01.A10"
+      ],
+      "sha256V47": "6bbb8bfd58f32bb32af5e1f93ebea02050fba12d387acca0b73ef59e4d27eed8"
+    },
+    {
+      "articleId": "M08.B02.C01.S01.A05",
+      "titleAr": "العدل",
+      "titleEn": "Justice",
+      "sensitivityLevel": "standard",
+      "sectionsCount": 5,
+      "pureProseWordsAr": 706,
+      "pureProseWordsEn": 733,
+      "fullWordsAr": 764,
+      "fullWordsEn": 793,
+      "refIds": [
+        "REF-Q-001",
+        "REF-S-001",
+        "REF-S-002",
+        "REF-T-009",
+        "REF-T-014",
+        "REF-P-104",
+        "REF-I-001"
+      ],
+      "relatedIds": [
+        "M07.B01.C01.S01.A05",
+        "M07.B05.C02.S01.A01"
+      ],
+      "sha256V47": "39996efb9affe28c70b8972f2f01ce0bf461868095fe8f5abd6eb6f629562d6c"
+    },
+    {
+      "articleId": "M08.B02.C01.S01.A06",
+      "titleAr": "الرحمة",
+      "titleEn": "Mercy",
+      "sensitivityLevel": "standard",
+      "sectionsCount": 5,
+      "pureProseWordsAr": 692,
+      "pureProseWordsEn": 708,
+      "fullWordsAr": 752,
+      "fullWordsEn": 765,
+      "refIds": [
+        "REF-Q-001",
+        "REF-S-001",
+        "REF-S-002",
+        "REF-T-003",
+        "REF-T-009",
+        "REF-P-078",
+        "REF-P-069",
+        "REF-I-001"
+      ],
+      "relatedIds": [
+        "M04.B05.C02.S01.A01",
+        "M07.B02.C02.S01.A01",
+        "M08.B06.C01.S01.A01",
+        "M08.B03.C02.S01.A01",
+        "M08.B01.C01.S01.A06",
+        "M07.B01.C01.S01.A04"
+      ],
+      "sha256V47": "b729749634e4f0d9d385d9177473d79329fcaa3be2e52f55cf852c8d3a5f4aeb"
+    },
+    {
+      "articleId": "M08.B02.C01.S01.A07",
+      "titleAr": "حفظ العهد",
+      "titleEn": "Keeping Covenants",
+      "sensitivityLevel": "standard",
+      "sectionsCount": 5,
+      "pureProseWordsAr": 672,
+      "pureProseWordsEn": 637,
+      "fullWordsAr": 730,
+      "fullWordsEn": 694,
+      "refIds": [
+        "REF-Q-001",
+        "REF-S-001",
+        "REF-S-002",
+        "REF-T-009",
+        "REF-T-010",
+        "REF-P-105",
+        "REF-P-047",
+        "REF-I-001"
+      ],
+      "relatedIds": [
+        "M08.B01.C01.S01.A07",
+        "M08.B02.C01.S01.A01"
+      ],
+      "sha256V47": "b0807aff45000b309b23be65713e9afa913c3f272d9db1b197aa227d589ee0ba"
+    },
+    {
+      "articleId": "M08.B02.C01.S01.A08",
+      "titleAr": "حفظ اللسان",
+      "titleEn": "Guarding Speech",
+      "sensitivityLevel": "elevated",
+      "sectionsCount": 5,
+      "pureProseWordsAr": 676,
+      "pureProseWordsEn": 665,
+      "fullWordsAr": 737,
+      "fullWordsEn": 723,
+      "refIds": [
+        "REF-Q-001",
+        "REF-S-001",
+        "REF-S-002",
+        "REF-T-002",
+        "REF-T-004",
+        "REF-P-106",
+        "REF-P-070",
+        "REF-I-001"
+      ],
+      "relatedIds": [
+        "M09.B03.C01.S01.A07",
+        "M08.B01.C01.S01.A06",
+        "M06.B03.C01.S01.A03"
+      ],
+      "sha256V47": "da9161505ef39fc57c9a844b2039e0298328c74ac1627a757881bfe11dd0fa55"
+    },
+    {
+      "articleId": "M08.B02.C01.S01.A09",
+      "titleAr": "عدم الغدر",
+      "titleEn": "Non-Treachery",
+      "sensitivityLevel": "elevated",
+      "sectionsCount": 5,
+      "pureProseWordsAr": 650,
+      "pureProseWordsEn": 621,
+      "fullWordsAr": 706,
+      "fullWordsEn": 675,
+      "refIds": [
+        "REF-Q-001",
+        "REF-S-001",
+        "REF-S-002",
+        "REF-T-009",
+        "REF-T-004",
+        "REF-P-105",
+        "REF-P-047",
+        "REF-I-001"
+      ],
+      "relatedIds": [
+        "M03.B03.C01.S01.A10",
+        "M08.B01.C01.S01.A07"
+      ],
+      "sha256V47": "9c754d0f3be77c9d936a06ea97f9fec74262c214323141c2a7894b9693058638"
+    },
+    {
+      "articleId": "M08.B02.C01.S01.A10",
+      "titleAr": "عدم الاعتداء",
+      "titleEn": "Non-Aggression",
+      "sensitivityLevel": "elevated",
+      "sectionsCount": 5,
+      "pureProseWordsAr": 634,
+      "pureProseWordsEn": 606,
+      "fullWordsAr": 696,
+      "fullWordsEn": 666,
+      "refIds": [
+        "REF-Q-001",
+        "REF-S-001",
+        "REF-S-002",
+        "REF-T-009",
+        "REF-T-003",
+        "REF-P-107",
+        "REF-I-001"
+      ],
+      "relatedIds": [
+        "M06.B03.C01.S01.A03",
+        "M08.B01.C01.S01.A04"
+      ],
+      "sha256V47": "202a58c71637b26153b470fcd58a2437f797f75384f0e73cd97ae8aacc1d7408"
+    },
+    {
+      "articleId": "M08.B02.C01.S01.A11",
+      "titleAr": "رد الحقوق",
+      "titleEn": "Restoring Rights",
+      "sensitivityLevel": "elevated",
+      "sectionsCount": 5,
+      "pureProseWordsAr": 662,
+      "pureProseWordsEn": 612,
+      "fullWordsAr": 725,
+      "fullWordsEn": 675,
+      "refIds": [
+        "REF-Q-001",
+        "REF-S-001",
+        "REF-S-002",
+        "REF-T-009",
+        "REF-T-014",
+        "REF-P-108",
+        "REF-P-049",
+        "REF-I-001"
+      ],
+      "relatedIds": [
+        "M08.B01.C01.S01.A09",
+        "M07.B01.C01.S01.A05"
+      ],
+      "sha256V47": "9b72f6f4739f3a668c0e352a7d96b629ba92dcf78b5c73b8bcc13ba596c41a1b"
+    },
+    {
+      "articleId": "M08.B02.C01.S01.A12",
+      "titleAr": "الدفاع عن المظلوم",
+      "titleEn": "Defending the Oppressed",
+      "sensitivityLevel": "elevated",
+      "sectionsCount": 5,
+      "pureProseWordsAr": 660,
+      "pureProseWordsEn": 661,
+      "fullWordsAr": 726,
+      "fullWordsEn": 722,
+      "refIds": [
+        "REF-Q-001",
+        "REF-S-001",
+        "REF-S-002",
+        "REF-T-009",
+        "REF-T-014",
+        "REF-P-109",
+        "REF-P-104",
+        "REF-I-001"
+      ],
+      "relatedIds": [
+        "M01.B02.C01.S01.A01",
+        "M07.B05.C02.S01.A01"
+      ],
+      "sha256V47": "ff0a6dd2d37fab9c27b4350951b7c24b460cba89139a006a9aa2e2cf625fec06"
+    },
+    {
+      "articleId": "M08.B02.C01.S01.A13",
+      "titleAr": "المبادرة بالسلام",
+      "titleEn": "Initiating Peace",
+      "sensitivityLevel": "standard",
+      "sectionsCount": 5,
+      "pureProseWordsAr": 638,
+      "pureProseWordsEn": 637,
+      "fullWordsAr": 699,
+      "fullWordsEn": 698,
+      "refIds": [
+        "REF-Q-001",
+        "REF-S-001",
+        "REF-S-002",
+        "REF-T-009",
+        "REF-T-003",
+        "REF-P-049",
+        "REF-P-045",
+        "REF-P-043",
+        "REF-I-001"
+      ],
+      "relatedIds": [
+        "M08.B01.C01.S01.A10",
+        "M07.B05.C01.S01.A06"
+      ],
+      "sha256V47": "aa80284c8215f99f3804eec183648494c7a35321965a8472858301c3580fe5e2"
+    },
+    {
+      "articleId": "M08.B02.C02.S01.A01",
+      "titleAr": "منهج دراسة كل صفة من أخلاق الفارس وتطبيقاتها التسعة",
+      "titleEn": "Nine-Dimension Framework for Studying Knightly Ethics",
+      "sensitivityLevel": "standard",
+      "sectionsCount": 5,
+      "pureProseWordsAr": 750,
+      "pureProseWordsEn": 695,
+      "fullWordsAr": 890,
+      "fullWordsEn": 839,
+      "refIds": [
+        "REF-Q-001",
+        "REF-S-001",
+        "REF-S-002",
+        "REF-T-003",
+        "REF-T-004",
+        "REF-T-009",
+        "REF-P-110",
+        "REF-P-070",
+        "REF-I-001"
+      ],
+      "relatedIds": [
+        "M08.B02.C01.S01.A01",
+        "M04.B05.C01.S01.A03",
+        "M04.B05.C01.S01.A04"
+      ],
+      "sha256V47": "8ad1b266b430513c3703522f9b814994dba8b1200924a84de78d0e12ef84ea0c"
+    }
+  ]
+}

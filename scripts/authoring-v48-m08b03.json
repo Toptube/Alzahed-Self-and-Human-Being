@@ -1,0 +1,296 @@
+{
+  "phase": 48,
+  "version": "48.0.0",
+  "parentVersion": "47.0.0",
+  "parentBaseline": "scripts/locked-baseline-v47.json",
+  "scope": "M08.B03",
+  "scopeTitleAr": "السماحة والتعايش",
+  "scopeTitleEn": "Tolerance & Coexistence",
+  "newlyAuthoredCount": 10,
+  "priorPublishedUntouchedCount": 345,
+  "priorPublishedDriftCount": 0,
+  "untouchedPlannedCount": 112,
+  "addedReferences": [
+    "REF-P-111",
+    "REF-P-112",
+    "REF-P-113",
+    "REF-P-114",
+    "REF-P-115",
+    "REF-P-116"
+  ],
+  "addedCrossLinksCount": 20,
+  "deltaWordsAr": 9210,
+  "deltaWordsEn": 8916,
+  "entries": [
+    {
+      "articleId": "M08.B03.C01.S01.A01",
+      "titleAr": "التعامل مع غير المسلمين",
+      "titleEn": "Relations with Non-Muslims",
+      "sensitivityLevel": "elevated",
+      "sectionsCount": 6,
+      "pureProseWordsAr": 742,
+      "pureProseWordsEn": 706,
+      "fullWordsAr": 1022,
+      "fullWordsEn": 955,
+      "refIds": [
+        "REF-Q-001",
+        "REF-S-001",
+        "REF-T-009",
+        "REF-T-014",
+        "REF-P-045",
+        "REF-P-111",
+        "REF-P-115",
+        "REF-I-001"
+      ],
+      "relatedIds": [
+        "M08.B03.C02.S01.A01",
+        "M08.B01.C01.S01.A01",
+        "M08.B02.C01.S01.A05"
+      ],
+      "sha256V48": "d4d084a4ef0fd3cc669a95013feba9dfe58c8151217493b8c410786c5b89ff8d"
+    },
+    {
+      "articleId": "M08.B03.C01.S01.A02",
+      "titleAr": "حقوق المخالف",
+      "titleEn": "Rights of Those Who Differ",
+      "sensitivityLevel": "elevated",
+      "sectionsCount": 6,
+      "pureProseWordsAr": 711,
+      "pureProseWordsEn": 674,
+      "fullWordsAr": 991,
+      "fullWordsEn": 943,
+      "refIds": [
+        "REF-Q-001",
+        "REF-S-002",
+        "REF-T-009",
+        "REF-T-004",
+        "REF-P-104",
+        "REF-P-112",
+        "REF-I-001"
+      ],
+      "relatedIds": [
+        "M01.B02.C01.S01.A01",
+        "M08.B02.C01.S01.A05"
+      ],
+      "sha256V48": "75e07269bb2f2ee97e557c1270fe903e0244f1edc38fcf81ca8fc01d82a4dd20"
+    },
+    {
+      "articleId": "M08.B03.C01.S01.A03",
+      "titleAr": "الحوار",
+      "titleEn": "Constructive Dialogue",
+      "sensitivityLevel": "standard",
+      "sectionsCount": 6,
+      "pureProseWordsAr": 666,
+      "pureProseWordsEn": 647,
+      "fullWordsAr": 927,
+      "fullWordsEn": 896,
+      "refIds": [
+        "REF-Q-001",
+        "REF-S-002",
+        "REF-T-005",
+        "REF-T-004",
+        "REF-P-113",
+        "REF-P-115",
+        "REF-I-001"
+      ],
+      "relatedIds": [
+        "M04.B05.C01.S01.A02",
+        "M08.B01.C01.S01.A06"
+      ],
+      "sha256V48": "b84527eabc465183f23ec3a928aa10922030412917d695a4839529bfd9443591"
+    },
+    {
+      "articleId": "M08.B03.C01.S01.A04",
+      "titleAr": "قبول الاختلاف",
+      "titleEn": "Accepting Diversity",
+      "sensitivityLevel": "standard",
+      "sectionsCount": 6,
+      "pureProseWordsAr": 650,
+      "pureProseWordsEn": 636,
+      "fullWordsAr": 919,
+      "fullWordsEn": 897,
+      "refIds": [
+        "REF-Q-001",
+        "REF-S-001",
+        "REF-T-014",
+        "REF-T-003",
+        "REF-T-009",
+        "REF-P-112",
+        "REF-P-045",
+        "REF-I-001"
+      ],
+      "relatedIds": [
+        "M08.B01.C01.S01.A01",
+        "M08.B01.C01.S01.A06"
+      ],
+      "sha256V48": "d0f02a06f5de3f2be2926d4f87929475b0e1349d11f5a9baadb40378ffd83dc2"
+    },
+    {
+      "articleId": "M08.B03.C01.S01.A05",
+      "titleAr": "العدل في الخصومة",
+      "titleEn": "Justice in Conflict",
+      "sensitivityLevel": "elevated",
+      "sectionsCount": 6,
+      "pureProseWordsAr": 631,
+      "pureProseWordsEn": 629,
+      "fullWordsAr": 904,
+      "fullWordsEn": 903,
+      "refIds": [
+        "REF-Q-001",
+        "REF-S-001",
+        "REF-S-002",
+        "REF-T-004",
+        "REF-T-003",
+        "REF-P-107",
+        "REF-P-104",
+        "REF-I-001"
+      ],
+      "relatedIds": [
+        "M08.B02.C01.S01.A05",
+        "M08.B02.C01.S01.A08"
+      ],
+      "sha256V48": "e4cfb2a3ea0e6eeff34915d4954a8589779f47bcccc62501c513cd1b58c723c2"
+    },
+    {
+      "articleId": "M08.B03.C01.S01.A06",
+      "titleAr": "حسن الجوار",
+      "titleEn": "Good Neighborliness to All",
+      "sensitivityLevel": "standard",
+      "sectionsCount": 6,
+      "pureProseWordsAr": 666,
+      "pureProseWordsEn": 617,
+      "fullWordsAr": 913,
+      "fullWordsEn": 863,
+      "refIds": [
+        "REF-Q-001",
+        "REF-S-001",
+        "REF-S-002",
+        "REF-T-014",
+        "REF-T-009",
+        "REF-T-003",
+        "REF-P-046",
+        "REF-P-045",
+        "REF-P-111",
+        "REF-I-001"
+      ],
+      "relatedIds": [
+        "M08.B01.C01.S01.A04",
+        "M08.B01.C01.S01.A01"
+      ],
+      "sha256V48": "666d5486bb0dd1e27ccb0bd1bdc1ea140e5fdfcdd57c9c95c571fce2d7073c96"
+    },
+    {
+      "articleId": "M08.B03.C01.S01.A07",
+      "titleAr": "البر والإحسان",
+      "titleEn": "Kindness & Benevolence",
+      "sensitivityLevel": "standard",
+      "sectionsCount": 6,
+      "pureProseWordsAr": 655,
+      "pureProseWordsEn": 621,
+      "fullWordsAr": 901,
+      "fullWordsEn": 863,
+      "refIds": [
+        "REF-Q-001",
+        "REF-S-001",
+        "REF-S-002",
+        "REF-T-010",
+        "REF-T-005",
+        "REF-T-003",
+        "REF-P-116",
+        "REF-P-074",
+        "REF-P-078",
+        "REF-I-001"
+      ],
+      "relatedIds": [
+        "M08.B02.C01.S01.A06",
+        "M08.B01.C01.S01.A04"
+      ],
+      "sha256V48": "b45c92c0c3ad0a754f02cdd78dd20ae5cc378720c777ad532ab949700fae3b92"
+    },
+    {
+      "articleId": "M08.B03.C01.S01.A08",
+      "titleAr": "الدعوة بالحكمة",
+      "titleEn": "Wisdom in Outreach",
+      "sensitivityLevel": "elevated",
+      "sectionsCount": 6,
+      "pureProseWordsAr": 625,
+      "pureProseWordsEn": 615,
+      "fullWordsAr": 872,
+      "fullWordsEn": 860,
+      "refIds": [
+        "REF-Q-001",
+        "REF-S-001",
+        "REF-S-002",
+        "REF-T-009",
+        "REF-T-005",
+        "REF-T-004",
+        "REF-P-054",
+        "REF-P-113",
+        "REF-I-001"
+      ],
+      "relatedIds": [
+        "M08.B02.C01.S01.A08",
+        "M04.B05.C01.S01.A02"
+      ],
+      "sha256V48": "0d50980701c85b15168dd03b292a9c5ce6d05af659f1570728be2ee6e2f67c5e"
+    },
+    {
+      "articleId": "M08.B03.C01.S01.A09",
+      "titleAr": "رفض الكراهية والاعتداء",
+      "titleEn": "Rejecting Hatred & Aggression",
+      "sensitivityLevel": "elevated",
+      "sectionsCount": 6,
+      "pureProseWordsAr": 630,
+      "pureProseWordsEn": 616,
+      "fullWordsAr": 887,
+      "fullWordsEn": 869,
+      "refIds": [
+        "REF-Q-001",
+        "REF-S-001",
+        "REF-S-002",
+        "REF-T-014",
+        "REF-T-005",
+        "REF-T-009",
+        "REF-P-114",
+        "REF-P-107",
+        "REF-P-109",
+        "REF-I-001"
+      ],
+      "relatedIds": [
+        "M08.B02.C01.S01.A10",
+        "M08.B02.C01.S01.A12"
+      ],
+      "sha256V48": "58e52294e5e4046dc16b9ca5179ff01a9d23ea1e604098768095470c3ec06947"
+    },
+    {
+      "articleId": "M08.B03.C02.S01.A01",
+      "titleAr": "الرحمة بالمخالف في الدين والرأي والثقافة وضوابطها",
+      "titleEn": "Mercy Toward Those Differing in Faith, View or Culture",
+      "sensitivityLevel": "standard",
+      "sectionsCount": 6,
+      "pureProseWordsAr": 630,
+      "pureProseWordsEn": 617,
+      "fullWordsAr": 874,
+      "fullWordsEn": 867,
+      "refIds": [
+        "REF-Q-001",
+        "REF-S-001",
+        "REF-S-002",
+        "REF-T-009",
+        "REF-T-003",
+        "REF-T-004",
+        "REF-P-078",
+        "REF-P-115",
+        "REF-P-112",
+        "REF-I-001"
+      ],
+      "relatedIds": [
+        "M08.B03.C01.S01.A01",
+        "M08.B02.C01.S01.A06",
+        "M08.B01.C01.S01.A08",
+        "M08.B01.C01.S01.A10"
+      ],
+      "sha256V48": "d9d5d1685d6625a379afb635e6cabbc69b5a3c53b4ddac3c3c02c44833d8c5c0"
+    }
+  ]
+}
